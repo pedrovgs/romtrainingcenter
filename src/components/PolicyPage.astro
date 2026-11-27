@@ -1,0 +1,74 @@
+---
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const canonical = new URL(Astro.url.pathname, Astro.site ?? new URL('https://romtrainingcenter.com'));
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#101112" />
+    <title>{title} | R.O.M Training Center</title>
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" sizes="400x400" href={`${base}images/rom-logo-outline.png`} />
+  </head>
+  <body>
+    <header class="policy-header">
+      <a class="brand" href={`${base}es/`} aria-label="R.O.M Training Center, inicio">
+        <img src={`${base}images/rom-logo-outline.png`} alt="" width="48" height="48" />
+        <span>R.O.M <b>TRAINING CENTER</b></span>
+      </a>
+      <a class="back-link" href={`${base}es/`}>Volver al sitio <span aria-hidden="true">↗</span></a>
+    </header>
+    <main>
+      <p class="eyebrow">R.O.M TRAINING CENTER · MÁLAGA</p>
+      <h1>{title}</h1>
+      <p class="intro">Información del titular y condiciones aplicables a este sitio web.</p>
+      <article class="policy-content"><slot /></article>
+      <nav class="policy-nav" aria-label="Información legal">
+        <a href={`${base}legal/`}>Aviso legal</a>
+        <a href={`${base}privacy/`}>Política de privacidad</a>
+        <a href={`${base}cookies/`}>Política de cookies</a>
+      </nav>
+    </main>
+    <footer>© {new Date().getFullYear()} R.O.M TRAINING CENTER · Calle Lanuza, 36 · 29009 Málaga</footer>
+  </body>
+</html>
+
+<style>
+  @font-face{font-family:Inter;src:url('/fonts/inter-latin.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+  @font-face{font-family:'Barlow Condensed';src:url('/fonts/barlow-condensed-800.woff2') format('woff2');font-style:normal;font-weight:800;font-display:swap}
+  :global(*){box-sizing:border-box}
+  :global(body){margin:0;min-width:320px;background:#101112;color:#e8e8e5;font-family:Inter,Arial,sans-serif}
+  :global(a){color:inherit}
+  .policy-header{min-height:74px;padding:12px clamp(20px,6vw,80px);display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #303234;background:#151617}
+  .brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+  .brand img{width:44px;height:44px;object-fit:contain;mix-blend-mode:screen}
+  .brand span{font:700 19px 'Barlow Condensed',Impact,sans-serif;letter-spacing:.07em}
+  .brand b{color:#d9e346}
+  .back-link{min-height:44px;display:inline-flex;align-items:center;gap:12px;color:#d9e346;text-decoration:none;font-size:12px}
+  main{width:min(900px,calc(100% - 40px));margin:0 auto;padding:clamp(54px,9vw,100px) 0 70px}
+  .eyebrow{color:#d9e346;font:600 10px ui-monospace,monospace;letter-spacing:.13em}
+  h1{margin:18px 0;font:800 clamp(48px,9vw,88px)/.9 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
+  .intro{margin:0 0 36px;color:#aeb0a9;font-size:15px;line-height:1.75}
+  .policy-content{padding:clamp(22px,5vw,42px);border:1px solid #303234;background:#191a1c}
+  .policy-content :global(h2){margin:32px 0 10px;color:#d9e346;font:700 25px 'Barlow Condensed',Impact,sans-serif;text-transform:uppercase}
+  .policy-content :global(h2:first-child){margin-top:0}
+  .policy-content :global(h3){margin:22px 0 8px;font-size:15px}
+  .policy-content :global(p),.policy-content :global(li){color:#c4c6bf;font-size:14px;line-height:1.8}
+  .policy-content :global(ul),.policy-content :global(ol){padding-left:22px}
+  .policy-content :global(a){color:#e4ed62;overflow-wrap:anywhere}
+  .policy-nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .policy-nav a{min-height:44px;padding:12px 15px;border:1px solid #383a3b;text-decoration:none;font-size:12px}
+  .policy-nav a:hover,.policy-nav a:focus-visible{border-color:#d9e346;color:#d9e346}
+  footer{padding:20px clamp(20px,6vw,80px);border-top:1px solid #303234;color:#aeb0a9;font:500 10px ui-monospace,monospace;letter-spacing:.04em}
+  @media(max-width:520px){.brand span{font-size:16px}.brand img{width:38px;height:38px}.back-link{font-size:10px}.policy-content :global(p),.policy-content :global(li){font-size:13px}}
+</style>
