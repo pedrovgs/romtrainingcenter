@@ -451,46 +451,27 @@ const openGraphLocale: Record<LanguageCode, string> = {
 
         videos.forEach((video) => {
           video.addEventListener('click', () => {
-            if (mobileMode.matches || video.dataset.loaded) return;
+            if (video.dataset.loaded) return;
             loadVideo(video);
             video.play().catch(() => {});
           });
-          video.addEventListener('play', () => video.closest('.instagram-tile')?.classList.add('is-playing'));
+          video.addEventListener('play', () => {
+            videos.forEach((other) => {
+              if (other !== video) other.pause();
+            });
+            video.closest('.instagram-tile')?.classList.add('is-playing');
+          });
           video.addEventListener('pause', () => video.closest('.instagram-tile')?.classList.remove('is-playing'));
         });
 
-        let observer;
-        const syncPlaybackMode = () => {
-          observer?.disconnect();
-          if (!mobileMode.matches || !('IntersectionObserver' in window)) {
-            videos.forEach((video) => {
-              video.muted = false;
-            });
-            return;
-          }
-
+        const syncAudioMode = () => {
           videos.forEach((video) => {
-            video.muted = true;
+            video.muted = mobileMode.matches;
           });
-          observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-              const video = entry.target;
-              if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
-                videos.forEach((other) => {
-                  if (other !== video) other.pause();
-                });
-                loadVideo(video);
-                video.play().catch(() => {});
-              } else {
-                video.pause();
-              }
-            });
-          }, { threshold: [0, 0.6, 1] });
-          videos.forEach((video) => observer.observe(video));
         };
 
-        mobileMode.addEventListener('change', syncPlaybackMode);
-        syncPlaybackMode();
+        mobileMode.addEventListener('change', syncAudioMode);
+        syncAudioMode();
       })();
     </script>
 
