@@ -113,7 +113,7 @@ const coachImages = [
 ];
 const address = 'C/ Lanuza, 36 · 29009 Málaga';
 const mapsUrl = 'https://maps.google.com/?q=Calle+Lanuza+36,+29009+M%C3%A1laga';
-const origin = Astro.site ?? new URL('https://romtrainingcenter.com');
+const origin = Astro.site ?? new URL('https://pedrovgs.github.io');
 const canonical = new URL(`${base}${lang}/`, origin);
 const businessUrl = new URL(`${base}es/`, origin);
 const logoUrl = new URL(`${base}images/rom-logo-emblem.jpg`, origin);
@@ -577,9 +577,9 @@ const openGraphLocale: Record<LanguageCode, string> = {
 </html>
 
 <style is:global>
-  @font-face{font-family:Inter;src:url('/fonts/inter-latin.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
-  @font-face{font-family:'Barlow Condensed';src:url('/fonts/barlow-condensed-700.woff2') format('woff2');font-style:normal;font-weight:700 800;font-display:swap}
-  @font-face{font-family:'Barlow Condensed';src:url('/fonts/barlow-condensed-800.woff2') format('woff2');font-style:normal;font-weight:800;font-display:swap}
+  @font-face{font-family:Inter;src:url('../fonts/inter-latin.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+  @font-face{font-family:'Barlow Condensed';src:url('../fonts/barlow-condensed-700.woff2') format('woff2');font-style:normal;font-weight:700 800;font-display:swap}
+  @font-face{font-family:'Barlow Condensed';src:url('../fonts/barlow-condensed-800.woff2') format('woff2');font-style:normal;font-weight:800;font-display:swap}
   :root{font-family:Inter,Arial,sans-serif;color:#e8e8e5;background:#101112;font-synthesis:none;text-rendering:optimizeLegibility;--bg:#101112;--panel:#191a1c;--panel2:#202124;--line:#303234;--muted:#a0a29b;--volt:#d9e346;--amber:#ffb95f;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--display:'Barlow Condensed',Impact,sans-serif}
   *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:86px}body{margin:0;min-width:320px;background:var(--bg);color:#e8e8e5}a{color:inherit}img{max-width:100%}::selection{background:var(--volt);color:#101112}.skip-link{position:absolute;z-index:100;top:-50px;left:1rem;background:var(--volt);color:#111;padding:12px}.skip-link:focus{top:10px}
   .site-header{height:74px;padding:0 clamp(18px,5vw,76px);position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:22px;background:rgba(16,17,18,.94);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(16px)}.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;min-width:max-content}.brand img{width:44px;height:44px;object-fit:contain;mix-blend-mode:screen}.brand>span{font:700 19px var(--display);letter-spacing:.07em}.brand b{color:var(--volt);font-weight:700}.desktop-nav{display:flex;gap:clamp(16px,2.4vw,36px)}.desktop-nav a,.footer-links a{font:600 10px var(--mono);letter-spacing:.07em;text-decoration:none;text-transform:uppercase;color:#b9bbb3;transition:color .2s}.desktop-nav a:hover,.footer-links a:hover{color:var(--volt)}.header-actions{display:flex;align-items:center;gap:15px}.language-picker{position:relative}.language-picker summary{list-style:none;display:flex;align-items:center;gap:5px;min-width:49px;justify-content:center;padding:7px 8px;border:1px solid #383a3b;background:#1b1c1e;color:var(--volt);cursor:pointer;font:600 9px var(--mono);letter-spacing:.08em}.language-picker summary::-webkit-details-marker{display:none}.language-picker summary:focus-visible{outline:2px solid var(--volt);outline-offset:3px}.language-chevron{font:500 13px Inter,sans-serif;color:#aeb0a9;transition:transform .18s}.language-picker[open] .language-chevron{transform:rotate(180deg)}.language-picker nav{position:absolute;z-index:40;right:0;top:calc(100% + 8px);min-width:145px;padding:5px;background:#1b1c1e;border:1px solid #383a3b;box-shadow:0 12px 30px #0009}.language-picker nav a{display:block;min-height:44px;padding:12px;color:#c5c7be;text-decoration:none;font:500 10px var(--mono)}.language-picker nav a:hover,.language-picker nav a[aria-current=page]{color:var(--volt);background:#292b29}.header-cta{padding:12px 14px;background:var(--volt);color:#111;text-decoration:none;font:700 9px var(--mono);letter-spacing:.05em}.mobile-menu{display:none}

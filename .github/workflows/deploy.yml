@@ -30,7 +30,13 @@ jobs:
       - name: Build site
         run: npm run build
         env:
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
           PUBLIC_GA_MEASUREMENT_ID: ${{ vars.PUBLIC_GA_MEASUREMENT_ID }}
+      - name: Configure custom domain
+        run: |
+          node --input-type=module -e 'import { readFileSync, writeFileSync } from "node:fs"; const site = new URL(process.env.PUBLIC_SITE_URL || "https://pedrovgs.github.io"); const base = site.hostname === "pedrovgs.github.io" ? "/romtrainingcenter" : ""; const sitemap = new URL(`${base}/sitemap-index.xml`, site).href; const robotsPath = "dist/robots.txt"; writeFileSync(robotsPath, readFileSync(robotsPath, "utf8").replace(/^Sitemap: .*$/m, `Sitemap: ${sitemap}`)); if (site.hostname !== "pedrovgs.github.io") writeFileSync("dist/CNAME", `${site.hostname}\n`);'
+        env:
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL }}
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

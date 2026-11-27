@@ -20,7 +20,7 @@ Allow: /
 User-agent: Claude-User
 Allow: /
 
-Sitemap: https://romtrainingcenter.com/sitemap-index.xml
+Sitemap: https://pedrovgs.github.io/romtrainingcenter/sitemap-index.xml
 
 # GPTBot, ClaudeBot, and Google-Extended follow the wildcard policy above.
 # Add explicit groups here if the center chooses a different training-data policy.
