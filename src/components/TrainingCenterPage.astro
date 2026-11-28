@@ -13,13 +13,13 @@ const phone = '+34622910754';
 const whatsappUrl = `https://wa.me/34622910754?text=${encodeURIComponent(copy.whatsappMessage)}`;
 const googleAnalyticsMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
 const googleAnalyticsId = googleAnalyticsMeasurementId && /^G-[A-Z0-9]+$/.test(googleAnalyticsMeasurementId) ? googleAnalyticsMeasurementId : undefined;
-const uiLabels: Record<LanguageCode, { country: string; coach: string; galleryImage: string; platform: string }> = {
-  es: { country: 'ESPAÑA', coach: 'ENTRENADOR', galleryImage: 'Ampliar foto', platform: 'HORARIOS' },
-  en: { country: 'SPAIN', coach: 'COACH', galleryImage: 'Enlarge photo', platform: 'CLASS TIMETABLE' },
-  de: { country: 'SPANIEN', coach: 'TRAINER', galleryImage: 'Foto vergrößern', platform: 'KURSPLAN' },
-  it: { country: 'SPAGNA', coach: 'ALLENATORE', galleryImage: 'Ingrandisci foto', platform: 'ORARI DEI CORSI' },
-  fr: { country: 'ESPAGNE', coach: 'ENTRAÎNEUR', galleryImage: 'Agrandir la photo', platform: 'HORAIRES DES COURS' },
-  nl: { country: 'SPANJE', coach: 'TRAINER', galleryImage: 'Foto vergroten', platform: 'LESROOSTER' },
+const uiLabels: Record<LanguageCode, { country: string; coach: string; coachFounder: string; galleryImage: string; platform: string }> = {
+  es: { country: 'ESPAÑA', coach: 'ENTRENADOR', coachFounder: 'ENTRENADOR Y FUNDADOR', galleryImage: 'Ampliar foto', platform: 'HORARIOS' },
+  en: { country: 'SPAIN', coach: 'COACH', coachFounder: 'COACH & FOUNDER', galleryImage: 'Enlarge photo', platform: 'CLASS TIMETABLE' },
+  de: { country: 'SPANIEN', coach: 'TRAINER', coachFounder: 'TRAINER UND GRÜNDER', galleryImage: 'Foto vergrößern', platform: 'KURSPLAN' },
+  it: { country: 'SPAGNA', coach: 'ALLENATORE', coachFounder: 'ALLENATORE E FONDATORE', galleryImage: 'Ingrandisci foto', platform: 'ORARI DEI CORSI' },
+  fr: { country: 'ESPAGNE', coach: 'ENTRAÎNEUR', coachFounder: 'ENTRAÎNEUR ET FONDATEUR', galleryImage: 'Agrandir la photo', platform: 'HORAIRES DES COURS' },
+  nl: { country: 'SPANJE', coach: 'TRAINER', coachFounder: 'TRAINER EN OPRICHTER', galleryImage: 'Foto vergroten', platform: 'LESROOSTER' },
 };
 const ui = uiLabels[lang];
 const reviewsCopy: Record<LanguageCode, { label: string; title: string; text: string; button: string; rating: string; location: string }> = {
@@ -76,41 +76,36 @@ const gallerySrcset = (file: string) => `${galleryBase}${file.replace('.webp', '
 const reviews: Record<LanguageCode, Array<{ author: string; quote: string; image: string; imageAlt: string }>> = {
   es: [
     { author: 'Facundo Nazareno Navarro Gomez', quote: 'Experiencia súper acogedora. Es como si estuvieras entrenando con amigos de toda la vida. Así dan ganas de ir todos los días al gym y no fallar nunca. Muy recomendable 💪', image: 'facundo.png', imageAlt: 'Foto de perfil de Facundo, autor de una reseña de Google' },
-    { author: 'Noel H', quote: 'Vinimos a Málaga un mes por trabajo y en R.O.M nos hemos sentido como en casa. Tienen un horario amplio con variedad de clases y, al ser en grupos pequeños, tanto el coach como los compañeros están pendientes de ti.', image: 'noel.png', imageAlt: 'Foto de perfil de Noel, autor de una reseña de Google' },
-    { author: 'MC', quote: 'Un box fantástico en pleno corazón de Málaga. Gran comunidad y entrenadores muy cualificados. Estuve un mes con ellos y disfruté de cada sesión. No te pierdas el entrenamiento especial del sábado: ¡es imprescindible!', image: 'mc.png', imageAlt: 'Foto de perfil de MC, autor de una reseña de Google' },
+    { author: 'Noel H', quote: 'Vinimos a Málaga un mes por trabajo y en R.O.M nos hemos sentido como en casa. Tienen un horario amplio con variedad de clases y, al ser en grupos pequeños, tanto el coach como los compañeros están pendientes de ti.', image: 'noel.webp', imageAlt: 'Foto de perfil de Noel, autor de una reseña de Google' },
+    { author: 'MC', quote: 'Un box fantástico en pleno corazón de Málaga. Gran comunidad y entrenadores muy cualificados. Estuve un mes con ellos y disfruté de cada sesión. No te pierdas el entrenamiento especial del sábado: ¡es imprescindible!', image: 'mc.webp', imageAlt: 'Foto de perfil de MC, autor de una reseña de Google' },
   ],
   en: [
     { author: 'Facundo Nazareno Navarro Gomez', quote: 'Such a welcoming experience. It feels like training with lifelong friends. It makes you want to go to the gym every day and never miss a session. Highly recommended 💪', image: 'facundo.png', imageAlt: 'Profile photo of Facundo, Google reviewer' },
-    { author: 'Noel H', quote: 'We came to Málaga for a month for work and R.O.M made us feel at home. They have a wide range of class times and sessions, and because the groups are small, both the coach and the other members look out for you.', image: 'noel.png', imageAlt: 'Profile photo of Noel, Google reviewer' },
-    { author: 'MC', quote: 'A fantastic box in the heart of Málaga! Great community and highly skilled coaches. I stayed with them for a month and enjoyed every single session. Don’t miss the Saturday special – it’s a must! :)', image: 'mc.png', imageAlt: 'Profile photo of MC, Google reviewer' },
+    { author: 'Noel H', quote: 'We came to Málaga for a month for work and R.O.M made us feel at home. They have a wide range of class times and sessions, and because the groups are small, both the coach and the other members look out for you.', image: 'noel.webp', imageAlt: 'Profile photo of Noel, Google reviewer' },
+    { author: 'MC', quote: 'A fantastic box in the heart of Málaga! Great community and highly skilled coaches. I stayed with them for a month and enjoyed every single session. Don’t miss the Saturday special – it’s a must! :)', image: 'mc.webp', imageAlt: 'Profile photo of MC, Google reviewer' },
   ],
   de: [
     { author: 'Facundo Nazareno Navarro Gomez', quote: 'Eine unglaublich herzliche Erfahrung. Es fühlt sich an, als würde man mit langjährigen Freunden trainieren. Da möchte man jeden Tag ins Gym gehen und keine Einheit verpassen. Sehr empfehlenswert 💪', image: 'facundo.png', imageAlt: 'Profilfoto von Facundo, Google-Rezensent' },
-    { author: 'Noel H', quote: 'Wir waren beruflich einen Monat in Málaga und haben uns bei R.O.M wie zu Hause gefühlt. Es gibt viele Kurszeiten und unterschiedliche Einheiten. Durch die kleinen Gruppen achten sowohl der Coach als auch die anderen Mitglieder auf dich.', image: 'noel.png', imageAlt: 'Profilfoto von Noel, Google-Rezensent' },
-    { author: 'MC', quote: 'Eine fantastische Box mitten im Herzen von Málaga! Tolle Community und sehr kompetente Trainer. Ich habe einen Monat mit ihnen trainiert und jede Einheit genossen. Das Samstagsspecial solltet ihr nicht verpassen – ein Muss! :)', image: 'mc.png', imageAlt: 'Profilfoto von MC, Google-Rezensent' },
+    { author: 'Noel H', quote: 'Wir waren beruflich einen Monat in Málaga und haben uns bei R.O.M wie zu Hause gefühlt. Es gibt viele Kurszeiten und unterschiedliche Einheiten. Durch die kleinen Gruppen achten sowohl der Coach als auch die anderen Mitglieder auf dich.', image: 'noel.webp', imageAlt: 'Profilfoto von Noel, Google-Rezensent' },
+    { author: 'MC', quote: 'Eine fantastische Box mitten im Herzen von Málaga! Tolle Community und sehr kompetente Trainer. Ich habe einen Monat mit ihnen trainiert und jede Einheit genossen. Das Samstagsspecial solltet ihr nicht verpassen – ein Muss! :)', image: 'mc.webp', imageAlt: 'Profilfoto von MC, Google-Rezensent' },
   ],
   it: [
     { author: 'Facundo Nazareno Navarro Gomez', quote: 'Un’esperienza davvero accogliente. È come allenarsi con amici di una vita. Ti viene voglia di andare in palestra ogni giorno senza saltare mai una sessione. Consigliatissimo 💪', image: 'facundo.png', imageAlt: 'Foto profilo di Facundo, autore di una recensione Google' },
-    { author: 'Noel H', quote: 'Siamo venuti a Málaga per lavoro per un mese e da R.O.M ci siamo sentiti come a casa. C’è un’ampia scelta di orari e lezioni e, grazie ai piccoli gruppi, sia il coach sia gli altri partecipanti si prendono cura di te.', image: 'noel.png', imageAlt: 'Foto profilo di Noel, autore di una recensione Google' },
-    { author: 'MC', quote: 'Un box fantastico nel cuore di Málaga! Una grande community e coach molto preparati. Mi sono allenato con loro per un mese e ho apprezzato ogni sessione. Non perdere l’allenamento speciale del sabato: è imperdibile! :)', image: 'mc.png', imageAlt: 'Foto profilo di MC, autore di una recensione Google' },
+    { author: 'Noel H', quote: 'Siamo venuti a Málaga per lavoro per un mese e da R.O.M ci siamo sentiti come a casa. C’è un’ampia scelta di orari e lezioni e, grazie ai piccoli gruppi, sia il coach sia gli altri partecipanti si prendono cura di te.', image: 'noel.webp', imageAlt: 'Foto profilo di Noel, autore di una recensione Google' },
+    { author: 'MC', quote: 'Un box fantastico nel cuore di Málaga! Una grande community e coach molto preparati. Mi sono allenato con loro per un mese e ho apprezzato ogni sessione. Non perdere l’allenamento speciale del sabato: è imperdibile! :)', image: 'mc.webp', imageAlt: 'Foto profilo di MC, autore di una recensione Google' },
   ],
   fr: [
     { author: 'Facundo Nazareno Navarro Gomez', quote: 'Une expérience très accueillante. On a l’impression de s’entraîner avec des amis de toujours. Ça donne envie d’aller à la salle tous les jours sans manquer une séance. Je recommande vivement 💪', image: 'facundo.png', imageAlt: 'Photo de profil de Facundo, auteur d’un avis Google' },
-    { author: 'Noel H', quote: 'Nous sommes venus à Málaga pour le travail pendant un mois et nous nous sommes sentis comme chez nous chez R.O.M. Les horaires sont variés et, grâce aux petits groupes, le coach comme les autres membres veillent sur vous.', image: 'noel.png', imageAlt: 'Photo de profil de Noel, auteur d’un avis Google' },
-    { author: 'MC', quote: 'Une box fantastique au cœur de Málaga ! Une super communauté et des coachs très compétents. J’ai passé un mois avec eux et apprécié chaque séance. Ne manquez pas la séance spéciale du samedi : elle vaut vraiment le détour ! :)', image: 'mc.png', imageAlt: 'Photo de profil de MC, auteur d’un avis Google' },
+    { author: 'Noel H', quote: 'Nous sommes venus à Málaga pour le travail pendant un mois et nous nous sommes sentis comme chez nous chez R.O.M. Les horaires sont variés et, grâce aux petits groupes, le coach comme les autres membres veillent sur vous.', image: 'noel.webp', imageAlt: 'Photo de profil de Noel, auteur d’un avis Google' },
+    { author: 'MC', quote: 'Une box fantastique au cœur de Málaga ! Une super communauté et des coachs très compétents. J’ai passé un mois avec eux et apprécié chaque séance. Ne manquez pas la séance spéciale du samedi : elle vaut vraiment le détour ! :)', image: 'mc.webp', imageAlt: 'Photo de profil de MC, auteur d’un avis Google' },
   ],
   nl: [
     { author: 'Facundo Nazareno Navarro Gomez', quote: 'Een ontzettend gastvrije ervaring. Het voelt alsof je met vrienden van vroeger traint. Je krijgt zin om elke dag naar de gym te gaan en geen training over te slaan. Echt een aanrader 💪', image: 'facundo.png', imageAlt: 'Profielfoto van Facundo, schrijver van een Google-review' },
-    { author: 'Noel H', quote: 'We kwamen een maand voor ons werk naar Málaga en voelden ons bij R.O.M meteen thuis. Er zijn veel lestijden en verschillende trainingen. Dankzij de kleine groepen letten zowel de coach als de andere leden goed op je.', image: 'noel.png', imageAlt: 'Profielfoto van Noel, schrijver van een Google-review' },
-    { author: 'MC', quote: 'Een fantastische box midden in het hart van Málaga! Een geweldige community en zeer bekwame coaches. Ik trainde een maand bij hen en genoot van elke sessie. Mis de speciale zaterdagtraining niet — die is echt een aanrader! :)', image: 'mc.png', imageAlt: 'Profielfoto van MC, schrijver van een Google-review' },
+    { author: 'Noel H', quote: 'We kwamen een maand voor ons werk naar Málaga en voelden ons bij R.O.M meteen thuis. Er zijn veel lestijden en verschillende trainingen. Dankzij de kleine groepen letten zowel de coach als de andere leden goed op je.', image: 'noel.webp', imageAlt: 'Profielfoto van Noel, schrijver van een Google-review' },
+    { author: 'MC', quote: 'Een fantastische box midden in het hart van Málaga! Een geweldige community en zeer bekwame coaches. Ik trainde een maand bij hen en genoot van elke sessie. Mis de speciale zaterdagtraining niet — die is echt een aanrader! :)', image: 'mc.webp', imageAlt: 'Profielfoto van MC, schrijver van een Google-review' },
   ],
 };
 const localizedReviews = reviews[lang];
-const coachImages = [
-  `${base}images/coaches/alex.webp`,
-  `${base}images/coaches/maya.webp`,
-  `${base}images/coaches/leo.webp`,
-];
 const address = 'C/ Lanuza, 36 · 29009 Málaga';
 const mapsUrl = 'https://maps.google.com/?q=Calle+Lanuza+36,+29009+M%C3%A1laga';
 const origin = Astro.site ?? new URL('https://pedrovgs.github.io');
@@ -276,7 +271,6 @@ const openGraphLocale: Record<LanguageCode, string> = {
             <a class="button button-primary trial-cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">{copy.freeTrial}<span aria-hidden="true">↗</span></a>
             <a class="button button-quiet" href="#pricing">{copy.nav[2]}</a>
           </div>
-          <a class="schedule-jump" href="#schedule"><span class="calendar-icon" aria-hidden="true">▦</span>{copy.liveSchedule}</a>
         </div>
         <div class="hero-art">
           <div class="art-ring"></div><img src={`${base}images/rom-logo-outline.png`} alt={copy.emblemAlt} width="400" height="400" loading="eager" fetchpriority="high" />
@@ -418,30 +412,20 @@ const openGraphLocale: Record<LanguageCode, string> = {
             <article class="coach-card">
               <div class="coach-photo-wrap">
                 <img
-                  src={coachImages[index]}
+                  class:list={['coach-photo', `coach-photo-${coach.name.toLowerCase()}`]}
+                  src={`${base}images/coaches/${coach.image}`}
                   alt={coach.alt}
-                  loading={index === 0 ? 'eager' : 'lazy'}
-                  fetchpriority={index === 0 ? 'high' : 'auto'}
+                  loading={index < 2 ? 'eager' : 'lazy'}
+                  fetchpriority={index < 2 ? 'high' : 'auto'}
                   decoding="async"
                   width="720"
                   height="720"
                 />
-                <span class="coach-index" aria-hidden="true">{ui.coach} / 0{index + 1}</span>
-                <span class="coach-placeholder">{copy.coachPlaceholder}</span>
+                <span class="coach-index" aria-hidden="true">{coach.name === 'Fran' ? ui.coachFounder : ui.coach}</span>
               </div>
-              <div class="coach-info"><p class="coach-role">{coach.role}</p><h3>{coach.name}</h3><p class="coach-bio">{coach.bio}</p></div>
+              <div class="coach-info"><h3>{coach.name}</h3><p class="coach-bio">{coach.bio}</p></div>
             </article>
           ))}
-        </div>
-      </section>
-
-      <section class="schedule-section" id="schedule">
-        <div class="schedule-inner">
-          <div class="schedule-symbol" aria-hidden="true"><span>ROM</span></div>
-          <div class="schedule-copy"><div class="section-index"><span>03</span><i></i>{ui.platform}</div><h2>{copy.scheduleTitle}</h2><p>{copy.scheduleText}</p>
-            <span class="schedule-label">{copy.scheduleButton}</span>
-            <p class="disclaimer">{copy.scheduleDisclaimer}</p>
-          </div>
         </div>
       </section>
 
@@ -475,7 +459,10 @@ const openGraphLocale: Record<LanguageCode, string> = {
 
       <section class="reviews-section section-wrap" id="reviews">
         <div class="reviews-panel">
-          <div class="reviews-mark" aria-hidden="true"><span>R.O.M</span><b>★★★★★<br />GOOGLE</b></div>
+          <div class="reviews-mark" aria-hidden="true">
+            <img src={`${base}images/rom-logo-emblem.jpg`} alt="" width="220" height="220" />
+            <span>★★★★★</span>
+          </div>
           <div class="reviews-copy">
             <div class="section-index"><span>06</span><i></i>{reviewCopy.label}</div>
             <h2>{reviewCopy.title}</h2>
@@ -499,7 +486,6 @@ const openGraphLocale: Record<LanguageCode, string> = {
         <div class="trial-orbit"></div><div class="section-index"><span>06</span><i></i>{copy.freeTrial}</div>
         <h2>{copy.trialTitle}</h2><p>{copy.trialText}</p>
         <a class="button button-primary trial-cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">{copy.freeTrial}<span aria-hidden="true">↗</span></a>
-        <small>{copy.trialMicro}</small>
       </section>
     </main>
     <script is:inline>
@@ -600,6 +586,14 @@ const openGraphLocale: Record<LanguageCode, string> = {
   @media(max-width:1050px){.hero-art{right:1%;opacity:.55}.program-grid,.discipline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.plans-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.schedule-inner{grid-template-columns:.45fr 1fr;gap:8%}.schedule-symbol{max-width:150px}.desktop-nav{gap:15px}.desktop-nav a{font-size:8px}}
   @media(max-width:760px){.site-header{height:64px;padding:0 18px}.brand img{width:38px;height:38px}.brand>span{font-size:17px}.desktop-nav,.header-cta{display:none}.header-actions{gap:12px}.language-picker summary{min-width:46px;padding:7px 6px;font-size:8px}.mobile-menu{display:block;position:relative}.mobile-menu summary{width:38px;height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;list-style:none;cursor:pointer}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu summary span{height:1px;width:19px;background:#eee}.mobile-menu[open] summary span:nth-child(2){opacity:.4}.mobile-menu nav{position:absolute;right:-6px;top:48px;width:min(280px,90vw);display:flex;flex-direction:column;padding:10px;background:#1b1c1e;border:1px solid #343638;box-shadow:0 16px 35px #0008}.mobile-menu nav a{padding:13px;color:#e9e9e5;text-decoration:none;font:600 10px var(--mono);text-transform:uppercase;border-bottom:1px solid #303234}.mobile-menu nav a:last-child{color:var(--volt);border:0}.hero{min-height:690px;padding:86px 24px 72px}.hero h1{font-size:clamp(64px,15vw,105px);max-width:560px}.hero-copy{max-width:500px;font-size:14px}.hero-art{width:280px;right:-35px;top:66%;opacity:.6}.hero-art img{width:88%;height:auto;border-radius:50%;mix-blend-mode:screen;filter:drop-shadow(0 0 24px rgba(217,227,70,.2))}.hero-bottom{left:24px;right:24px;font-size:7px}.section-wrap{padding:78px 24px}.manifesto-grid,.center-band{grid-template-columns:1fr;gap:24px}.manifesto-grid{margin:25px 0 40px}.section-heading{align-items:flex-start;flex-direction:column;gap:19px}.section-heading>p{max-width:560px}.section-wrap h2{font-size:clamp(45px,11vw,68px)}.center-band{padding:23px}.program-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coach-photo-wrap{height:280px}.program-card{min-height:270px;padding:17px}.schedule-section{padding:75px 24px}.schedule-inner{grid-template-columns:1fr;gap:28px}.schedule-symbol{display:none}.plans-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.plan-card{min-height:220px}.passes>div{grid-template-columns:repeat(2,1fr);row-gap:19px}.footer-main{grid-template-columns:1fr 1fr;gap:36px 22px}.footer-brand{grid-column:span 2}.footer-bottom{flex-wrap:wrap}.footer-bottom>a{display:none}}
   @media(max-width:430px){.language-picker a{padding:4px;font-size:7px}.brand>span{font-size:15px}.hero{min-height:720px}.hero h1{font-size:62px}.hero-actions{flex-direction:column;align-items:stretch}.hero-actions .button{width:100%}.schedule-jump{font-size:8px}.program-grid,.discipline-grid,.coach-grid{grid-template-columns:1fr}.program-card{min-height:220px}.discipline-card{min-height:185px}.coach-photo-wrap{height:320px}.plans-grid{grid-template-columns:1fr 1fr}.plan-card{padding:16px 13px}.plan-count{font-size:44px}.footer-main{grid-template-columns:1fr}.footer-brand{grid-column:auto}.footer-bottom{font-size:7px}.whatsapp-float{right:17px;bottom:17px;width:56px;height:56px}.whatsapp-float svg{width:29px;height:29px}}
+  .coach-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .coach-photo-wrap{height:clamp(360px,48vw,620px)}
+  .coach-info h3{font-size:34px}
+  .coach-bio{font-size:12px}
+  .coach-photo-alex,.coach-photo-diego{filter:contrast(1.04)!important;opacity:1!important}
+  .coach-photo-alex,.coach-photo-diego{object-position:center top}
+  @media(max-width:760px){.coach-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.coach-photo-wrap{height:clamp(300px,54vw,440px)}.coach-info{padding:19px}}
+  @media(max-width:430px){.coach-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.coach-photo-wrap{height:clamp(210px,62vw,320px)}.coach-info{padding:13px}.coach-info h3{font-size:25px}.coach-bio{font-size:10px}}
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
   /* Lighthouse fixes: readable secondary text, comfortably tappable links, and local font fallbacks. */
   .section-index span{color:#a7aaa0}
@@ -636,4 +630,13 @@ const openGraphLocale: Record<LanguageCode, string> = {
   @media(max-width:760px){.discipline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.discipline-art{height:160px}.discipline-info{padding:16px 15px 8px}.discipline-link{margin-inline:15px}.reviews-panel{grid-template-columns:1fr;gap:26px;padding:32px 24px 48px}.reviews-mark{width:112px;height:112px}.reviews-mark span{font-size:29px}.reviews-copy h2{font-size:clamp(38px,9vw,54px)}.review-grid{grid-template-columns:1fr}.review-card{padding:18px}.instagram-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.instagram-tile-overlay{padding:12px}.instagram-tile-caption{font-size:10px}.photo-gallery-rail{gap:9px;margin-right:-24px;padding-right:24px}.photo-gallery-item{flex-basis:min(78vw,330px)}.photo-gallery-image{height:clamp(300px,94vw,430px)}.photo-gallery-caption{min-height:40px;padding-inline:11px;font-size:8px}}
   @media(max-width:760px){.location-map-card{grid-template-columns:1fr}.location-map-frame{min-height:300px;grid-row:2}.location-map-info{padding:27px 24px}}
   @media(max-width:430px){.discipline-grid{grid-template-columns:1fr}.discipline-art{height:185px}.discipline-info p{min-height:0;padding-bottom:8px}.reviews-panel{padding:27px 20px 48px}.reviews-location{right:12px;font-size:6px}}
+  .reviews-mark{width:min(100%,260px);height:auto;overflow:visible;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:0;border-radius:0;box-shadow:none}
+  .reviews-mark img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;border:1px solid rgba(217,227,70,.45);border-radius:18px;background:#050505;box-shadow:0 0 0 10px rgba(217,227,70,.035),0 0 42px rgba(217,227,70,.1)}
+  .reviews-mark span{color:var(--volt);font:700 23px/1 var(--mono);letter-spacing:.14em;text-shadow:0 0 16px rgba(217,227,70,.24)}
+  @media(max-width:760px){.reviews-mark{width:min(100%,220px);height:auto}.reviews-mark img{width:100%;height:auto}.reviews-mark span{font-size:21px}}
+  @media(max-width:430px){.reviews-mark{width:min(100%,190px)}.reviews-mark img{width:100%;height:auto}}
+  .review-grid{gap:10px;margin-top:0}
+  .review-card{padding:16px}
+  .review-card blockquote{font-size:11px;line-height:1.65}
+  .reviews-location{position:static;grid-column:1/-1;justify-self:end;margin-top:-10px;text-align:right;line-height:1.5}
 </style>
