@@ -2,21 +2,27 @@
 interface Props {
   title: string;
   description: string;
+  lang?: string;
 }
 
-const { title, description } = Astro.props;
+const { title, description, lang = 'es' } = Astro.props;
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const pathname = Astro.url.pathname.startsWith(base) ? Astro.url.pathname.slice(base.length) : Astro.url.pathname.replace(/^\/+/, '');
 const canonical = new URL(`${base}${pathname}`, Astro.site);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#101112" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="R.O.M Training Center" />
+    <meta property="og:title" content={`${title} | R.O.M Training Center`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical.href} />
     <title>{title} | R.O.M Training Center</title>
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" sizes="400x400" href={`${base}images/rom-logo-outline.png`} />

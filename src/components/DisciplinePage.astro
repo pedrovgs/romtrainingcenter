@@ -1,0 +1,215 @@
+---
+import { languageCodes, languages, type LanguageCode } from '../data/translations';
+import { disciplinePages, type DisciplineSlug } from '../data/disciplinePages';
+
+interface Props {
+  lang: LanguageCode;
+  slug: DisciplineSlug;
+}
+
+const { lang, slug } = Astro.props;
+const copy = disciplinePages[lang][slug];
+const siteCopy = languages[lang];
+const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
+const origin = Astro.site ?? new URL('https://pedrovgs.github.io');
+const pagePath = `${base}${lang}/disciplines/${slug}/`;
+const canonical = new URL(pagePath, origin);
+const businessUrl = new URL(`${base}es/`, origin);
+const phone = '+34622910754';
+const whatsappMessage = {
+  es: `¡Hola, R.O.M Training Center! Quiero información sobre ${copy.name}. ¿Qué horarios y plazas tenéis disponibles?`,
+  en: `Hi, R.O.M Training Center! I’d like information about ${copy.name}. What class times and places are currently available?`,
+  de: `Hallo, R.O.M Training Center! Ich möchte mehr über ${copy.name} erfahren. Welche Kurszeiten und Plätze sind aktuell verfügbar?`,
+  it: `Ciao, R.O.M Training Center! Vorrei informazioni su ${copy.name}. Quali orari e posti sono attualmente disponibili?`,
+  fr: `Bonjour, R.O.M Training Center ! Je souhaite des informations sur ${copy.name}. Quels horaires et places sont actuellement disponibles ?`,
+  nl: `Hoi, R.O.M Training Center! Ik wil graag informatie over ${copy.name}. Welke lestijden en plekken zijn momenteel beschikbaar?`,
+}[lang];
+const whatsappUrl = `https://wa.me/${phone.replace('+', '')}?text=${encodeURIComponent(whatsappMessage)}`;
+const locationText = {
+  es: 'R.O.M Training Center · C/ Lanuza, 36 · 29009 Málaga',
+  en: 'R.O.M Training Center · C/ Lanuza, 36 · 29009 Málaga, Spain',
+  de: 'R.O.M Training Center · C/ Lanuza, 36 · 29009 Málaga, Spanien',
+  it: 'R.O.M Training Center · C/ Lanuza, 36 · 29009 Málaga, Spagna',
+  fr: 'R.O.M Training Center · C/ Lanuza, 36 · 29009 Málaga, Espagne',
+  nl: 'R.O.M Training Center · C/ Lanuza, 36 · 29009 Málaga, Spanje',
+}[lang];
+const ui = {
+  es: { home: 'Inicio', label: 'DISCIPLINA EN MÁLAGA', firstClass: 'PRIMERA CLASE GRATIS', address: 'CÓMO LLEGAR', faq: 'PREGUNTAS FRECUENTES', other: 'Ver todas las disciplinas', contact: 'CONSULTAR HORARIOS Y PLAZAS' },
+  en: { home: 'Home', label: 'TRAINING IN MÁLAGA', firstClass: 'YOUR FIRST CLASS IS FREE', address: 'GET DIRECTIONS', faq: 'FREQUENTLY ASKED QUESTIONS', other: 'View all disciplines', contact: 'ASK ABOUT TIMES AND AVAILABILITY' },
+  de: { home: 'Startseite', label: 'TRAINING IN MÁLAGA', firstClass: 'ERSTE STUNDE GRATIS', address: 'ROUTE ANSEHEN', faq: 'HÄUFIGE FRAGEN', other: 'Alle Disziplinen ansehen', contact: 'KURSZEITEN UND PLÄTZE ANFRAGEN' },
+  it: { home: 'Home', label: 'ALLENAMENTO A MÁLAGA', firstClass: 'LA PRIMA LEZIONE È GRATIS', address: 'INDICAZIONI', faq: 'DOMANDE FREQUENTI', other: 'Scopri tutte le discipline', contact: 'CHIEDI ORARI E DISPONIBILITÀ' },
+  fr: { home: 'Accueil', label: 'ENTRAÎNEMENT À MÁLAGA', firstClass: 'PREMIER COURS GRATUIT', address: 'ITINÉRAIRE', faq: 'QUESTIONS FRÉQUENTES', other: 'Voir toutes les disciplines', contact: 'DEMANDER LES HORAIRES ET DISPONIBILITÉS' },
+  nl: { home: 'Home', label: 'TRAINING IN MÁLAGA', firstClass: 'JE EERSTE LES IS GRATIS', address: 'ROUTE', faq: 'VEELGESTELDE VRAGEN', other: 'Bekijk alle disciplines', contact: 'VRAAG NAAR TIJDEN EN BESCHIKBAARHEID' },
+}[lang];
+const directionsUrl = 'https://maps.google.com/?q=Calle+Lanuza+36,+29009+M%C3%A1laga';
+const socialImageUrl = new URL(`${base}images/gallery/rom-training-floor.webp`, origin);
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${canonical.href}#webpage`,
+      url: canonical.href,
+      name: copy.title,
+      description: copy.description,
+      inLanguage: lang,
+      about: { '@id': `${businessUrl.href}#business` },
+      breadcrumb: { '@id': `${canonical.href}#breadcrumb` },
+      mainEntity: { '@id': `${canonical.href}#service` },
+      isPartOf: { '@id': `${businessUrl.href}#website` },
+    },
+    {
+      '@type': 'Service',
+      '@id': `${canonical.href}#service`,
+      name: copy.name,
+      description: copy.intro,
+      serviceType: copy.name,
+      provider: { '@id': `${businessUrl.href}#business` },
+      areaServed: { '@type': 'City', name: 'Málaga' },
+      availableChannel: {
+        '@type': 'ServiceChannel',
+        serviceUrl: whatsappUrl,
+        servicePhone: { '@type': 'ContactPoint', telephone: phone, contactType: 'customer service' },
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${canonical.href}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: ui.home, item: new URL(`${base}${lang}/`, origin).href },
+        { '@type': 'ListItem', position: 2, name: siteCopy.disciplinesLabel, item: new URL(`${base}${lang}/#disciplines`, origin).href },
+        { '@type': 'ListItem', position: 3, name: copy.name, item: canonical.href },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${canonical.href}#faq`,
+      inLanguage: lang,
+      mainEntity: copy.faq.map(([question, answer]) => ({
+        '@type': 'Question',
+        name: question,
+        acceptedAnswer: { '@type': 'Answer', text: answer },
+      })),
+    },
+    {
+      '@type': 'ImageObject',
+      '@id': `${canonical.href}#primary-image`,
+      contentUrl: socialImageUrl.href,
+      caption: copy.name,
+      inLanguage: lang,
+    },
+  ],
+};
+const openGraphLocale: Record<LanguageCode, string> = {
+  es: 'es_ES', en: 'en_GB', de: 'de_DE', it: 'it_IT', fr: 'fr_FR', nl: 'nl_NL',
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101112" />
+    <meta name="description" content={copy.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="R.O.M Training Center" />
+    <meta property="og:title" content={copy.title} />
+    <meta property="og:description" content={copy.description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:locale" content={openGraphLocale[lang]} />
+    {languageCodes.filter((code) => code !== lang).map((code) => <meta property="og:locale:alternate" content={openGraphLocale[code]} />)}
+    <meta property="og:image" content={socialImageUrl.href} />
+    <meta property="og:image:width" content="1360" />
+    <meta property="og:image:height" content="765" />
+    <meta property="og:image:alt" content={copy.name} />
+    <meta property="og:image:type" content="image/webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={copy.title} />
+    <meta name="twitter:description" content={copy.description} />
+    <meta name="twitter:image" content={socialImageUrl.href} />
+    <meta name="twitter:image:alt" content={copy.name} />
+    <title>{copy.title}</title>
+    <link rel="canonical" href={canonical.href} />
+    {languageCodes.map((code) => <link rel="alternate" hreflang={code} href={new URL(`${base}${code}/disciplines/${slug}/`, origin)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(`${base}es/disciplines/${slug}/`, origin)} />
+    <link rel="icon" type="image/png" sizes="400x400" href={`${base}images/rom-logo-outline.png`} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={`${base}${lang}/`} aria-label={siteCopy.logoAlt}>
+        <img src={`${base}images/rom-logo-outline.png`} alt="" width="48" height="48" />
+        <span>R.O.M <b>TRAINING CENTER</b></span>
+      </a>
+      <nav class="language-picker" aria-label={siteCopy.languageLabel}>
+        {languageCodes.map((code) => <a href={`${base}${code}/disciplines/${slug}/`} lang={code} aria-current={code === lang ? 'page' : undefined}>{languages[code].code}</a>)}
+      </nav>
+    </header>
+    <main>
+      <nav class="breadcrumbs" aria-label={siteCopy.mainNavLabel}>
+        <a href={`${base}${lang}/`}>{ui.home}</a><span aria-hidden="true">/</span>
+        <a href={`${base}${lang}/#disciplines`}>{siteCopy.disciplinesLabel}</a><span aria-hidden="true">/</span>
+        <span aria-current="page">{copy.name}</span>
+      </nav>
+      <article>
+        <p class="eyebrow">{ui.label} · {copy.name}</p>
+        <h1>{copy.name} <em>· MÁLAGA</em></h1>
+        <p class="lead">{copy.intro}</p>
+        <div class="actions">
+          <a class="button button-primary" href={whatsappUrl} target="_blank" rel="noopener noreferrer">{ui.contact}<span aria-hidden="true">↗</span></a>
+          <a class="button button-secondary" href="#faq">{ui.faq}</a>
+        </div>
+        <p class="free-trial">{ui.firstClass}</p>
+
+        <div class="information-grid">
+          <section class="information-card">
+            <p class="section-index">01 · {copy.name}</p>
+            <h2>{copy.focusTitle}</h2>
+            <p>{copy.focus}</p>
+          </section>
+          <section class="information-card">
+            <p class="section-index">02 · R.O.M / MÁLAGA</p>
+            <h2>{copy.formatTitle}</h2>
+            <p>{copy.format}</p>
+          </section>
+        </div>
+
+        <section class="location-card">
+          <div>
+            <p class="section-index">R.O.M TRAINING CENTER · MÁLAGA</p>
+            <h2>{locationText}</h2>
+            <p>{siteCopy.contactText}</p>
+          </div>
+          <a class="button button-secondary" href={directionsUrl} target="_blank" rel="noopener noreferrer">{ui.address}<span aria-hidden="true">↗</span></a>
+        </section>
+
+        <section id="faq" class="faq-section">
+          <p class="section-index">03 · {ui.faq}</p>
+          <h2>{ui.faq}</h2>
+          {copy.faq.map(([question, answer]) => (
+            <details>
+              <summary>{question}<span aria-hidden="true">+</span></summary>
+              <p>{answer}</p>
+            </details>
+          ))}
+        </section>
+
+        <a class="all-disciplines" href={`${base}${lang}/#disciplines`}>← {ui.other}</a>
+      </article>
+    </main>
+    <footer>
+      <a class="brand" href={`${base}${lang}/`}><span>R.O.M <b>TRAINING CENTER</b></span></a>
+      <span>{locationText}</span>
+      <a href={`tel:${phone}`}>{phone}</a>
+      <nav aria-label={siteCopy.languageLabel}>{languageCodes.map((code) => <a href={`${base}${code}/disciplines/${slug}/`} lang={code}>{languages[code].code}</a>)}</nav>
+    </footer>
+  </body>
+</html>
+
+<style>
+  @font-face{font-family:Inter;src:url('../../fonts/inter-latin.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+  @font-face{font-family:'Barlow Condensed';src:url('../../fonts/barlow-condensed-800.woff2') format('woff2');font-style:normal;font-weight:700 800;font-display:swap}
+  :root{font-family:Inter,Arial,sans-serif;color:#e8e8e5;background:#101112;font-synthesis:none;text-rendering:optimizeLegibility;--volt:#d9e346;--line:#303234;--muted:#aeb0a9;--display:'Barlow Condensed',Impact,sans-serif}
+  *{box-sizing:border-box}body{margin:0;min-width:320px;background:radial-gradient(ellipse at 9% 0,rgba(217,227,70,.08),transparent 30%),#101112;color:#e8e8e5}a{color:inherit}.site-header{min-height:74px;padding:12px clamp(20px,6vw,80px);display:flex;align-items:center;justify-content:space-between;gap:22px;border-bottom:1px solid #303234;background:#151617}.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none}.brand img{width:44px;height:44px;object-fit:contain;mix-blend-mode:screen}.brand>span{font:700 19px var(--display);letter-spacing:.07em}.brand b{color:var(--volt)}.language-picker,footer nav{display:flex;flex-wrap:wrap;gap:8px}.language-picker a,footer nav a{min-width:42px;min-height:42px;padding:10px;display:grid;place-items:center;border:1px solid #383a3b;text-decoration:none;font:600 9px ui-monospace,monospace}.language-picker a[aria-current=page]{color:var(--volt);border-color:var(--volt)}main{width:min(1040px,calc(100% - 40px));margin:0 auto;padding:30px 0 90px}.breadcrumbs{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 62px;color:#aeb0a9;font-size:11px}.breadcrumbs a{text-decoration:none}.breadcrumbs a:hover,.all-disciplines:hover{color:var(--volt)}.eyebrow,.section-index{margin:0;color:var(--volt);font:600 10px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase}h1{max-width:900px;margin:22px 0;font:800 clamp(56px,10vw,112px)/.86 var(--display);letter-spacing:-.02em;text-transform:uppercase}h1 em{color:var(--volt);font-style:normal}.lead{max-width:760px;margin:0;color:#c5c7be;font-size:clamp(16px,2vw,20px);line-height:1.75}.actions{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 12px}.button{min-height:52px;padding:0 18px;display:inline-flex;align-items:center;justify-content:space-between;gap:22px;text-decoration:none;font:700 9px ui-monospace,monospace;letter-spacing:.05em}.button-primary{background:var(--volt);color:#111}.button-secondary{border:1px solid #494b45;background:#202124;color:#eee}.button span{font-size:15px}.free-trial{color:var(--muted);font:600 9px ui-monospace,monospace;letter-spacing:.1em}.information-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:56px 0 18px}.information-card,.location-card{padding:clamp(22px,4vw,36px);background:#191a1c;border:1px solid var(--line)}h2{margin:16px 0 10px;font:700 clamp(27px,4vw,38px)/.96 var(--display);text-transform:uppercase}.information-card>p:last-child,.location-card>div>p:last-child,.faq-section details p{color:#c1c3bc;font-size:13px;line-height:1.8}.location-card{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:14px}.location-card h2{max-width:640px}.location-card>div>p:last-child{margin-bottom:0}.faq-section{margin-top:62px}.faq-section h2{font-size:clamp(34px,5vw,48px);margin:14px 0 24px}.faq-section details{border-top:1px solid #37393a}.faq-section details:last-child{border-bottom:1px solid #37393a}.faq-section summary{min-height:58px;display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;cursor:pointer;font-size:13px;font-weight:600}.faq-section summary::-webkit-details-marker{display:none}.faq-section summary span{color:var(--volt);font-size:21px}.faq-section details p{max-width:760px;margin:0;padding:0 0 18px}.all-disciplines{display:inline-flex;min-height:44px;align-items:center;margin-top:26px;color:#c5c7be;text-decoration:none;font:600 9px ui-monospace,monospace;letter-spacing:.04em}footer{min-height:82px;padding:20px clamp(20px,6vw,80px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;border-top:1px solid #303234;background:#0b0c0d;color:#aeb0a9;font:500 9px ui-monospace,monospace}footer .brand{color:#eee}footer nav a{min-width:36px;min-height:36px;padding:7px}@media(max-width:680px){main{padding-top:22px}.breadcrumbs{margin-bottom:42px}.information-grid{grid-template-columns:1fr;margin-top:40px}.location-card{align-items:flex-start;flex-direction:column}.location-card .button{width:100%}footer{align-items:flex-start;flex-direction:column}}
+</style>

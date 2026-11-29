@@ -1,0 +1,14 @@
+---
+import DisciplinePage from '../../../components/DisciplinePage.astro';
+import { disciplineSlugs, type DisciplineSlug } from '../../../data/disciplinePages';
+import { languageCodes, type LanguageCode } from '../../../data/translations';
+
+export function getStaticPaths() {
+  return languageCodes.flatMap((lang) => disciplineSlugs.map((slug) => ({ params: { lang, slug } })));
+}
+
+const lang = Astro.params.lang as LanguageCode;
+const slug = Astro.params.slug as DisciplineSlug;
+---
+
+<DisciplinePage lang={lang} slug={slug} />
