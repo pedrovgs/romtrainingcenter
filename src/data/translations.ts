@@ -19,7 +19,7 @@ export const languages = {
       { name: 'Alex', role: 'ENTRENADOR', bio: 'Cuando creas que no puedes, simplemente hazlo.', image: 'alex.webp', alt: 'Alex, entrenador de R.O.M Training Center' },
       { name: 'Diego', role: 'ENTRENADOR', bio: 'Entrena duro. Sigue aprendiendo.', image: 'diego.webp', alt: 'Diego, entrenador de R.O.M Training Center' },
     ],
-    kicker: 'ENTRENAMIENTO FUNCIONAL · MÁLAGA',
+    kicker: 'TRAINING CENTER · MÁLAGA',
     heroTitle: 'PONTE FUERTE,<br />GANA <em>SALUD</em>',
     heroText: 'Entrenamiento integral en grupos reducidos, guiado por un entrenador y adaptado a tu nivel. Mejora tu fuerza, movilidad y resistencia cardiovascular en un ambiente divertido y motivador.',
     freeTrial: 'PRIMERA CLASE GRATIS', viewPlans: 'VER TARIFAS', liveSchedule: 'CONSULTA EL HORARIO',
@@ -84,7 +84,7 @@ export const languages = {
       { name: 'Alex', role: 'COACH', bio: "When you think you can't do something, just do it.", image: 'alex.webp', alt: 'Alex, coach at R.O.M Training Center' },
       { name: 'Diego', role: 'COACH', bio: 'Train hard. Keep learning.', image: 'diego.webp', alt: 'Diego, coach at R.O.M Training Center' },
     ],
-    kicker: 'FUNCTIONAL TRAINING · MÁLAGA', heroTitle: 'GET STRONG,<br />GET <em>HEALTHY</em>',
+    kicker: 'TRAINING CENTER · MÁLAGA', heroTitle: 'GET STRONG,<br />GET <em>HEALTHY</em>',
     heroText: 'Well-rounded training in small groups, led by a coach and adapted to your level. Build strength, mobility and cardiovascular endurance in a fun, motivating environment.',
     freeTrial: 'YOUR FIRST CLASS IS FREE', viewPlans: 'VIEW PRICING', liveSchedule: 'VIEW THE CLASS SCHEDULE',
     introLabel: 'RANGE OF MOTION', introTitle: 'TRAIN AT YOUR PACE. <em>GO BEYOND.</em>',
@@ -135,7 +135,7 @@ export const languages = {
       { name: 'Funcional', text: 'Funktionelle Bewegungen und Übungen für verschiedene Niveaus zur Verbesserung alltagsnaher körperlicher Fähigkeiten.' },
       { name: 'Deka', text: 'Stationsbasiertes Hybridtraining mit Kraft- und Konditionselementen.' },
       { name: 'Xenom', text: 'Eine Trainingsdisziplin im R.O.M. Das Studio informiert über aktuelle Formate und Kurse.' },
-    ], kicker: 'FUNKTIONELLES TRAINING · MÁLAGA', heroTitle: 'GIB ALLES,<br />BLEIB <em>GESUND</em>',
+    ], kicker: 'TRAINING CENTER · MÁLAGA', heroTitle: 'GIB ALLES,<br />BLEIB <em>GESUND</em>',
     coachesLabel: 'DAS TEAM', coachesTitle: 'TRAINER, DIE DICH <em>WEITERBRINGEN.</em>', coachesText: 'Lerne das Trainerteam des R.O.M Training Center kennen.', coachPlaceholder: '', coaches: [
       { name: 'Fran', role: 'TRAINER', bio: 'Konstanz schlägt Talent.', image: 'fran.webp', alt: 'Fran, Trainer im R.O.M Training Center' },
       { name: 'Fer', role: 'TRAINER', bio: 'Der Körper erreicht, woran der Geist glaubt.', image: 'fer.webp', alt: 'Fer, Trainer im R.O.M Training Center' },
@@ -173,7 +173,7 @@ export const languages = {
       { name: 'Allenamento funzionale', text: 'Movimenti ed esercizi funzionali adattati a diversi livelli per sviluppare capacità fisiche utili.' },
       { name: 'Deka', text: 'Allenamento ibrido a stazioni che combina forza e condizionamento.' },
       { name: 'Xenom', text: 'Disciplina disponibile da R.O.M. Chiedi al centro informazioni sui formati e le sessioni attuali.' },
-    ], kicker: 'ALLENAMENTO FUNZIONALE · MÁLAGA', heroTitle: 'DIVENTA FORTE,<br />SCEGLI LA <em>SALUTE</em>', heroText: 'Allenamento completo in piccoli gruppi, seguito da un coach e adattato al tuo livello. Migliora forza, mobilità e resistenza cardiovascolare in un ambiente divertente e motivante.', freeTrial: 'LA PRIMA LEZIONE È GRATIS', viewPlans: 'VEDI LE TARIFFE', liveSchedule: 'CONSULTA GLI ORARI',
+    ], kicker: 'TRAINING CENTER · MÁLAGA', heroTitle: 'DIVENTA FORTE,<br />SCEGLI LA <em>SALUTE</em>', heroText: 'Allenamento completo in piccoli gruppi, seguito da un coach e adattato al tuo livello. Migliora forza, mobilità e resistenza cardiovascolare in un ambiente divertente e motivante.', freeTrial: 'LA PRIMA LEZIONE È GRATIS', viewPlans: 'VEDI LE TARIFFE', liveSchedule: 'CONSULTA GLI ORARI',
     coachesLabel: 'IL TEAM', coachesTitle: 'ALLENATORI CHE TI AIUTANO A <em>CRESCERE.</em>', coachesText: 'Scopri il team di allenatori di R.O.M Training Center.', coachPlaceholder: '', coaches: [
       { name: 'Fran', role: 'ALLENATORE', bio: 'La costanza batte il talento.', image: 'fran.webp', alt: 'Fran, allenatore da R.O.M Training Center' },
       { name: 'Fer', role: 'ALLENATORE', bio: 'Il corpo raggiunge ciò in cui la mente crede.', image: 'fer.webp', alt: 'Fer, allenatore da R.O.M Training Center' },
@@ -206,7 +206,7 @@ export const languages = {
       { name: 'Entraînement fonctionnel', text: 'Mouvements et exercices fonctionnels adaptés à différents niveaux pour développer des capacités physiques utiles.' },
       { name: 'Deka', text: 'Entraînement hybride par ateliers, combinant force et conditionnement physique.' },
       { name: 'Xenom', text: 'Discipline proposée chez R.O.M. Renseignez-vous auprès du centre sur les formats et séances actuels.' },
-    ], kicker: 'ENTRAÎNEMENT FONCTIONNEL · MÁLAGA', heroTitle: 'GAGNEZ EN FORCE,<br />CHOISISSEZ LA <em>SANTÉ</em>', heroText: 'Un entraînement complet en petits groupes, encadré par un coach et adapté à votre niveau. Développez force, mobilité et endurance cardiovasculaire dans une ambiance motivante.', freeTrial: 'VOTRE PREMIER COURS EST GRATUIT', viewPlans: 'VOIR LES TARIFS', liveSchedule: 'CONSULTER LES HORAIRES',
+    ], kicker: 'TRAINING CENTER · MÁLAGA', heroTitle: 'GAGNEZ EN FORCE,<br />CHOISISSEZ LA <em>SANTÉ</em>', heroText: 'Un entraînement complet en petits groupes, encadré par un coach et adapté à votre niveau. Développez force, mobilité et endurance cardiovasculaire dans une ambiance motivante.', freeTrial: 'VOTRE PREMIER COURS EST GRATUIT', viewPlans: 'VOIR LES TARIFS', liveSchedule: 'CONSULTER LES HORAIRES',
     coachesLabel: 'L’ÉQUIPE', coachesTitle: 'DES ENTRAÎNEURS POUR VOUS <em>AIDER À PROGRESSER.</em>', coachesText: 'Découvrez l’équipe d’entraîneurs de R.O.M Training Center.', coachPlaceholder: '', coaches: [
       { name: 'Fran', role: 'ENTRAÎNEUR', bio: 'La constance vaut mieux que le talent.', image: 'fran.webp', alt: 'Fran, entraîneur chez R.O.M Training Center' },
       { name: 'Fer', role: 'ENTRAÎNEUR', bio: 'Le corps accomplit ce en quoi l’esprit croit.', image: 'fer.webp', alt: 'Fer, entraîneur chez R.O.M Training Center' },
@@ -239,7 +239,7 @@ export const languages = {
       { name: 'Functionele training', text: 'Functionele bewegingen en oefeningen voor verschillende niveaus om praktische fysieke vaardigheden op te bouwen.' },
       { name: 'Deka', text: 'Hybride training met stations waarin kracht en conditie worden gecombineerd.' },
       { name: 'Xenom', text: 'Een trainingsdiscipline bij R.O.M. Vraag de gym naar de huidige vorm en lessen.' },
-    ], kicker: 'FUNCTIONELE TRAINING · MÁLAGA', heroTitle: 'WORD STERK,<br />KIES VOOR <em>GEZONDHEID</em>', heroText: 'Complete training in kleine groepen, begeleid door een trainer en afgestemd op jouw niveau. Verbeter je kracht, mobiliteit en conditie in een leuke, motiverende omgeving.', freeTrial: 'JE EERSTE LES IS GRATIS', viewPlans: 'BEKIJK TARIEVEN', liveSchedule: 'BEKIJK HET LESROOSTER',
+    ], kicker: 'TRAINING CENTER · MÁLAGA', heroTitle: 'WORD STERK,<br />KIES VOOR <em>GEZONDHEID</em>', heroText: 'Complete training in kleine groepen, begeleid door een trainer en afgestemd op jouw niveau. Verbeter je kracht, mobiliteit en conditie in een leuke, motiverende omgeving.', freeTrial: 'JE EERSTE LES IS GRATIS', viewPlans: 'BEKIJK TARIEVEN', liveSchedule: 'BEKIJK HET LESROOSTER',
     coachesLabel: 'HET TEAM', coachesTitle: 'TRAINERS DIE JE HELPEN <em>VOORUIT TE GAAN.</em>', coachesText: 'Maak kennis met het trainersteam van R.O.M Training Center.', coachPlaceholder: '', coaches: [
       { name: 'Fran', role: 'TRAINER', bio: 'Consistentie verslaat talent.', image: 'fran.webp', alt: 'Fran, trainer bij R.O.M Training Center' },
       { name: 'Fer', role: 'TRAINER', bio: 'Het lichaam bereikt wat de geest gelooft.', image: 'fer.webp', alt: 'Fer, trainer bij R.O.M Training Center' },

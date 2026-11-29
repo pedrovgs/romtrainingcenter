@@ -34,6 +34,14 @@ const uiLabels: Record<LanguageCode, { country: string; coach: string; coachFoun
   fr: { country: 'ESPAGNE', coach: 'ENTRAÎNEUR', coachFounder: 'ENTRAÎNEUR ET FONDATEUR', galleryImage: 'Agrandir la photo', platform: 'HORAIRES DES COURS' },
   nl: { country: 'SPANJE', coach: 'TRAINER', coachFounder: 'TRAINER EN OPRICHTER', galleryImage: 'Foto vergroten', platform: 'LESROOSTER' },
 };
+const heroAnimationLabels: Record<LanguageCode, string> = {
+  es: 'Emblema de R.O.M. Haz clic tres veces para ver una animación sorpresa.',
+  en: 'R.O.M. emblem. Click three times for a surprise animation.',
+  de: 'R.O.M.-Emblem. Klicke dreimal für eine Überraschungsanimation.',
+  it: 'Emblema R.O.M. Fai clic tre volte per una sorpresa animata.',
+  fr: 'Emblème R.O.M. Cliquez trois fois pour découvrir une animation surprise.',
+  nl: 'R.O.M.-embleem. Klik drie keer voor een verrassingsanimatie.',
+};
 const ui = uiLabels[lang];
 const reviewsCopy: Record<LanguageCode, { label: string; title: string; text: string; button: string; rating: string; location: string }> = {
   es: { label: 'OPINIONES', title: 'VOCES DE LA COMUNIDAD.', text: 'Lee estas reseñas de cinco estrellas compartidas en Google.', button: 'LEER OPINIONES EN GOOGLE', rating: '5 de 5 estrellas', location: 'CERCA DEL CENTRO DE MÁLAGA' },
@@ -257,7 +265,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
     <meta name="twitter:description" content={copy.metaDescription} />
     <meta name="twitter:image" content={socialImageUrl.href} />
     <meta name="twitter:image:alt" content={galleryPhotos[2].alt[lang]} />
-    <title>{copy.metaTitle}</title>
+    <title>R.O.M. Training Center - Málaga</title>
     <link rel="canonical" href={canonical} />
     {languageCodes.map((code) => <link rel="alternate" hreflang={code} href={new URL(`${base}${code}/`, origin)} />)}
     <link rel="alternate" hreflang="x-default" href={new URL(`${base}es/`, origin)} />
@@ -338,7 +346,11 @@ const openGraphLocale: Record<LanguageCode, string> = {
           </div>
         </div>
         <div class="hero-art">
-          <div class="art-ring"></div><img src={`${base}images/rom-logo-outline.png`} alt={copy.emblemAlt} width="400" height="400" loading="eager" fetchpriority="high" />
+          <div class="art-ring"></div>
+          <button class="hero-art-trigger" type="button" aria-label={heroAnimationLabels[lang]}>
+            <img src={`${base}images/rom-logo-outline.png`} alt="" width="400" height="400" loading="eager" fetchpriority="high" />
+          </button>
+          <div class="hero-animation-stage" data-animation-base={`${base}images/animations/`} aria-hidden="true"></div>
           <span class="art-caption">{copy.artCaption}</span>
           <span class="art-vertical">{copy.artVertical}</span>
         </div>
@@ -662,6 +674,56 @@ const openGraphLocale: Record<LanguageCode, string> = {
         });
       })();
     </script>
+    <script>
+      const heroImageButton = document.querySelector<HTMLButtonElement>('.hero-art-trigger');
+      const animationStage = document.querySelector<HTMLElement>('.hero-animation-stage');
+
+      if (heroImageButton && animationStage) {
+        document.body.appendChild(animationStage);
+        let clickCount = 0;
+        let queuedAnimations = 0;
+        let animationModule: typeof import('../lib/hero-tile-animation') | undefined;
+        let moduleLoad: Promise<typeof import('../lib/hero-tile-animation')> | undefined;
+
+        const requestAnimation = () => {
+          queuedAnimations += 1;
+
+          if (animationModule) {
+            animationModule.queueHeroTileAnimation(animationStage);
+            queuedAnimations -= 1;
+            return;
+          }
+
+          if (!moduleLoad) {
+            moduleLoad = import('../lib/hero-tile-animation')
+              .then((module) => {
+                animationModule = module;
+                while (queuedAnimations > 0) {
+                  animationModule.queueHeroTileAnimation(animationStage);
+                  queuedAnimations -= 1;
+                }
+                return module;
+              })
+              .catch((error: unknown) => {
+                moduleLoad = undefined;
+                queuedAnimations = 0;
+                clickCount = 0;
+                console.error('Could not load the hero animation.', error);
+                throw error;
+              });
+            void moduleLoad.catch(() => {});
+          }
+        };
+
+        heroImageButton.addEventListener('click', () => {
+          clickCount += 1;
+          if (clickCount === 3) {
+            clickCount = 0;
+            requestAnimation();
+          }
+        });
+      }
+    </script>
 
     <footer class="site-footer" id="contact">
       <div class="footer-main">
@@ -774,4 +836,9 @@ const openGraphLocale: Record<LanguageCode, string> = {
   [data-scroll-reveal="pending"]{opacity:0;transform:translateY(44px)}
   [data-scroll-reveal="visible"]{opacity:1;transform:translateY(0)}
   @media(prefers-reduced-motion:reduce){[data-scroll-reveal="pending"],[data-scroll-reveal="visible"]{opacity:1;transform:none;transition:none;will-change:auto}}
+  .hero-art-trigger{position:absolute;z-index:3;inset:15%;width:70%;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
+  .hero-art-trigger:focus-visible{outline:3px solid var(--volt);outline-offset:8px}
+  .hero-art-trigger img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero-animation-stage{position:fixed;z-index:25;left:0;bottom:0;width:min(14.625vh,55vw,240px);max-height:26vh;aspect-ratio:9/16;pointer-events:none}
+  .hero-animation-stage canvas{display:block;width:100%;height:100%}
 </style>

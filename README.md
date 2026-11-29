@@ -25,6 +25,30 @@ npm run preview
 
 The production site is generated in `dist/`; the project URL base is configured once in `astro.config.mjs`.
 
+## PixiJS animations
+
+PixiJS is available for browser-side tile and spritesheet animations. Use `src/lib/pixi.ts` to create a transparent canvas that resizes with its host; initialize it from a client-side script, not Astro frontmatter. For example, load a PixiJS spritesheet and play one of its named animations:
+
+```ts
+import { AnimatedSprite, Assets, Spritesheet } from 'pixi.js';
+import { createPixiApplication } from '../lib/pixi';
+
+const container = document.querySelector<HTMLElement>('[data-pixi-stage]');
+if (container) {
+  const app = await createPixiApplication(container);
+  const sheet = await Assets.load<Spritesheet>(`${import.meta.env.BASE_URL}images/animations/tiles.json`);
+  const animation = new AnimatedSprite(sheet.animations.run);
+  animation.anchor.set(0.5);
+  animation.position.set(app.screen.width / 2, app.screen.height / 2);
+  animation.play();
+  app.stage.addChild(animation);
+}
+```
+
+Place spritesheet JSON and image assets in `public/images/animations/`. Include the site base in asset URLs so they also work on the GitHub Pages project path. Destroy the application with `app.destroy({ removeView: true }, { children: true })` when its host is removed.
+
+The landing-page hero has a PixiJS surprise animation: click the emblem three times to play one of two weightlifting spritesheets once. The animation uses 240 frames from the original 24 fps video, displayed in a fixed bottom-left viewport stage capped at 20% of screen height. The downsized transparent WebP sheets are around 2 MB each. Additional groups of three clicks queue another one-shot animation without restarting or interrupting playback. PixiJS and the randomly selected animation sheet are loaded only after the first three clicks; the application and any previously selected sheets stay cached for subsequent playback.
+
 ## Site content and translations
 
 - `src/data/translations.ts` contains the page copy, FAQs, training descriptions, and monthly plans for all six languages.

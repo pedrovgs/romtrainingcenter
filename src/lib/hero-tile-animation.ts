@@ -1,0 +1,79 @@
+import { AnimatedSprite, Assets, Spritesheet, Texture } from 'pixi.js';
+import { createPixiApplication } from './pixi';
+
+const animationFolders = ['fer_squat_snatch', 'fran_clean_and_jerk'] as const;
+const animationFrames = new Map<string, Promise<Texture[]>>();
+const animationBaseByFolder = new Map<string, string>();
+let application: Awaited<ReturnType<typeof createPixiApplication>> | undefined;
+let applicationContainer: HTMLElement | undefined;
+let animationQueue = Promise.resolve();
+
+function loadAnimationFrames(folder: string): Promise<Texture[]> {
+  let framesPromise = animationFrames.get(folder);
+  if (!framesPromise) {
+    const assetBase = animationBaseByFolder.get(folder) ?? '';
+    framesPromise = (async () => {
+      const response = await fetch(`${assetBase}${folder}/spritesheet.json`);
+      if (!response.ok) throw new Error(`Could not load animation sheet (${response.status}).`);
+      const sheetData = await response.json();
+      const texture = await Assets.load<Texture>(`${assetBase}${folder}/spritesheet.webp`);
+      const sheet = new Spritesheet(texture, sheetData);
+      await sheet.parse();
+
+      const frames = sheet.animations.gemini;
+      if (!frames?.length) throw new Error('The animation spritesheet has no frames.');
+      return frames;
+    })();
+    animationFrames.set(folder, framesPromise);
+    framesPromise.catch(() => animationFrames.delete(folder));
+  }
+  return framesPromise;
+}
+
+async function playRandomHeroAnimation(container: HTMLElement): Promise<void> {
+  const folder = animationFolders[Math.floor(Math.random() * animationFolders.length)];
+  const assetBase = container.dataset.animationBase ?? '';
+  animationBaseByFolder.set(folder, assetBase);
+  let sprite: AnimatedSprite | undefined;
+
+  if (!application || applicationContainer !== container) {
+    application?.destroy({ removeView: true }, { children: true });
+    application = await createPixiApplication(container);
+    applicationContainer = container;
+  }
+
+  try {
+    const frames = await loadAnimationFrames(folder);
+    sprite = new AnimatedSprite(frames.map((texture) => ({ texture, time: 1000 / 30 })));
+    const scale = Math.min(application.screen.width / 180, application.screen.height / 320);
+    sprite.anchor.set(0.5);
+    sprite.position.set(application.screen.width / 2, application.screen.height / 2);
+    sprite.scale.set(scale);
+    sprite.loop = false;
+    application.stage.addChild(sprite);
+
+    await new Promise<void>((resolve) => {
+      sprite!.onComplete = () => {
+        sprite!.destroy();
+        sprite = undefined;
+        resolve();
+      };
+      sprite!.play();
+    });
+  } catch (error) {
+    sprite?.destroy();
+    application?.destroy({ removeView: true }, { children: true });
+    application = undefined;
+    applicationContainer = undefined;
+    throw error;
+  }
+}
+
+/** Queue one-shot animations so new triggers never restart in-progress playback. */
+export function queueHeroTileAnimation(container: HTMLElement): void {
+  animationQueue = animationQueue
+    .then(() => playRandomHeroAnimation(container))
+    .catch((error: unknown) => {
+      console.error('Could not play the hero animation.', error);
+    });
+}
