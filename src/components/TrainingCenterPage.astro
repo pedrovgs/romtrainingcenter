@@ -642,10 +642,19 @@ const openGraphLocale: Record<LanguageCode, string> = {
         const observer = new IntersectionObserver((entries, currentObserver) => {
           entries.forEach((entry) => {
             if (!entry.isIntersecting) return;
+            const reveal = entry.target.animate([
+              { opacity: 0, transform: 'translateY(44px)' },
+              { opacity: 1, transform: 'translateY(0)' },
+            ], {
+              duration: 850,
+              easing: 'cubic-bezier(.16, 1, .3, 1)',
+              fill: 'both',
+            });
+            reveal.onfinish = () => reveal.cancel();
             entry.target.dataset.scrollReveal = 'visible';
             currentObserver.unobserve(entry.target);
           });
-        }, { threshold: 0.12, rootMargin: '0px 0px -48px 0px' });
+        }, { threshold: 0.08, rootMargin: '0px 0px -64px 0px' });
 
         sections.forEach((section) => {
           section.dataset.scrollReveal = 'pending';
@@ -734,6 +743,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
   .discipline-official-logo{position:relative;z-index:1;width:min(78%,280px);height:auto;max-height:76px;object-fit:contain;filter:drop-shadow(0 3px 12px #0006)}.discipline-card-1 .discipline-official-logo,.discipline-card-5 .discipline-official-logo{padding:10px 15px;background:#f4f4f0;border-radius:4px;filter:none}.discipline-card-2 .discipline-official-logo{width:min(82%,300px)}.discipline-card-3 .discipline-athx-logo{width:128px;height:128px;max-height:128px;object-fit:contain;mix-blend-mode:screen;filter:none}
   .review-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}.review-card{min-width:0;padding:20px;background:#1a1b1d;border:1px solid #343638}.review-rating{display:flex;align-items:center;gap:9px;color:var(--volt);font:700 15px var(--mono);letter-spacing:.12em}.review-rating span{color:#aeb0a9;font-size:9px;letter-spacing:0}.review-card blockquote{margin:17px 0 21px;color:#e3e4de;font-size:12px;line-height:1.75}.review-author{display:flex;align-items:center;gap:10px;padding-top:13px;border-top:1px solid #37393a;color:#e5e6df;font-size:10px;font-weight:600}.review-author img{width:42px;height:42px;flex:0 0 42px;border-radius:50%;object-fit:cover}.review-author small{margin-left:auto;color:#a8aaa2;font:600 8px var(--mono)}
   @media(max-width:760px){.discipline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.discipline-art{height:160px}.discipline-info{padding:16px 15px 8px}.discipline-link{margin-inline:15px}.reviews-panel{grid-template-columns:1fr;gap:26px;padding:32px 24px 48px}.reviews-mark{width:112px;height:112px}.reviews-mark span{font-size:29px}.reviews-copy h2{font-size:clamp(38px,9vw,54px)}.review-grid{grid-template-columns:1fr}.review-card{padding:18px}.instagram-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.instagram-tile-overlay{padding:12px}.instagram-tile-caption{font-size:10px}.photo-gallery-rail{gap:9px;margin-right:-24px;padding-right:24px}.photo-gallery-item{flex-basis:min(78vw,330px)}.photo-gallery-image{height:clamp(300px,94vw,430px)}.photo-gallery-caption{min-height:40px;padding-inline:11px;font-size:8px}}
+  @media(max-width:760px){.instagram-gallery{display:flex;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#55583f #191a1b;margin-right:-24px;padding:0 24px 12px 0}.instagram-tile{flex:0 0 min(78vw,310px);scroll-snap-align:start}.instagram-tile video{height:clamp(240px,68vw,300px);aspect-ratio:auto;object-fit:cover}}
   @media(max-width:760px){.location-map-card{grid-template-columns:1fr}.location-map-frame{min-height:300px;grid-row:2}.location-map-info{padding:27px 24px}}
   @media(max-width:430px){.discipline-grid{grid-template-columns:1fr}.discipline-art{height:185px}.discipline-info p{min-height:0;padding-bottom:8px}.reviews-panel{padding:27px 20px 48px}.reviews-location{right:12px;font-size:6px}}
   .reviews-mark{width:min(100%,260px);height:auto;overflow:visible;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:0;border-radius:0;box-shadow:none}
@@ -745,6 +755,9 @@ const openGraphLocale: Record<LanguageCode, string> = {
   .review-card{padding:16px}
   .review-card blockquote{font-size:11px;line-height:1.65}
   .reviews-location{position:static;grid-column:1/-1;justify-self:end;margin-top:-10px;text-align:right;line-height:1.5}
+  .button,.header-cta,.mobile-menu-cta,.map-directions,.instagram-follow,.language-picker summary{border-radius:6px}
+  .photo-gallery-item{border-radius:6px}
+  .photo-gallery-image{border-radius:inherit}
   .partners-section{padding:50px clamp(24px,10vw,150px);background:#151617;border-top:1px solid #252729}
   .partners-inner{max-width:1180px;margin:auto;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:40px}
   .partners-copy h2{margin:13px 0 8px;color:#f0f0eb;font:700 clamp(29px,3.8vw,42px)/.95 var(--display);text-transform:uppercase}
@@ -758,7 +771,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
   @media(max-width:760px){.partners-section{padding:42px 24px}.partners-inner{grid-template-columns:1fr;gap:26px}.partners-logos a{min-height:100px;padding:14px 12px 10px}}
   @media(max-width:430px){.partners-section{padding:38px 20px}.partners-logos{gap:8px}.partners-logos a{min-height:88px;padding:10px 8px;gap:7px}.partners-logos img{height:36px}.partners-logos span{font-size:6px;letter-spacing:.06em}}
   .program-card,.discipline-card{color:inherit;text-decoration:none}.discipline-card{display:block}.program-card:focus-visible,.discipline-card:focus-visible{outline:3px solid var(--volt);outline-offset:3px}
-  [data-scroll-reveal="pending"]{opacity:0;transition:opacity 1.1s ease-in-out}
-  [data-scroll-reveal="visible"]{opacity:1}
-  @media(prefers-reduced-motion:reduce){[data-scroll-reveal="pending"],[data-scroll-reveal="visible"]{opacity:1;transition:none}}
+  [data-scroll-reveal="pending"]{opacity:0;transform:translateY(44px)}
+  [data-scroll-reveal="visible"]{opacity:1;transform:translateY(0)}
+  @media(prefers-reduced-motion:reduce){[data-scroll-reveal="pending"],[data-scroll-reveal="visible"]{opacity:1;transform:none;transition:none;will-change:auto}}
 </style>
