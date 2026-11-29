@@ -8,6 +8,30 @@ let application: Awaited<ReturnType<typeof createPixiApplication>> | undefined;
 let applicationContainer: HTMLElement | undefined;
 let animationQueue = Promise.resolve();
 
+async function setAnimationVisible(container: HTMLElement, visible: boolean): Promise<void> {
+  if (container.classList.contains('is-visible') === visible) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    container.classList.toggle('is-visible', visible);
+    return;
+  }
+
+  await new Promise<void>((resolve) => {
+    const finish = () => {
+      window.clearTimeout(timeout);
+      container.removeEventListener('transitionend', onTransitionEnd);
+      resolve();
+    };
+    const onTransitionEnd = (event: TransitionEvent) => {
+      if (event.target === container && event.propertyName === 'opacity') finish();
+    };
+    const timeout = window.setTimeout(finish, 450);
+
+    container.addEventListener('transitionend', onTransitionEnd);
+    container.classList.toggle('is-visible', visible);
+  });
+}
+
 function loadAnimationFrames(folder: string): Promise<Texture[]> {
   let framesPromise = animationFrames.get(folder);
   if (!framesPromise) {
@@ -51,16 +75,24 @@ async function playRandomHeroAnimation(container: HTMLElement): Promise<void> {
     sprite.scale.set(scale);
     sprite.loop = false;
     application.stage.addChild(sprite);
+    let completed = false;
 
     await new Promise<void>((resolve) => {
-      sprite!.onComplete = () => {
-        sprite!.destroy();
+      const finish = () => {
+        if (completed) return;
+        completed = true;
+        sprite?.destroy();
         sprite = undefined;
         resolve();
       };
+      sprite!.onComplete = () => {
+        void setAnimationVisible(container, false).finally(finish);
+      };
+      void setAnimationVisible(container, true);
       sprite!.play();
     });
   } catch (error) {
+    await setAnimationVisible(container, false);
     sprite?.destroy();
     application?.destroy({ removeView: true }, { children: true });
     application = undefined;

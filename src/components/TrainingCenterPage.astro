@@ -94,39 +94,99 @@ const instagramPosts = [
 ];
 const galleryBase = `${base}images/gallery/`;
 const gallerySrcset = (file: string) => `${galleryBase}${file.replace('.webp', '-480.webp')} 480w, ${galleryBase}${file.replace('.webp', '-800.webp')} 800w`;
-const reviews: Record<LanguageCode, Array<{ author: string; quote: string; image: string; imageAlt: string }>> = {
+// Review text and matching Google profile avatars were captured from the user's saved results.
+const reviewers = [
+  { author: 'Pedro Vicente Gómez Sánchez', image: 'pedro-vicente-gomez.png' },
+  { author: 'michael byrne', image: 'michael-byrne.png' },
+  { author: 'Javier Espinosa Pérez', image: 'javier-espinosa-perez.png' },
+  { author: 'Raquel Vidal Ruiz', image: 'raquel-vidal-ruiz.png' },
+  { author: 'Francisco Javier Trujillo Mata', image: 'francisco-javier-trujillo-mata.png' },
+  { author: 'Facundo Nazareno Navarro Gomez', image: 'facundo-nazareno-navarro-gomez.png' },
+  { author: 'Sofia Khoruzha', image: 'sofia-khoruzha.png' },
+  { author: 'Teresa Pérez', image: 'teresa-perez.png' },
+  { author: 'Laura E. Gallardo', image: 'laura-e-gallardo.png' },
+];
+const reviewQuotes: Record<LanguageCode, string[]> = {
   es: [
-    { author: 'Facundo Nazareno Navarro Gomez', quote: 'Experiencia súper acogedora. Es como si estuvieras entrenando con amigos de toda la vida. Así dan ganas de ir todos los días al gym y no fallar nunca. Muy recomendable 💪', image: 'facundo.png', imageAlt: 'Foto de perfil de Facundo, autor de una reseña de Google' },
-    { author: 'Noel H', quote: 'Vinimos a Málaga un mes por trabajo y en R.O.M nos hemos sentido como en casa. Tienen un horario amplio con variedad de clases y, al ser en grupos pequeños, tanto el coach como los compañeros están pendientes de ti.', image: 'noel.webp', imageAlt: 'Foto de perfil de Noel, autor de una reseña de Google' },
-    { author: 'MC', quote: 'Un box fantástico en pleno corazón de Málaga. Gran comunidad y entrenadores muy cualificados. Estuve un mes con ellos y disfruté de cada sesión. No te pierdas el entrenamiento especial del sábado: ¡es imprescindible!', image: 'mc.webp', imageAlt: 'Foto de perfil de MC, autor de una reseña de Google' },
+    '¡El mejor centro de entrenamiento y los mejores entrenadores de Málaga!',
+    'Este box de CrossFit es INCREÍBLE. Llevo 15 años o más practicando CrossFit y, cuando viajo, intento entrenar en boxes locales. Acabo de pasar 6 semanas en Málaga y…',
+    'Llevo menos de un año entrenando aquí y desde el primer día te hacen sentir como en familia. Lo primero que preguntan siempre es por tu condición física y tus lesiones…',
+    'Después de varios meses en ROM y en mi último día por motivos de desplazamiento, puedo decir que ha superado todas mis expectativas. Llegué sin experiencia…',
+    'Una experiencia súper acogedora. Es como entrenar con amigos de toda la vida. Dan ganas de ir al gym todos los días y no fallar nunca. ¡Muy recomendable! 💪',
+    'Ambiente súper sano, entrenos durísimos. Profesionales y humanos increíbles. Estoy feliz de haber conocido a Fran y a los chicos, que siempre nos ayudan…',
+    'Vinimos a Málaga un mes por trabajo y en R.O.M nos sentimos como en casa. Tienen muchos horarios y variedad de clases; al ser grupos pequeños…',
+    'Una vez que empiezas a entrenar aquí, ya no puedes parar. He encontrado el deporte perfecto y un ambiente inmejorable. No puedo más que agradecer…',
+    'Entrenos de calidad, exigentes, y se nota que el equipo se implica de verdad para ayudarte a mejorar, adaptando siempre los ejercicios a tus…',
   ],
   en: [
-    { author: 'Facundo Nazareno Navarro Gomez', quote: 'Such a welcoming experience. It feels like training with lifelong friends. It makes you want to go to the gym every day and never miss a session. Highly recommended 💪', image: 'facundo.png', imageAlt: 'Profile photo of Facundo, Google reviewer' },
-    { author: 'Noel H', quote: 'We came to Málaga for a month for work and R.O.M made us feel at home. They have a wide range of class times and sessions, and because the groups are small, both the coach and the other members look out for you.', image: 'noel.webp', imageAlt: 'Profile photo of Noel, Google reviewer' },
-    { author: 'MC', quote: 'A fantastic box in the heart of Málaga! Great community and highly skilled coaches. I stayed with them for a month and enjoyed every single session. Don’t miss the Saturday special – it’s a must! :)', image: 'mc.webp', imageAlt: 'Profile photo of MC, Google reviewer' },
+    'The best training center and the best coaches in Málaga!',
+    'This CrossFit gym is AMAZING. I’ve been doing CrossFit for 15 years or more and try to join local boxes when I travel. I’ve just spent 6 weeks in Málaga and…',
+    'I’ve been training here for less than a year, and from day one they make you feel like family. The first thing they always ask about is your fitness and any injuries…',
+    'After several months at ROM, and on my last day here because I’m moving away, I can say it has exceeded all my expectations. I arrived with no experience…',
+    'Such a welcoming experience. It feels like training with lifelong friends. It makes you want to go to the gym every day and never miss a session. Highly recommended! 💪',
+    'A really healthy atmosphere, very tough workouts, and incredible professionals and people. I’m so happy I met Fran and the team, who are always there to help…',
+    'We came to Málaga for a month for work and felt at home at R.O.M. There’s a wide range of class times and sessions; with small groups…',
+    'Once you start training here, you can’t stop. I’ve found the perfect sport and an unbeatable atmosphere. I can only be grateful…',
+    'High-quality, challenging workouts, and you can tell the team is genuinely committed to helping you improve, always adapting the exercises to your…',
   ],
   de: [
-    { author: 'Facundo Nazareno Navarro Gomez', quote: 'Eine unglaublich herzliche Erfahrung. Es fühlt sich an, als würde man mit langjährigen Freunden trainieren. Da möchte man jeden Tag ins Gym gehen und keine Einheit verpassen. Sehr empfehlenswert 💪', image: 'facundo.png', imageAlt: 'Profilfoto von Facundo, Google-Rezensent' },
-    { author: 'Noel H', quote: 'Wir waren beruflich einen Monat in Málaga und haben uns bei R.O.M wie zu Hause gefühlt. Es gibt viele Kurszeiten und unterschiedliche Einheiten. Durch die kleinen Gruppen achten sowohl der Coach als auch die anderen Mitglieder auf dich.', image: 'noel.webp', imageAlt: 'Profilfoto von Noel, Google-Rezensent' },
-    { author: 'MC', quote: 'Eine fantastische Box mitten im Herzen von Málaga! Tolle Community und sehr kompetente Trainer. Ich habe einen Monat mit ihnen trainiert und jede Einheit genossen. Das Samstagsspecial solltet ihr nicht verpassen – ein Muss! :)', image: 'mc.webp', imageAlt: 'Profilfoto von MC, Google-Rezensent' },
+    'Das beste Trainingszentrum und die besten Trainer in Málaga!',
+    'Diese CrossFit-Box ist UNGLAUBLICH. Ich trainiere seit 15 Jahren oder länger CrossFit und suche auf Reisen gern lokale Boxen. Ich war gerade sechs Wochen in Málaga und…',
+    'Ich trainiere hier seit weniger als einem Jahr und fühle mich seit dem ersten Tag wie in einer Familie. Als Erstes wird immer nach deiner Fitness und möglichen Verletzungen gefragt…',
+    'Nach mehreren Monaten bei ROM und an meinem letzten Tag hier, weil ich wegziehe, kann ich sagen: Es hat alle meine Erwartungen übertroffen. Ich kam ohne Erfahrung…',
+    'Eine unglaublich herzliche Erfahrung. Es fühlt sich an, als würde man mit langjährigen Freunden trainieren. Da möchte man jeden Tag ins Gym gehen und keine Einheit verpassen. Sehr empfehlenswert! 💪',
+    'Eine richtig gesunde Atmosphäre, knallharte Workouts und unglaublich tolle Menschen und Profis. Ich bin froh, Fran und das Team kennengelernt zu haben – sie helfen uns immer…',
+    'Wir waren beruflich einen Monat in Málaga und haben uns bei R.O.M wie zu Hause gefühlt. Es gibt viele Kurszeiten und unterschiedliche Einheiten; dank der kleinen Gruppen…',
+    'Wenn man hier einmal mit dem Training anfängt, kann man nicht mehr aufhören. Ich habe den perfekten Sport und eine unschlagbare Atmosphäre gefunden. Ich kann nur dankbar sein…',
+    'Hochwertige, anspruchsvolle Workouts, und man merkt, dass das Team wirklich daran interessiert ist, dich weiterzubringen und die Übungen immer an dich anpasst…',
   ],
   it: [
-    { author: 'Facundo Nazareno Navarro Gomez', quote: 'Un’esperienza davvero accogliente. È come allenarsi con amici di una vita. Ti viene voglia di andare in palestra ogni giorno senza saltare mai una sessione. Consigliatissimo 💪', image: 'facundo.png', imageAlt: 'Foto profilo di Facundo, autore di una recensione Google' },
-    { author: 'Noel H', quote: 'Siamo venuti a Málaga per lavoro per un mese e da R.O.M ci siamo sentiti come a casa. C’è un’ampia scelta di orari e lezioni e, grazie ai piccoli gruppi, sia il coach sia gli altri partecipanti si prendono cura di te.', image: 'noel.webp', imageAlt: 'Foto profilo di Noel, autore di una recensione Google' },
-    { author: 'MC', quote: 'Un box fantastico nel cuore di Málaga! Una grande community e coach molto preparati. Mi sono allenato con loro per un mese e ho apprezzato ogni sessione. Non perdere l’allenamento speciale del sabato: è imperdibile! :)', image: 'mc.webp', imageAlt: 'Foto profilo di MC, autore di una recensione Google' },
+    'Il miglior centro di allenamento e i migliori coach di Málaga!',
+    'Questa palestra di CrossFit è INCREDIBILE. Pratico CrossFit da 15 anni o più e, quando viaggio, cerco di allenarmi nei box locali. Ho appena trascorso 6 settimane a Málaga e…',
+    'Mi alleno qui da meno di un anno e dal primo giorno ti fanno sentire parte di una famiglia. La prima cosa che chiedono sempre è il tuo livello di forma e se hai infortuni…',
+    'Dopo diversi mesi da ROM e nel mio ultimo giorno qui, perché mi trasferisco, posso dire che ha superato ogni mia aspettativa. Sono arrivato senza esperienza…',
+    'Un’esperienza davvero accogliente. È come allenarsi con amici di una vita. Ti viene voglia di andare in palestra ogni giorno senza saltare mai una sessione. Consigliatissimo! 💪',
+    'Un ambiente davvero sano, allenamenti durissimi e persone e professionisti incredibili. Sono felice di aver conosciuto Fran e i ragazzi, che ci aiutano sempre…',
+    'Siamo venuti a Málaga per lavoro per un mese e da R.O.M ci siamo sentiti a casa. Ci sono tanti orari e lezioni diverse; grazie ai piccoli gruppi…',
+    'Una volta che inizi ad allenarti qui, non riesci più a smettere. Ho trovato lo sport perfetto e un ambiente imbattibile. Non posso che essere grata…',
+    'Allenamenti di qualità e impegnativi; si vede che il team si dedica davvero ad aiutarti a migliorare, adattando sempre gli esercizi alle tue…',
   ],
   fr: [
-    { author: 'Facundo Nazareno Navarro Gomez', quote: 'Une expérience très accueillante. On a l’impression de s’entraîner avec des amis de toujours. Ça donne envie d’aller à la salle tous les jours sans manquer une séance. Je recommande vivement 💪', image: 'facundo.png', imageAlt: 'Photo de profil de Facundo, auteur d’un avis Google' },
-    { author: 'Noel H', quote: 'Nous sommes venus à Málaga pour le travail pendant un mois et nous nous sommes sentis comme chez nous chez R.O.M. Les horaires sont variés et, grâce aux petits groupes, le coach comme les autres membres veillent sur vous.', image: 'noel.webp', imageAlt: 'Photo de profil de Noel, auteur d’un avis Google' },
-    { author: 'MC', quote: 'Une box fantastique au cœur de Málaga ! Une super communauté et des coachs très compétents. J’ai passé un mois avec eux et apprécié chaque séance. Ne manquez pas la séance spéciale du samedi : elle vaut vraiment le détour ! :)', image: 'mc.webp', imageAlt: 'Photo de profil de MC, auteur d’un avis Google' },
+    'Le meilleur centre d’entraînement et les meilleurs coachs de Málaga !',
+    'Cette salle de CrossFit est INCROYABLE. Je pratique le CrossFit depuis 15 ans ou plus et j’essaie de rejoindre des box locales quand je voyage. Je viens de passer 6 semaines à Málaga et…',
+    'Je m’entraîne ici depuis moins d’un an et, dès le premier jour, on se sent comme en famille. La première chose qu’ils demandent, c’est votre condition physique et vos blessures…',
+    'Après plusieurs mois chez ROM et pour mon dernier jour ici, car je déménage, je peux dire que le centre a dépassé toutes mes attentes. Je suis arrivé sans expérience…',
+    'Une expérience très accueillante. On a l’impression de s’entraîner avec des amis de toujours. Ça donne envie d’aller à la salle tous les jours sans manquer une séance. Je recommande vivement ! 💪',
+    'Une ambiance vraiment saine, des entraînements très intenses, et des personnes et professionnels incroyables. Je suis heureux d’avoir rencontré Fran et l’équipe, toujours là pour nous aider…',
+    'Nous sommes venus à Málaga pour le travail pendant un mois et nous nous sommes sentis comme chez nous chez R.O.M. Les horaires et les cours sont variés ; avec les petits groupes…',
+    'Une fois qu’on commence à s’entraîner ici, impossible de s’arrêter. J’ai trouvé le sport parfait et une ambiance incomparable. Je ne peux qu’être reconnaissante…',
+    'Des entraînements de qualité et exigeants ; on voit que l’équipe s’implique vraiment pour vous faire progresser, en adaptant toujours les exercices à vos…',
   ],
   nl: [
-    { author: 'Facundo Nazareno Navarro Gomez', quote: 'Een ontzettend gastvrije ervaring. Het voelt alsof je met vrienden van vroeger traint. Je krijgt zin om elke dag naar de gym te gaan en geen training over te slaan. Echt een aanrader 💪', image: 'facundo.png', imageAlt: 'Profielfoto van Facundo, schrijver van een Google-review' },
-    { author: 'Noel H', quote: 'We kwamen een maand voor ons werk naar Málaga en voelden ons bij R.O.M meteen thuis. Er zijn veel lestijden en verschillende trainingen. Dankzij de kleine groepen letten zowel de coach als de andere leden goed op je.', image: 'noel.webp', imageAlt: 'Profielfoto van Noel, schrijver van een Google-review' },
-    { author: 'MC', quote: 'Een fantastische box midden in het hart van Málaga! Een geweldige community en zeer bekwame coaches. Ik trainde een maand bij hen en genoot van elke sessie. Mis de speciale zaterdagtraining niet — die is echt een aanrader! :)', image: 'mc.webp', imageAlt: 'Profielfoto van MC, schrijver van een Google-review' },
+    'Het beste trainingscentrum en de beste coaches in Málaga!',
+    'Deze CrossFit-box is GEWELDIG. Ik doe al 15 jaar of langer aan CrossFit en probeer tijdens het reizen lokale boxen te bezoeken. Ik was net 6 weken in Málaga en…',
+    'Ik train hier nog geen jaar, maar vanaf dag één voel je je hier onderdeel van de familie. Ze vragen altijd eerst naar je conditie en eventuele blessures…',
+    'Na een aantal maanden bij ROM en op mijn laatste dag hier, omdat ik verhuis, kan ik zeggen dat het al mijn verwachtingen heeft overtroffen. Ik begon zonder ervaring…',
+    'Een ontzettend gastvrije ervaring. Het voelt alsof je met vrienden van vroeger traint. Je krijgt zin om elke dag naar de gym te gaan en geen training over te slaan. Echt een aanrader! 💪',
+    'Een supergezonde sfeer, loodzware trainingen en ongelooflijk fijne mensen en professionals. Ik ben blij dat ik Fran en het team heb leren kennen; ze helpen ons altijd…',
+    'We kwamen een maand voor ons werk naar Málaga en voelden ons bij R.O.M meteen thuis. Er zijn veel lestijden en verschillende trainingen; dankzij de kleine groepen…',
+    'Als je hier eenmaal begint met trainen, kun je niet meer stoppen. Ik heb de perfecte sport en een geweldige sfeer gevonden. Ik kan alleen maar dankbaar zijn…',
+    'Kwalitatieve, uitdagende trainingen; je merkt dat het team zich echt inzet om je beter te maken en de oefeningen steeds aanpast aan jouw…',
   ],
 };
-const localizedReviews = reviews[lang];
+const reviewImageAlt: Record<LanguageCode, string> = {
+  es: 'Foto de perfil de Google de',
+  en: 'Google profile photo of',
+  de: 'Google-Profilfoto von',
+  it: 'Foto profilo Google di',
+  fr: 'Photo de profil Google de',
+  nl: 'Google-profielfoto van',
+};
+const localizedReviews = reviewers.map((reviewer, index) => ({
+  ...reviewer,
+  quote: reviewQuotes[lang][index],
+  imageAlt: `${reviewImageAlt[lang]} ${reviewer.author}`,
+}));
 const address = 'C/ Lanuza, 36 · 29009 Málaga';
 const mapsUrl = 'https://maps.google.com/?q=Calle+Lanuza+36,+29009+M%C3%A1laga';
 const origin = Astro.site ?? new URL('https://pedrovgs.github.io');
@@ -803,8 +863,8 @@ const openGraphLocale: Record<LanguageCode, string> = {
   .discipline-card-6 .discipline-art{background:radial-gradient(ellipse at 50% 50%,rgba(97,231,190,.12),transparent 58%),linear-gradient(135deg,#252729,#121314)}.discipline-card-6 .discipline-art svg{stroke:rgba(97,231,190,.8)}
   .discipline-card-7 .discipline-art{background:radial-gradient(ellipse at 50% 50%,rgba(255,215,100,.13),transparent 58%),linear-gradient(135deg,#252729,#121314)}.discipline-card-7 .discipline-art svg{stroke:rgba(255,215,100,.8)}
   .discipline-official-logo{position:relative;z-index:1;width:min(78%,280px);height:auto;max-height:76px;object-fit:contain;filter:drop-shadow(0 3px 12px #0006)}.discipline-card-1 .discipline-official-logo,.discipline-card-5 .discipline-official-logo{padding:10px 15px;background:#f4f4f0;border-radius:4px;filter:none}.discipline-card-2 .discipline-official-logo{width:min(82%,300px)}.discipline-card-3 .discipline-athx-logo{width:128px;height:128px;max-height:128px;object-fit:contain;mix-blend-mode:screen;filter:none}
-  .review-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}.review-card{min-width:0;padding:20px;background:#1a1b1d;border:1px solid #343638}.review-rating{display:flex;align-items:center;gap:9px;color:var(--volt);font:700 15px var(--mono);letter-spacing:.12em}.review-rating span{color:#aeb0a9;font-size:9px;letter-spacing:0}.review-card blockquote{margin:17px 0 21px;color:#e3e4de;font-size:12px;line-height:1.75}.review-author{display:flex;align-items:center;gap:10px;padding-top:13px;border-top:1px solid #37393a;color:#e5e6df;font-size:10px;font-weight:600}.review-author img{width:42px;height:42px;flex:0 0 42px;border-radius:50%;object-fit:cover}.review-author small{margin-left:auto;color:#a8aaa2;font:600 8px var(--mono)}
-  @media(max-width:760px){.discipline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.discipline-art{height:160px}.discipline-info{padding:16px 15px 8px}.discipline-link{margin-inline:15px}.reviews-panel{grid-template-columns:1fr;gap:26px;padding:32px 24px 48px}.reviews-mark{width:112px;height:112px}.reviews-mark span{font-size:29px}.reviews-copy h2{font-size:clamp(38px,9vw,54px)}.review-grid{grid-template-columns:1fr}.review-card{padding:18px}.instagram-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.instagram-tile-overlay{padding:12px}.instagram-tile-caption{font-size:10px}.photo-gallery-rail{gap:9px;margin-right:-24px;padding-right:24px}.photo-gallery-item{flex-basis:min(78vw,330px)}.photo-gallery-image{height:clamp(300px,94vw,430px)}.photo-gallery-caption{min-height:40px;padding-inline:11px;font-size:8px}}
+  .reviews-panel{grid-template-columns:minmax(220px,.55fr) minmax(0,1.45fr);grid-template-areas:"mark copy" "reviews reviews" "location location";column-gap:clamp(28px,5vw,64px);row-gap:36px;align-items:center;padding-bottom:32px}.reviews-mark{grid-area:mark}.reviews-copy{grid-area:copy;min-width:0}.review-grid{grid-area:reviews;grid-column:1/-1;display:grid;width:100%;min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:0}.review-card{min-width:0;padding:20px;background:#1a1b1d;border:1px solid #343638}.review-rating{display:flex;align-items:center;gap:9px;color:var(--volt);font:700 15px var(--mono);letter-spacing:.12em}.review-rating span{color:#aeb0a9;font-size:9px;letter-spacing:0}.review-card blockquote{margin:17px 0 21px;color:#e3e4de;font-size:12px;line-height:1.75}.review-author{display:flex;align-items:center;gap:10px;padding-top:13px;border-top:1px solid #37393a;color:#e5e6df;font-size:10px;font-weight:600}.review-author img{width:42px;height:42px;flex:0 0 42px;border-radius:50%;object-fit:cover}.review-author small{margin-left:auto;color:#a8aaa2;font:600 8px var(--mono)}
+  @media(max-width:760px){.discipline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.discipline-art{height:160px}.discipline-info{padding:16px 15px 8px}.discipline-link{margin-inline:15px}.reviews-panel{grid-template-columns:1fr;grid-template-areas:"mark" "copy" "reviews" "location";gap:26px;padding:32px 24px 48px}.reviews-mark{grid-area:mark;width:112px;height:112px}.reviews-mark span{font-size:29px}.reviews-copy{grid-area:copy}.reviews-copy h2{font-size:clamp(38px,9vw,54px)}.review-grid{grid-area:reviews;grid-template-columns:1fr}.review-card{padding:18px}.reviews-location{grid-area:location}.instagram-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.instagram-tile-overlay{padding:12px}.instagram-tile-caption{font-size:10px}.photo-gallery-rail{gap:9px;margin-right:-24px;padding-right:24px}.photo-gallery-item{flex-basis:min(78vw,330px)}.photo-gallery-image{height:clamp(300px,94vw,430px)}.photo-gallery-caption{min-height:40px;padding-inline:11px;font-size:8px}}
   @media(max-width:760px){.instagram-gallery{display:flex;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#55583f #191a1b;margin-right:-24px;padding:0 24px 12px 0}.instagram-tile{flex:0 0 min(78vw,310px);scroll-snap-align:start}.instagram-tile video{height:clamp(240px,68vw,300px);aspect-ratio:auto;object-fit:cover}}
   @media(max-width:760px){.location-map-card{grid-template-columns:1fr}.location-map-frame{min-height:300px;grid-row:2}.location-map-info{padding:27px 24px}}
   @media(max-width:430px){.discipline-grid{grid-template-columns:1fr}.discipline-art{height:185px}.discipline-info p{min-height:0;padding-bottom:8px}.reviews-panel{padding:27px 20px 48px}.reviews-location{right:12px;font-size:6px}}
@@ -816,7 +876,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
   .review-grid{gap:10px;margin-top:0}
   .review-card{padding:16px}
   .review-card blockquote{font-size:11px;line-height:1.65}
-  .reviews-location{position:static;grid-column:1/-1;justify-self:end;margin-top:-10px;text-align:right;line-height:1.5}
+  .reviews-location{grid-area:location;position:static;grid-column:1/-1;justify-self:end;min-width:0;margin-top:-20px;padding-top:2px;text-align:right;line-height:1.5}
   .button,.header-cta,.mobile-menu-cta,.map-directions,.instagram-follow,.language-picker summary{border-radius:6px}
   .photo-gallery-item{border-radius:6px}
   .photo-gallery-image{border-radius:inherit}
@@ -839,6 +899,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
   .hero-art-trigger{position:absolute;z-index:3;inset:15%;width:70%;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}
   .hero-art-trigger:focus-visible{outline:3px solid var(--volt);outline-offset:8px}
   .hero-art-trigger img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .hero-animation-stage{position:fixed;z-index:25;left:0;bottom:0;width:min(14.625vh,55vw,240px);max-height:26vh;aspect-ratio:9/16;pointer-events:none}
+  .hero-animation-stage{position:fixed;z-index:25;left:0;bottom:0;width:min(14.625vh,55vw,240px);max-height:26vh;aspect-ratio:9/16;pointer-events:none;opacity:0;transition:opacity .35s ease}.hero-animation-stage.is-visible{opacity:1}
   .hero-animation-stage canvas{display:block;width:100%;height:100%}
+  @media(prefers-reduced-motion:reduce){.hero-animation-stage{transition:none}}
 </style>
