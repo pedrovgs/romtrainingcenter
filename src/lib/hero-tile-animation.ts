@@ -10,9 +10,16 @@ let animationQueue = Promise.resolve();
 
 async function setAnimationVisible(container: HTMLElement, visible: boolean): Promise<void> {
   if (container.classList.contains('is-visible') === visible) return;
+  container.setAttribute('aria-hidden', String(!visible));
+
+  if (visible) {
+    container.classList.toggle('is-visible', true);
+    await new Promise<void>((resolve) => window.requestAnimationFrame(() => resolve()));
+    return;
+  }
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    container.classList.toggle('is-visible', visible);
+    container.classList.toggle('is-visible', false);
     return;
   }
 
@@ -28,7 +35,7 @@ async function setAnimationVisible(container: HTMLElement, visible: boolean): Pr
     const timeout = window.setTimeout(finish, 450);
 
     container.addEventListener('transitionend', onTransitionEnd);
-    container.classList.toggle('is-visible', visible);
+    container.classList.toggle('is-visible', false);
   });
 }
 
@@ -75,22 +82,12 @@ async function playRandomHeroAnimation(container: HTMLElement): Promise<void> {
     sprite.scale.set(scale);
     sprite.loop = false;
     application.stage.addChild(sprite);
-    let completed = false;
-
-    await new Promise<void>((resolve) => {
-      const finish = () => {
-        if (completed) return;
-        completed = true;
-        sprite?.destroy();
-        sprite = undefined;
-        resolve();
-      };
-      sprite!.onComplete = () => {
-        void setAnimationVisible(container, false).finally(finish);
-      };
-      void setAnimationVisible(container, true);
-      sprite!.play();
-    });
+    sprite.play();
+    await setAnimationVisible(container, true);
+    await new Promise<void>((resolve) => window.setTimeout(resolve, 3000));
+    await setAnimationVisible(container, false);
+    sprite.destroy();
+    sprite = undefined;
   } catch (error) {
     await setAnimationVisible(container, false);
     sprite?.destroy();
