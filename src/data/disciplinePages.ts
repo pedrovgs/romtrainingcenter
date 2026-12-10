@@ -1,6 +1,6 @@
 import type { LanguageCode } from './translations';
 
-export const disciplineSlugs = ['cross-traing', 'strength-training', 'skills', 'functional-training', 'yoga'] as const;
+export const disciplineSlugs = ['cross-traing', 'strength-training', 'skills', 'functional-training', 'yoga', 'hybrid-training'] as const;
 export type DisciplineSlug = (typeof disciplineSlugs)[number];
 
 type DisciplinePageCopy = {
@@ -57,6 +57,14 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
       formatTitle: 'Sesiones y disponibilidad', format: 'Consulta por WhatsApp los horarios de yoga y la disponibilidad actuales.',
       faq: [['¿Hay sesiones de yoga disponibles?', 'Consulta con el centro el horario y la disponibilidad actuales.'], ['¿Cómo puedo probar una clase?', 'Escríbenos para organizar tu primera visita. Tu primera clase es gratis.']],
     },
+    'hybrid-training': {
+      name: 'Hybrid Training', title: 'Hybrid Training en Málaga | R.O.M Training Center',
+      description: 'Entrenamiento híbrido en R.O.M Training Center, Málaga: combina fuerza, resistencia y movimientos funcionales en grupos reducidos. Primera clase gratis.',
+      intro: 'Hybrid Training combina distintas capacidades físicas en una sesión guiada, con ejercicios adaptados a cada persona.',
+      focusTitle: 'Fuerza y resistencia en una sesión', focus: 'El entrenamiento puede alternar fuerza, trabajo cardiovascular y movimientos funcionales según la programación del centro.',
+      formatTitle: 'Formato y disponibilidad en R.O.M', format: 'Consulta por WhatsApp qué sesiones híbridas y horarios están disponibles actualmente.',
+      faq: [['¿Qué es Hybrid Training?', 'Es un formato que combina fuerza, resistencia y movimientos funcionales. El contenido concreto depende de la sesión.'], ['¿Cómo consulto horarios y plazas?', 'Escríbenos por WhatsApp para confirmar la programación y disponibilidad actuales.']],
+    },
   },
   en: {
     'cross-traing': {
@@ -98,6 +106,14 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
       focusTitle: 'Mobility and balance', focus: 'Yoga sessions help you practise mobility, flexibility, balance and body control.',
       formatTitle: 'Sessions and availability', format: 'Message us on WhatsApp to ask about current yoga class times and availability.',
       faq: [['Are yoga sessions available?', 'Contact the center for the current schedule and availability.'], ['How can I try a class?', 'Message us to arrange your first visit. Your first class is free.']],
+    },
+    'hybrid-training': {
+      name: 'Hybrid Training', title: 'Hybrid Training in Málaga | R.O.M Training Center',
+      description: 'Hybrid Training at R.O.M Training Center in Málaga combines strength, endurance and functional movement in small groups. Your first class is free.',
+      intro: 'Hybrid Training combines different fitness qualities in a coached session, with exercises adapted to each person.',
+      focusTitle: 'Strength and endurance in one session', focus: 'Sessions can alternate strength work, cardio and functional movements based on the center’s current programme.',
+      formatTitle: 'R.O.M class format and availability', format: 'Message us to ask which hybrid sessions and class times are currently available.',
+      faq: [['What is Hybrid Training?', 'It combines strength, endurance and functional movements. Session content depends on the current programme.'], ['How do I check times and places?', 'Message us on WhatsApp to confirm the current schedule and availability.']],
     },
   },
   de: {
@@ -141,6 +157,14 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
       formatTitle: 'Einheiten und Verfügbarkeit', format: 'Frage per WhatsApp nach aktuellen Yoga-Kurszeiten und freien Plätzen.',
       faq: [['Gibt es Yoga-Einheiten?', 'Kontaktiere das Studio für den aktuellen Kursplan und die Verfügbarkeit.'], ['Wie kann ich eine Stunde ausprobieren?', 'Schreib uns, um deinen ersten Besuch zu vereinbaren. Deine erste Stunde ist kostenlos.']],
     },
+    'hybrid-training': {
+      name: 'Hybrid Training', title: 'Hybrid Training in Málaga | R.O.M Training Center',
+      description: 'Hybrid Training im R.O.M Training Center in Málaga verbindet Kraft, Ausdauer und funktionelle Bewegungen in kleinen Gruppen. Erste Stunde gratis.',
+      intro: 'Hybrid Training verbindet verschiedene Fitnessbereiche in einer betreuten Einheit mit Übungen passend für jede Person.',
+      focusTitle: 'Kraft und Ausdauer in einer Einheit', focus: 'Je nach aktuellem Programm wechseln sich Krafttraining, Cardio und funktionelle Bewegungen ab.',
+      formatTitle: 'Kursformat und Verfügbarkeit bei R.O.M', format: 'Kontaktiere uns zu aktuellen Hybrid-Trainingseinheiten und Kurszeiten.',
+      faq: [['Was ist Hybrid Training?', 'Es verbindet Kraft, Ausdauer und funktionelle Bewegungen. Die Inhalte hängen vom jeweiligen Kurs ab.'], ['Wie erfahre ich Zeiten und freie Plätze?', 'Schreib uns per WhatsApp, um den aktuellen Kursplan und die Verfügbarkeit zu bestätigen.']],
+    },
   },
   it: {
     'cross-traing': {
@@ -182,6 +206,14 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
       focusTitle: 'Mobilità ed equilibrio', focus: 'Le sessioni di yoga aiutano a praticare mobilità, flessibilità, equilibrio e controllo del corpo.',
       formatTitle: 'Sessioni e disponibilità', format: 'Scrivici su WhatsApp per conoscere gli orari e la disponibilità attuali delle lezioni di yoga.',
       faq: [['Ci sono sessioni di yoga?', 'Contatta il centro per conoscere il programma e la disponibilità attuali.'], ['Come posso provare una lezione?', 'Scrivici per organizzare la prima visita. La prima lezione è gratis.']],
+    },
+    'hybrid-training': {
+      name: 'Hybrid Training', title: 'Hybrid Training a Málaga | R.O.M Training Center',
+      description: 'Hybrid Training da R.O.M Training Center a Málaga combina forza, resistenza e movimenti funzionali in piccoli gruppi. Prima lezione gratis.',
+      intro: 'Hybrid Training unisce diverse capacità fisiche in una sessione guidata, con esercizi adattati a ogni persona.',
+      focusTitle: 'Forza e resistenza in una sessione', focus: 'In base al programma attuale, le sessioni alternano forza, lavoro cardiovascolare e movimenti funzionali.',
+      formatTitle: 'Formato e disponibilità da R.O.M', format: 'Scrivici per conoscere le sessioni ibride e gli orari attualmente disponibili.',
+      faq: [['Cos’è Hybrid Training?', 'È un formato che combina forza, resistenza e movimenti funzionali. I contenuti dipendono dalla sessione.'], ['Come consulto orari e posti?', 'Contattaci su WhatsApp per confermare il programma e la disponibilità attuali.']],
     },
   },
   fr: {
@@ -225,6 +257,14 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
       formatTitle: 'Séances et disponibilités', format: 'Écrivez-nous sur WhatsApp pour connaître les horaires et disponibilités des cours de yoga.',
       faq: [['Y a-t-il des cours de yoga ?', 'Contactez le centre pour connaître le programme et les disponibilités actuels.'], ['Comment essayer un cours ?', 'Écrivez-nous pour organiser votre première visite. Votre premier cours est gratuit.']],
     },
+    'hybrid-training': {
+      name: 'Hybrid Training', title: 'Hybrid Training à Málaga | R.O.M Training Center',
+      description: 'Le Hybrid Training chez R.O.M Training Center à Málaga combine force, endurance et mouvements fonctionnels en petits groupes. Premier cours gratuit.',
+      intro: 'Le Hybrid Training associe plusieurs qualités physiques dans une séance encadrée, avec des exercices adaptés à chacun.',
+      focusTitle: 'Force et endurance dans une même séance', focus: 'Selon le programme actuel, les séances alternent renforcement, cardio et mouvements fonctionnels.',
+      formatTitle: 'Format et disponibilités chez R.O.M', format: 'Contactez-nous pour connaître les séances hybrides et horaires actuellement proposés.',
+      faq: [['Qu’est-ce que le Hybrid Training ?', 'C’est un format qui combine force, endurance et mouvements fonctionnels. Le contenu dépend du cours.'], ['Comment connaître horaires et places disponibles ?', 'Écrivez-nous sur WhatsApp pour confirmer le programme et les disponibilités actuels.']],
+    },
   },
   nl: {
     'cross-traing': {
@@ -266,6 +306,14 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
       focusTitle: 'Mobiliteit en balans', focus: 'Yogalessen helpen je mobiliteit, flexibiliteit, balans en lichaamscontrole te oefenen.',
       formatTitle: 'Lessen en beschikbaarheid', format: 'Stuur ons een WhatsApp voor actuele yogalestijden en beschikbaarheid.',
       faq: [['Zijn er yogalessen?', 'Neem contact op met de gym voor het actuele rooster en de beschikbaarheid.'], ['Hoe kan ik een les proberen?', 'Stuur ons een bericht om je eerste bezoek te regelen. Je eerste les is gratis.']],
+    },
+    'hybrid-training': {
+      name: 'Hybrid Training', title: 'Hybrid Training in Málaga | R.O.M Training Center',
+      description: 'Hybrid Training bij R.O.M Training Center in Málaga combineert kracht, uithoudingsvermogen en functionele bewegingen in kleine groepen. Je eerste les is gratis.',
+      intro: 'Hybrid Training combineert verschillende fysieke vaardigheden in een begeleide les met oefeningen op ieders niveau.',
+      focusTitle: 'Kracht en conditie in één les', focus: 'Lessen kunnen krachttraining, cardio en functionele bewegingen afwisselen, afhankelijk van het actuele programma.',
+      formatTitle: 'Lessen en beschikbaarheid bij R.O.M', format: 'Vraag ons naar actuele hybrid-traininglessen en lestijden.',
+      faq: [['Wat is Hybrid Training?', 'Het combineert kracht, uithoudingsvermogen en functionele bewegingen. De inhoud hangt af van de les.'], ['Hoe vraag ik tijden en plekken op?', 'Stuur ons een WhatsApp om het actuele rooster en de beschikbaarheid te bevestigen.']],
     },
   },
 };

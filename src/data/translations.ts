@@ -12,6 +12,7 @@ export const languages = {
       { name: 'Skills', text: 'Sesiones de técnica y habilidades para practicar movimientos y progresiones con la guía del entrenador.' },
       { name: 'Entrenamiento funcional', text: 'Movimientos y ejercicios funcionales adaptados a distintos niveles para desarrollar capacidades físicas útiles.' },
       { name: 'Yoga', text: 'Sesiones de yoga para desarrollar movilidad, flexibilidad, equilibrio y control corporal.' },
+      { name: 'Hybrid Training', text: 'Entrenamiento que combina fuerza, resistencia y movimientos funcionales en una misma sesión.' },
     ],
     coachesLabel: 'EL EQUIPO', coachesTitle: 'ENTRENADORES QUE TE AYUDAN A <em>AVANZAR.</em>', coachesText: 'Conoce al equipo de entrenadores de R.O.M Training Center.', coachPlaceholder: '', coaches: [
       { name: 'Fran', role: 'ENTRENADOR', bio: 'La constancia vence al talento.', image: 'fran.webp', alt: 'Fran, entrenador de R.O.M Training Center' },
@@ -53,7 +54,7 @@ export const languages = {
       { name: 'ENTRENAMIENTO LIBRE', tag: 'A TU PROPIO RITMO', min: 'Consultar disponibilidad', text: 'Entrena a tu ritmo, sigue tu programación o practica una técnica. Un espacio para ganar autonomía y complementar tus clases.' },
       { name: 'ENTRENA CON EL ENTRENADOR', tag: 'EN PAREJA O EN EQUIPO', min: 'Consulta disponibilidad', text: 'Una sesión más larga y amena para entrenar en pareja o en equipo, con el entrenador participando.' },
       { name: 'YOGA Y MOVILIDAD', tag: 'MOVILIDAD · FLEXIBILIDAD', min: 'Consulta horario', text: 'Sesiones centradas en la movilidad y la flexibilidad como parte de un entrenamiento integral.' },
-      { name: 'OTRAS ACTIVIDADES', tag: 'CARRERA · FIT-RACE · TRONCO', min: 'Consultar horario', text: 'La programación también incluye carrera, Fit-Race, entrenamiento del tronco, gimnasia y halterofilia. Escríbenos para consultar las clases actuales.' },
+      { name: 'OTRAS ACTIVIDADES', tag: 'DEFENSA PERSONAL · PULL · PUSH · LEGS', min: 'Consultar horario', text: 'La programación también incluye defensa personal, entrenamiento pull/push/legs, carrera, trabajo de core, gimnasia y halterofilia. Escríbenos para consultar las clases actuales.' },
     ],
     plans: [
       { sessions: '5', price: '55', note: '5 sesiones al mes' },
@@ -76,6 +77,7 @@ export const languages = {
       { name: 'Skills', text: 'Technique and skills sessions to practise movements and progressions with a coach.' },
       { name: 'Functional training', text: 'Functional movements and exercises adapted to different levels to build useful physical capacity.' },
       { name: 'Yoga', text: 'Yoga sessions to develop mobility, flexibility, balance and body control.' },
+      { name: 'Hybrid Training', text: 'Training that combines strength, endurance and functional movements in one session.' },
     ],
     coachesLabel: 'THE TEAM', coachesTitle: 'COACHES WHO HELP YOU <em>MAKE PROGRESS.</em>', coachesText: 'Meet the coaching team at R.O.M Training Center.', coachPlaceholder: '', coaches: [
       { name: 'Fran', role: 'COACH', bio: 'Consistency beats talent', image: 'fran.webp', alt: 'Fran, coach at R.O.M Training Center' },
@@ -116,7 +118,7 @@ export const languages = {
       { name: 'OPEN TRAINING', tag: 'INDEPENDENT TRAINING', min: 'Ask about availability', text: 'Train at your own pace, follow your programme or practise a skill. A space to build independence and complement your classes.' },
       { name: 'TRAIN WITH A COACH', tag: 'PAIRS OR TEAMS', min: 'Check availability', text: 'A longer, more enjoyable workout in pairs or teams, with the coach training alongside you.' },
       { name: 'YOGA & MOBILITY', tag: 'MOBILITY · FLEXIBILITY', min: 'Check schedule', text: 'These sessions develop flexibility through yoga and mobility work.' },
-      { name: 'MORE ACTIVITIES', tag: 'RUNNING · FIT-RACE · CORE', min: 'Ask about classes', text: 'The programme also includes running, Fit-Race, core training, gymnastics and weightlifting. Contact us for current classes.' },
+      { name: 'MORE ACTIVITIES', tag: 'SELF-DEFENSE · PULL · PUSH · LEGS', min: 'Ask about classes', text: 'The programme also includes self-defense, pull/push/legs training, running, core work, gymnastics and weightlifting. Contact us for current classes.' },
     ],
     plans: [
       { sessions: '5', price: '55', note: '5 sessions per month' }, { sessions: '9', price: '65', note: '9 sessions per month' }, { sessions: '13', price: '85', note: '13 sessions per month' }, { sessions: '17', price: '95', note: '17 sessions per month' }, { sessions: '∞', price: '105', note: 'Unlimited sessions', featured: true },
@@ -132,6 +134,7 @@ export const languages = {
       { name: 'Skills', text: 'Technik- und Skill-Einheiten, um Bewegungen und Progressionen mit Unterstützung des Coaches zu üben.' },
       { name: 'Funktionelles Training', text: 'Funktionelle Bewegungen und Übungen für verschiedene Niveaus zur Verbesserung alltagsnaher körperlicher Fähigkeiten.' },
       { name: 'Yoga', text: 'Yoga-Einheiten zur Förderung von Beweglichkeit, Flexibilität, Gleichgewicht und Körperkontrolle.' },
+      { name: 'Hybrid Training', text: 'Training, das Kraft, Ausdauer und funktionelle Bewegungen in einer Einheit verbindet.' },
     ], kicker: 'TRAINING CENTER · MÁLAGA', heroTitle: 'GIB ALLES,<br />BLEIB <em>GESUND</em>',
     coachesLabel: 'DAS TEAM', coachesTitle: 'TRAINER, DIE DICH <em>WEITERBRINGEN.</em>', coachesText: 'Lerne das Trainerteam des R.O.M Training Center kennen.', coachPlaceholder: '', coaches: [
       { name: 'Fran', role: 'TRAINER', bio: 'Konstanz schlägt Talent.', image: 'fran.webp', alt: 'Fran, Trainer im R.O.M Training Center' },
@@ -155,7 +158,7 @@ export const languages = {
       { name: 'FREIES TRAINING', tag: 'FREIES TRAINING', min: 'Verfügbarkeit prüfen', text: 'Trainiere in deinem Tempo, folge deinem eigenen Programm oder übe eine Technik. Für mehr Eigenständigkeit und als Ergänzung zu Kursen.' },
       { name: 'TRAINING MIT COACH', tag: 'ZU ZWEIT ODER IM TEAM', min: 'Verfügbarkeit prüfen', text: 'Ein längeres, unterhaltsames Training zu zweit oder im Team – der Trainer trainiert mit euch.' },
       { name: 'YOGA & BEWEGLICHKEIT', tag: 'BEWEGLICHKEIT · FLEXIBILITÄT', min: 'Kursplan prüfen', text: 'Einheiten für Beweglichkeit und Flexibilität als Teil eines ganzheitlichen Trainings.' },
-      { name: 'WEITERE KURSE', tag: 'LAUFEN · FIT-RACE · CORE', min: 'Kursplan anfragen', text: 'Zum Programm gehören außerdem Laufen, Fit-Race, Core, Gymnastik und Gewichtheben. Kontaktiere uns zu den aktuellen Kursen.' },
+      { name: 'WEITERE KURSE', tag: 'SELBSTVERTEIDIGUNG · PULL · PUSH · LEGS', min: 'Kursplan anfragen', text: 'Zum Programm gehören außerdem Selbstverteidigung, Pull/Push/Legs-Training, Laufen, Core, Gymnastik und Gewichtheben. Kontaktiere uns zu den aktuellen Kursen.' },
     ],
     plans: [{ sessions: '5', price: '55', note: '5 Einheiten pro Monat' }, { sessions: '9', price: '65', note: '9 Einheiten pro Monat' }, { sessions: '13', price: '85', note: '13 Einheiten pro Monat' }, { sessions: '17', price: '95', note: '17 Einheiten pro Monat' }, { sessions: '∞', price: '105', note: 'Unbegrenzte Einheiten', featured: true }],
   },
@@ -168,6 +171,7 @@ export const languages = {
       { name: 'Skills', text: 'Sessioni di tecnica e abilità per praticare movimenti e progressioni con la guida del coach.' },
       { name: 'Allenamento funzionale', text: 'Movimenti ed esercizi funzionali adattati a diversi livelli per sviluppare capacità fisiche utili.' },
       { name: 'Yoga', text: 'Sessioni di yoga per sviluppare mobilità, flessibilità, equilibrio e controllo del corpo.' },
+      { name: 'Hybrid Training', text: 'Allenamento che combina forza, resistenza e movimenti funzionali in un’unica sessione.' },
     ], kicker: 'TRAINING CENTER · MÁLAGA', heroTitle: 'DIVENTA FORTE,<br />SCEGLI LA <em>SALUTE</em>', heroText: 'Allenamento completo in piccoli gruppi, seguito da un coach e adattato al tuo livello. Migliora forza, mobilità e resistenza cardiovascolare in un ambiente divertente e motivante.', freeTrial: 'LA PRIMA LEZIONE È GRATIS', viewPlans: 'VEDI LE TARIFFE', liveSchedule: 'CONSULTA GLI ORARI',
     coachesLabel: 'IL TEAM', coachesTitle: 'ALLENATORI CHE TI AIUTANO A <em>CRESCERE.</em>', coachesText: 'Scopri il team di allenatori di R.O.M Training Center.', coachPlaceholder: '', coaches: [
       { name: 'Fran', role: 'ALLENATORE', bio: 'La costanza batte il talento.', image: 'fran.webp', alt: 'Fran, allenatore da R.O.M Training Center' },
@@ -186,7 +190,7 @@ export const languages = {
       { name: 'ALLENAMENTO LIBERO', tag: 'ALLENAMENTO LIBERO', min: 'Verifica disponibilità', text: 'Allenati al tuo ritmo, segui il tuo programma o esercitati su una tecnica. Uno spazio per diventare autonomo e integrare le lezioni.' },
       { name: 'ALLENATI CON UN COACH', tag: 'IN COPPIA O IN SQUADRA', min: 'Verifica disponibilità', text: 'Un allenamento più lungo e divertente in coppia o in squadra, con il coach che si allena insieme a voi.' },
       { name: 'YOGA E MOBILITÀ', tag: 'MOBILITÀ · FLESSIBILITÀ', min: 'Verifica orari', text: 'Sessioni dedicate a mobilità e flessibilità, come parte di un allenamento completo.' },
-      { name: 'ALTRE ATTIVITÀ', tag: 'CORSA · FIT-RACE · CORE', min: 'Chiedi gli orari', text: 'Il programma include anche corsa, Fit-Race, core, ginnastica e sollevamento pesi. Scrivici per conoscere i corsi attuali.' },
+      { name: 'ALTRE ATTIVITÀ', tag: 'DIFESA PERSONALE · PULL · PUSH · LEGS', min: 'Chiedi gli orari', text: 'Il programma include anche difesa personale, allenamento pull/push/legs, corsa, core, ginnastica e sollevamento pesi. Scrivici per conoscere i corsi attuali.' },
     ],
     plans: [{ sessions: '5', price: '55', note: '5 lezioni al mese' }, { sessions: '9', price: '65', note: '9 lezioni al mese' }, { sessions: '13', price: '85', note: '13 lezioni al mese' }, { sessions: '17', price: '95', note: '17 lezioni al mese' }, { sessions: '∞', price: '105', note: 'Lezioni illimitate', featured: true }],
   },
@@ -199,6 +203,7 @@ export const languages = {
       { name: 'Skills', text: 'Des cours de technique et de skills pour pratiquer des mouvements et progressions avec un coach.' },
       { name: 'Entraînement fonctionnel', text: 'Mouvements et exercices fonctionnels adaptés à différents niveaux pour développer des capacités physiques utiles.' },
       { name: 'Yoga', text: 'Des séances de yoga pour développer mobilité, souplesse, équilibre et maîtrise du corps.' },
+      { name: 'Hybrid Training', text: 'Un entraînement qui combine force, endurance et mouvements fonctionnels au cours d’une même séance.' },
     ], kicker: 'TRAINING CENTER · MÁLAGA', heroTitle: 'GAGNEZ EN FORCE,<br />CHOISISSEZ LA <em>SANTÉ</em>', heroText: 'Un entraînement complet en petits groupes, encadré par un coach et adapté à votre niveau. Développez force, mobilité et endurance cardiovasculaire dans une ambiance motivante.', freeTrial: 'VOTRE PREMIER COURS EST GRATUIT', viewPlans: 'VOIR LES TARIFS', liveSchedule: 'CONSULTER LES HORAIRES',
     coachesLabel: 'L’ÉQUIPE', coachesTitle: 'DES ENTRAÎNEURS POUR VOUS <em>AIDER À PROGRESSER.</em>', coachesText: 'Découvrez l’équipe d’entraîneurs de R.O.M Training Center.', coachPlaceholder: '', coaches: [
       { name: 'Fran', role: 'ENTRAÎNEUR', bio: 'La constance vaut mieux que le talent.', image: 'fran.webp', alt: 'Fran, entraîneur chez R.O.M Training Center' },
@@ -217,7 +222,7 @@ export const languages = {
       { name: 'ENTRAÎNEMENT LIBRE', tag: 'ENTRAÎNEMENT LIBRE', min: 'Disponibilité à vérifier', text: 'Entraînez-vous à votre rythme, suivez votre programme ou travaillez une technique. Un espace pour gagner en autonomie et compléter les cours.' },
       { name: 'ENTRAÎNEZ-VOUS AVEC UN COACH', tag: 'EN DUO OU EN ÉQUIPE', min: 'Disponibilité à vérifier', text: 'Une séance plus longue et conviviale en duo ou en équipe, avec le coach qui s’entraîne avec vous.' },
       { name: 'YOGA ET MOBILITÉ', tag: 'MOBILITÉ · SOUPLESSE', min: 'Voir les horaires', text: 'Des séances axées sur la mobilité et la souplesse, dans une approche complète de l’entraînement.' },
-      { name: 'AUTRES COURS', tag: 'COURSE · FIT-RACE · CORE', min: 'Demandez les horaires', text: 'Le programme comprend aussi course, Fit-Race, core, gymnastique et haltérophilie. Contactez-nous pour connaître les cours actuels.' },
+      { name: 'AUTRES COURS', tag: 'SELF-DÉFENSE · PULL · PUSH · LEGS', min: 'Demandez les horaires', text: 'Le programme comprend aussi self-défense, entraînement pull/push/legs, course, gainage, gymnastique et haltérophilie. Contactez-nous pour connaître les cours actuels.' },
     ],
     plans: [{ sessions: '5', price: '55', note: '5 séances par mois' }, { sessions: '9', price: '65', note: '9 séances par mois' }, { sessions: '13', price: '85', note: '13 séances par mois' }, { sessions: '17', price: '95', note: '17 séances par mois' }, { sessions: '∞', price: '105', note: 'Séances illimitées', featured: true }],
   },
@@ -230,6 +235,7 @@ export const languages = {
       { name: 'Skills', text: 'Techniek- en skillslessen om bewegingen en progressies te oefenen onder begeleiding van een coach.' },
       { name: 'Functionele training', text: 'Functionele bewegingen en oefeningen voor verschillende niveaus om praktische fysieke vaardigheden op te bouwen.' },
       { name: 'Yoga', text: 'Yogalessen voor meer mobiliteit, flexibiliteit, balans en lichaamscontrole.' },
+      { name: 'Hybrid Training', text: 'Training waarin kracht, uithoudingsvermogen en functionele bewegingen in één les worden gecombineerd.' },
     ], kicker: 'TRAINING CENTER · MÁLAGA', heroTitle: 'WORD STERK,<br />KIES VOOR <em>GEZONDHEID</em>', heroText: 'Complete training in kleine groepen, begeleid door een trainer en afgestemd op jouw niveau. Verbeter je kracht, mobiliteit en conditie in een leuke, motiverende omgeving.', freeTrial: 'JE EERSTE LES IS GRATIS', viewPlans: 'BEKIJK TARIEVEN', liveSchedule: 'BEKIJK HET LESROOSTER',
     coachesLabel: 'HET TEAM', coachesTitle: 'TRAINERS DIE JE HELPEN <em>VOORUIT TE GAAN.</em>', coachesText: 'Maak kennis met het trainersteam van R.O.M Training Center.', coachPlaceholder: '', coaches: [
       { name: 'Fran', role: 'TRAINER', bio: 'Consistentie verslaat talent.', image: 'fran.webp', alt: 'Fran, trainer bij R.O.M Training Center' },
@@ -248,7 +254,7 @@ export const languages = {
       { name: 'ZELFSTANDIG TRAINEN', tag: 'ZELFSTANDIG TRAINEN', min: 'Controleer beschikbaarheid', text: 'Train op je eigen tempo, volg je eigen programma of oefen een techniek. Een plek om zelfstandiger te worden en lessen aan te vullen.' },
       { name: 'TRAIN MET EEN COACH', tag: 'IN DUO OF TEAM', min: 'Controleer beschikbaarheid', text: 'Een langere, leuke training in duo’s of teams, waarbij de coach met jullie meetraint.' },
       { name: 'YOGA & MOBILITEIT', tag: 'MOBILITEIT · FLEXIBILITEIT', min: 'Bekijk het rooster', text: 'Lessen voor mobiliteit en flexibiliteit als onderdeel van een complete trainingsaanpak.' },
-      { name: 'ANDERE ACTIVITEITEN', tag: 'HARDLOPEN · FIT-RACE · CORE', min: 'Vraag naar het rooster', text: 'Het programma bevat ook hardlopen, Fit-Race, core, gymnastiek en gewichtheffen. Neem contact op voor actuele lessen.' },
+      { name: 'ANDERE ACTIVITEITEN', tag: 'ZELFVERDEDIGING · PULL · PUSH · LEGS', min: 'Vraag naar het rooster', text: 'Het programma bevat ook zelfverdediging, pull/push/legs-training, hardlopen, core, gymnastiek en gewichtheffen. Neem contact op voor actuele lessen.' },
     ],
     plans: [{ sessions: '5', price: '55', note: '5 lessen per maand' }, { sessions: '9', price: '65', note: '9 lessen per maand' }, { sessions: '13', price: '85', note: '13 lessen per maand' }, { sessions: '17', price: '95', note: '17 lessen per maand' }, { sessions: '∞', price: '105', note: 'Onbeperkt lessen', featured: true }],
   },
