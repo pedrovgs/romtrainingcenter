@@ -460,7 +460,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
 
       <section class="instagram-section section-wrap" id="instagram">
         <div class="section-heading">
-          <div><div class="section-index"><span>02</span><i></i>{instagramCopy[lang].label}</div><h2>{instagramCopy[lang].title}</h2></div>
+          <div><div class="section-index"><i></i>{instagramCopy[lang].label}</div><h2>{instagramCopy[lang].title}</h2></div>
           <p>{instagramCopy[lang].text}</p>
         </div>
         <div class="instagram-gallery">
@@ -490,7 +490,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
 
       <section class="photo-gallery-section section-wrap" id="gallery">
         <div class="section-heading">
-          <div><div class="section-index"><span>03</span><i></i>{galleryCopy[lang].label}</div><h2>{galleryCopy[lang].title}</h2></div>
+          <div><div class="section-index"><i></i>{galleryCopy[lang].label}</div><h2>{galleryCopy[lang].title}</h2></div>
           <p>{galleryCopy[lang].text}</p>
         </div>
         <div class="photo-gallery-rail" tabindex="0" aria-label={galleryCopy[lang].label}>
@@ -534,6 +534,30 @@ const openGraphLocale: Record<LanguageCode, string> = {
         </div>
       </section>
 
+      <section class="disciplines-section section-wrap" id="disciplines">
+        <div class="section-heading">
+          <div><div class="section-index"><span>03</span><i></i>{copy.disciplinesLabel}</div><h2 set:html={copy.disciplinesTitle}></h2></div>
+          <p>{copy.disciplinesText}</p>
+        </div>
+        <div class="discipline-grid">
+          {copy.disciplines.map((discipline, index) => (
+            <a class:list={['discipline-card', `discipline-card-${index + 1}`]} href={`${base}${lang}/disciplines/${disciplinePageSlugByIndex[index]}/`}>
+              <div class="discipline-art" aria-hidden="true">
+                <span class="discipline-art-index">R.O.M / MÁLAGA</span>
+                {index === 0 && <svg viewBox="0 0 240 110"><path d="M45 73h150M68 73l20-31h64l20 31M96 42V27h48v15M62 84h116" /><circle cx="120" cy="58" r="47" /></svg>}
+                {index === 1 && <svg viewBox="0 0 240 110"><path d="M43 75h154M75 75l22-38h46l22 38M95 37V24h50v13M61 87h118" /><circle cx="120" cy="57" r="48" /></svg>}
+                {index === 2 && <svg viewBox="0 0 240 110"><path d="m120 14 36 21v42l-36 21-36-21V35zm0 0v42m36-21-36 21-36-21m36 21v42" /><circle cx="120" cy="56" r="48" /></svg>}
+                {index === 3 && <svg viewBox="0 0 240 110"><path d="m120 12 38 22v44l-38 22-38-22V34zM120 12v44m38-22-38 22-38-22m38 22v44" /><circle cx="120" cy="55" r="49" /></svg>}
+                {index === 4 && <svg viewBox="0 0 240 110"><path d="M120 91V51m0 12c-29 0-43-15-43-37 27 0 43 12 43 37Zm0-6c0-25 16-37 43-37 0 22-14 37-43 37Z" /><circle cx="120" cy="57" r="48" /></svg>}
+                {index === 5 && <svg viewBox="0 0 240 110"><path d="M67 68c14-25 34-34 53-34s39 9 53 34M57 77h126M77 51l-10 17m96-17 10 17M91 33l-4-10m62 10 4-10"/><circle cx="120" cy="55" r="47"/></svg>}
+                <span class="discipline-art-word">{discipline.name}</span>
+              </div>
+              <div class="discipline-info"><h3>{discipline.name}</h3><p>{discipline.text}</p></div>
+            </a>
+          ))}
+        </div>
+      </section>
+
       <section class="coaches-section section-wrap" id="coaches">
         <div class="section-heading">
           <div><div class="section-index"><span>04</span><i></i>{copy.coachesLabel}</div><h2 set:html={copy.coachesTitle}></h2></div>
@@ -562,7 +586,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
 
       <section class="pricing section-wrap" id="pricing">
         <div class="section-heading pricing-heading">
-          <div><div class="section-index"><span>04</span><i></i>{copy.pricingLabel}</div><h2 set:html={copy.pricingTitle}></h2></div>
+          <div><div class="section-index"><span>05</span><i></i>{copy.pricingLabel}</div><h2 set:html={copy.pricingTitle}></h2></div>
           <p>{copy.pricingText}</p>
         </div>
         <div class="plans-grid">
@@ -581,32 +605,8 @@ const openGraphLocale: Record<LanguageCode, string> = {
         <p class="price-note">{copy.pricingText}</p>
       </section>
 
-      <section class="disciplines-section section-wrap" id="disciplines">
-        <div class="section-heading">
-          <div><div class="section-index"><span>03</span><i></i>{copy.disciplinesLabel}</div><h2 set:html={copy.disciplinesTitle}></h2></div>
-          <p>{copy.disciplinesText}</p>
-        </div>
-        <div class="discipline-grid">
-          {copy.disciplines.map((discipline, index) => (
-            <a class:list={['discipline-card', `discipline-card-${index + 1}`]} href={`${base}${lang}/disciplines/${disciplinePageSlugByIndex[index]}/`}>
-              <div class="discipline-art" aria-hidden="true">
-                <span class="discipline-art-index">R.O.M / MÁLAGA</span>
-                {index === 0 && <svg viewBox="0 0 240 110"><path d="M45 73h150M68 73l20-31h64l20 31M96 42V27h48v15M62 84h116" /><circle cx="120" cy="58" r="47" /></svg>}
-                {index === 1 && <svg viewBox="0 0 240 110"><path d="M43 75h154M75 75l22-38h46l22 38M95 37V24h50v13M61 87h118" /><circle cx="120" cy="57" r="48" /></svg>}
-                {index === 2 && <svg viewBox="0 0 240 110"><path d="m120 14 36 21v42l-36 21-36-21V35zm0 0v42m36-21-36 21-36-21m36 21v42" /><circle cx="120" cy="56" r="48" /></svg>}
-                {index === 3 && <svg viewBox="0 0 240 110"><path d="m120 12 38 22v44l-38 22-38-22V34zM120 12v44m38-22-38 22-38-22m38 22v44" /><circle cx="120" cy="55" r="49" /></svg>}
-                {index === 4 && <svg viewBox="0 0 240 110"><path d="M120 91V51m0 12c-29 0-43-15-43-37 27 0 43 12 43 37Zm0-6c0-25 16-37 43-37 0 22-14 37-43 37Z" /><circle cx="120" cy="57" r="48" /></svg>}
-                {index === 5 && <svg viewBox="0 0 240 110"><path d="M67 68c14-25 34-34 53-34s39 9 53 34M57 77h126M77 51l-10 17m96-17 10 17M91 33l-4-10m62 10 4-10"/><circle cx="120" cy="55" r="47"/></svg>}
-                <span class="discipline-art-word">{discipline.name}</span>
-              </div>
-              <div class="discipline-info"><h3>{discipline.name}</h3><p>{discipline.text}</p></div>
-            </a>
-          ))}
-        </div>
-      </section>
-
       <section class="faq-section section-wrap" id="faq">
-        <div class="section-heading"><div><div class="section-index"><span>05</span><i></i>{copy.faqLabel}</div><h2 set:html={copy.faqTitle}></h2></div></div>
+        <div class="section-heading"><div><div class="section-index"><span>06</span><i></i>{copy.faqLabel}</div><h2 set:html={copy.faqTitle}></h2></div></div>
         <div class="faq-list">
           {copy.faq.map(([question, answer]) => <details><summary>{question}<span>+</span></summary><p>{answer}</p></details>)}
         </div>
@@ -619,7 +619,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
             <span>★★★★★</span>
           </div>
           <div class="reviews-copy">
-            <div class="section-index"><span>06</span><i></i>{reviewCopy.label}</div>
+            <div class="section-index"><span>07</span><i></i>{reviewCopy.label}</div>
             <h2>{reviewCopy.title}</h2>
             <p>{reviewCopy.text}</p>
             <a class="button button-primary" href={googleReviewsUrl} target="_blank" rel="noopener noreferrer">{reviewCopy.button}<span aria-hidden="true">↗</span></a>
@@ -638,7 +638,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
       </section>
 
       <section class="trial-banner">
-        <div class="trial-orbit"></div><div class="section-index"><span>06</span><i></i>{copy.freeTrial}</div>
+        <div class="trial-orbit"></div><div class="section-index"><span>08</span><i></i>{copy.freeTrial}</div>
         <h2>{copy.trialTitle}</h2><p>{copy.trialText}</p>
         <a class="button button-primary trial-cta" href={whatsappUrl} target="_blank" rel="noopener noreferrer">{copy.freeTrial}<span aria-hidden="true">↗</span></a>
       </section>
@@ -646,7 +646,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
       <section class="partners-section" aria-labelledby="partners-title">
         <div class="partners-inner">
           <div class="partners-copy">
-            <div class="section-index"><span>07</span><i></i>{copy.partnersLabel}</div>
+            <div class="section-index"><span>09</span><i></i>{copy.partnersLabel}</div>
             <h2 id="partners-title">{copy.partnersTitle}</h2>
             <p>{copy.partnersText}</p>
           </div>
@@ -919,7 +919,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
   @media(prefers-reduced-motion:reduce){[data-scroll-reveal="pending"],[data-scroll-reveal="visible"]{opacity:1;transform:none;transition:none;will-change:auto}}
   .hero-art-trigger{position:absolute;z-index:3;inset:15%;width:70%;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}.hero-art-trigger:focus-visible{outline:3px solid var(--volt);outline-offset:8px}.hero-art-logo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;mix-blend-mode:screen;filter:saturate(.88);box-shadow:0 0 90px rgba(217,227,70,.09)}
   .hero-animation-stage{position:fixed;z-index:25;left:0;bottom:0;width:min(14.625vh,55vw,240px);max-height:34vh;aspect-ratio:9/16;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}.hero-animation-stage.is-visible{opacity:1;visibility:visible;transition:opacity .35s ease}.hero-animation-stage canvas{position:relative;z-index:1;display:block;width:100%;height:100%}
-  .scroll-surprise-link{position:absolute;z-index:3;inset:0;display:block;pointer-events:auto;text-decoration:none}.scroll-surprise-link:focus-visible{outline:3px solid var(--volt);outline-offset:3px}.scroll-surprise-message{position:absolute;top:auto;bottom:calc(100% - 24px);left:7%;display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;max-width:min(280px,86vw);min-height:62px;padding:13px 20px;border:3px solid #111;border-radius:28px 30px 26px 32px;background:var(--volt);color:#111;box-shadow:4px 5px 0 #111,7px 8px 0 rgba(0,0,0,.2);font:800 clamp(15px,1.8vw,22px)/1.04 var(--display);letter-spacing:.015em;text-align:center;text-transform:uppercase;opacity:0;transform:translateY(12px) scale(.72) rotate(-5deg);transform-origin:20% 100%;transition:opacity .2s ease,transform .32s cubic-bezier(.2,1.6,.45,1)}.scroll-surprise-message:after{position:absolute;left:22px;bottom:-13px;width:20px;height:20px;content:'';border-right:3px solid #111;border-bottom:3px solid #111;border-radius:0 0 5px 0;background:var(--volt);transform:skewY(22deg) rotate(34deg)}.scroll-surprise-message strong{position:relative;z-index:1;font-weight:800}.surprise-bubble-spark{position:relative;z-index:1;color:#111;font:900 19px/1 var(--display);transform:rotate(-12deg)}.surprise-bubble-spark-small{font-size:13px;transform:rotate(12deg) translateY(-7px)}.hero-animation-stage.is-visible .scroll-surprise-message{opacity:1;transform:translateY(0) scale(1) rotate(-5deg);transition-delay:.12s}
+  .scroll-surprise-link{position:absolute;z-index:3;inset:0;display:block;pointer-events:auto;text-decoration:none}.scroll-surprise-link:focus-visible{outline:3px solid var(--volt);outline-offset:3px}.scroll-surprise-message{position:absolute;top:auto;bottom:calc(100% + 16px);left:7%;display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;max-width:min(280px,86vw);min-height:62px;padding:13px 20px;border:3px solid #111;border-radius:28px 30px 26px 32px;background:var(--volt);color:#111;box-shadow:4px 5px 0 #111,7px 8px 0 rgba(0,0,0,.2);font:800 clamp(15px,1.8vw,22px)/1.04 var(--display);letter-spacing:.015em;text-align:center;text-transform:uppercase;opacity:0;transform:translateY(12px) scale(.72) rotate(-5deg);transform-origin:20% 100%;transition:opacity .2s ease,transform .32s cubic-bezier(.2,1.6,.45,1)}.scroll-surprise-message:after{position:absolute;left:22px;bottom:-13px;width:20px;height:20px;content:'';border-right:3px solid #111;border-bottom:3px solid #111;border-radius:0 0 5px 0;background:var(--volt);transform:skewY(22deg) rotate(34deg)}.scroll-surprise-message strong{position:relative;z-index:1;font-weight:800}.surprise-bubble-spark{position:relative;z-index:1;color:#111;font:900 19px/1 var(--display);transform:rotate(-12deg)}.surprise-bubble-spark-small{font-size:13px;transform:rotate(12deg) translateY(-7px)}.hero-animation-stage.is-visible .scroll-surprise-message{opacity:1;transform:translateY(0) scale(1) rotate(-5deg);transition-delay:.12s}
   .hero-animation-stage canvas{display:block;width:100%;height:100%}
   @media(prefers-reduced-motion:reduce){.hero-animation-stage,.scroll-surprise-message{transition:none}}
 </style>

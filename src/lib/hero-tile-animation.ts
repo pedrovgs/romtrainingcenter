@@ -1,7 +1,18 @@
 import { AnimatedSprite, Assets, Spritesheet, Texture } from 'pixi.js';
 import { createPixiApplication } from './pixi';
 
-const animationFolders = ['fer_squat_snatch', 'fran_clean_and_jerk'] as const;
+const animationFolders = ['fer_squat_snatch', 'fran_clean_and_jerk', 'ale_training'] as const;
+const animationFrameDurationByFolder: Record<(typeof animationFolders)[number], number> = {
+  fer_squat_snatch: 1000 / 30,
+  fran_clean_and_jerk: 1000 / 30,
+  ale_training: 1000 / 12,
+};
+// Ale's source character fills more of its 180x320 frame than the existing cutouts.
+const animationScaleByFolder: Record<(typeof animationFolders)[number], number> = {
+  fer_squat_snatch: 1,
+  fran_clean_and_jerk: 1,
+  ale_training: 0.9,
+};
 const animationFrames = new Map<string, Promise<Texture[]>>();
 const animationBaseByFolder = new Map<string, string>();
 let application: Awaited<ReturnType<typeof createPixiApplication>> | undefined;
@@ -78,11 +89,11 @@ async function playRandomHeroAnimation(container: HTMLElement, repetitions: numb
 
   try {
     const frames = await loadAnimationFrames(folder);
-    sprite = new AnimatedSprite(frames.map((texture) => ({ texture, time: 1000 / 30 })));
+    sprite = new AnimatedSprite(frames.map((texture) => ({ texture, time: animationFrameDurationByFolder[folder] })));
     const scale = Math.min(application.screen.width / 180, application.screen.height / 320);
     sprite.anchor.set(0.5);
     sprite.position.set(application.screen.width / 2, application.screen.height / 2);
-    sprite.scale.set(scale);
+    sprite.scale.set(scale * animationScaleByFolder[folder]);
     sprite.loop = true;
     application.stage.addChild(sprite);
     await setAnimationVisible(container, true);
