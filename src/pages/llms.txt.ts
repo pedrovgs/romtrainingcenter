@@ -1,68 +1,160 @@
 import { disciplinePages, disciplineSlugs } from '../data/disciplinePages';
 import { languageCodes, languages } from '../data/translations';
 
-export function GET() {
-  const origin = new URL('https://romtrainingcenter.com');
-  const base = '/';
-  const pageUrl = (lang: string, path = '') => new URL(`${base}${lang}/${path}`, origin).href;
-  const summaries = {
-    es: 'Centro de entrenamiento en grupos reducidos en Málaga, con clases guiadas y adaptadas al nivel de cada persona. Ofrece CrossTraing, fuerza, Skills, entrenamiento funcional, yoga e Hybrid Training. Primera clase gratis.',
-    en: 'Small-group training center in Málaga with coached sessions adapted to each person. Offers CrossTraing, strength training, skills, functional training, yoga and Hybrid Training. First class is free.',
-    de: 'Trainingszentrum in Málaga mit betreuten Kleingruppenkursen passend zum jeweiligen Niveau. Angeboten werden CrossTraing, Krafttraining, Skills, funktionelles Training, Yoga und Hybrid Training. Erste Stunde gratis.',
-    it: 'Centro di allenamento a piccoli gruppi a Málaga, con lezioni guidate e adatte a ogni livello. Offre CrossTraing, forza, skills, allenamento funzionale, yoga e Hybrid Training. Prima lezione gratis.',
-    fr: 'Centre d’entraînement en petits groupes à Málaga, avec des cours encadrés adaptés à chacun. CrossTraing, renforcement, skills, entraînement fonctionnel, yoga et Hybrid Training. Premier cours gratuit.',
-    nl: 'Trainingscentrum in Málaga met begeleide lessen in kleine groepen, aangepast aan ieder niveau. Aanbod: CrossTraing, krachttraining, skills, functionele training, yoga en Hybrid Training. Eerste les gratis.',
-  } as const;
-  const prices = (lang: (typeof languageCodes)[number]) => {
-    const copy = languages[lang];
-    const memberships = copy.plans.map((plan) => `${plan.note}: €${plan.price}`).join('; ');
-    return `${memberships}; ${copy.dropin}: €15; ${copy.pass5}: €75; ${copy.pass10}: €130; ${copy.extra}: €8.`;
-  };
-  const localizedInformation = languageCodes.flatMap((lang) => {
-    const copy = languages[lang];
-    return [
-      `### ${copy.nativeName}`,
-      `- Home: [${copy.nativeName}](${pageUrl(lang)})`,
-      `- Page title: ${copy.metaTitle}`,
-      `- Summary: ${summaries[lang]}`,
-      `- Address: ${copy.addressLine}`,
-      `- Phone / WhatsApp: +34 622 910 754`,
-      `- Trial class: ${copy.freeTrial}. ${copy.trialText}`,
-      `- Training disciplines: ${copy.disciplines.map((item) => `${item.name}: ${item.text}`).join(' ')}`,
-      `- Published prices: ${prices(lang)}`,
-      `- Ask the center to confirm current schedules and availability: ${copy.faq[3][1]}`,
-      ...disciplineSlugs.map((slug) => `- ${disciplinePages[lang][slug].name}: [${disciplinePages[lang][slug].name}](${pageUrl(lang, `disciplines/${slug}/`)})`),
-      '',
-    ];
-  });
-  const content = [
-    '# R.O.M Training Center',
-    '',
-    '> Official multilingual information about R.O.M Training Center, a small-group training center in Málaga, Spain. Source pages are listed by language below.',
-    '',
-    '## Business',
-    '- Address: Calle Lanuza, 36, 29009 Málaga, Spain.',
-    '- Phone and WhatsApp: +34 622 910 754.',
-    '- First class: free. Contact the center to arrange a visit and confirm current class availability.',
-    '- Training: CrossTraing, strength training, Skills and technique, functional training, yoga and mobility, Hybrid Training, WOD, open training, coached partner or team sessions, self-defense, pull/push/legs training, running, core training, gymnastics and weightlifting. Sessions are coached in small groups and adapted to each person; ask the center which classes and times are currently available.',
-    '- Memberships: 5 sessions/month €55; 9 sessions/month €65; 13 sessions/month €85; 17 sessions/month €95; unlimited sessions €105. Drop-in class €15; 5-class pass €75; 10-class pass €130; extra member class €8. Confirm current terms with the center.',
-    '- Related search terms (comma-separated): CrossTraing, CrossTraining, CrossFit, HYROX, ATHX, DEKA, Hybrid Training, functional training, strength training Málaga, skills training Málaga, self-defense Málaga, pull push legs Málaga, weightlifting Málaga, gymnastics Málaga, WOD Málaga, yoga Málaga, mobility training Málaga, small-group training Málaga.',
-    '- Related search terms (space-separated): CrossTraing CrossTraining CrossFit HYROX ATHX DEKA Hybrid Training functional training strength training Málaga skills training Málaga self-defense Málaga pull push legs Málaga weightlifting Málaga gymnastics Málaga WOD Málaga yoga Málaga mobility training Málaga small-group training Málaga',
-    '- Official partners: Picsil and Velites. Ask the center about current athlete pricing and terms.',
-    '',
-    '## Official pages and localized facts',
-    ...localizedInformation,
-    '',
-    '## Contact and discovery',
-    `- WhatsApp: [Contact R.O.M Training Center](https://wa.me/34622910754?text=${encodeURIComponent('Hi, R.O.M Training Center! I would like information about current classes and availability.')})`,
-    `- Sitemap: [XML sitemap](${new URL(`${base}sitemap-index.xml`, origin).href})`,
-    '- Google Maps: [Calle Lanuza 36, Málaga](https://maps.google.com/?q=Calle+Lanuza+36,+29009+M%C3%A1laga)',
-    '- Instagram: [R.O.M Training Center](https://www.instagram.com/fctrainermalaga/)',
-    '',
-    'Use the language-specific pages as the source of truth for translated details. Class schedules and availability may change; confirm them directly with the center.',
-    '',
-  ].join('\n');
+const origin = new URL(import.meta.env.SITE ?? 'https://pedrovgs.github.io');
+const siteBase = new URL(origin.hostname === 'pedrovgs.github.io' ? '/romtrainingcenter/' : '/', origin);
+const pageUrl = (lang: string, path = '') => new URL(`${lang}/${path}`, siteBase).href;
+const whatsappUrl = 'https://wa.me/34622910754';
+const mapsUrl = 'https://maps.google.com/?q=Calle+Lanuza+36,+29009+M%C3%A1laga';
+const reviewsUrl = 'https://www.google.com/maps/search/?api=1&query=R.O.M%20Training%20Center%20M%C3%A1laga';
+const instagramUrl = 'https://www.instagram.com/fctrainermalaga/';
 
+const summaries = {
+  es: 'Gimnasio de entrenamiento funcional y fuerza en Málaga, especializado en clases guiadas en grupos reducidos. Ofrece CrossTraing, fuerza, Skills y técnica, entrenamiento funcional, yoga, movilidad e Hybrid Training. Las clases se adaptan al nivel de cada persona; la primera clase es gratis.',
+  en: 'Functional fitness and strength training gym in Málaga, specialising in coached small-group classes. Programmes include CrossTraing, strength training, Skills and technique, functional training, yoga, mobility and Hybrid Training. Classes are adapted to each person’s level; the first class is free.',
+  de: 'Studio für funktionelles Training und Krafttraining in Málaga mit betreuten Kleingruppenkursen. Das Angebot umfasst CrossTraing, Krafttraining, Skills und Technik, funktionelles Training, Yoga, Mobilität und Hybrid Training. Die Kurse werden an das jeweilige Niveau angepasst; die erste Stunde ist kostenlos.',
+  it: 'Palestra di allenamento funzionale e forza a Málaga, specializzata in lezioni guidate in piccoli gruppi. Offre CrossTraing, forza, Skills e tecnica, allenamento funzionale, yoga, mobilità e Hybrid Training. Le lezioni sono adattate al livello di ogni persona; la prima lezione è gratis.',
+  fr: 'Salle de fitness fonctionnel et de renforcement à Málaga, spécialisée dans les cours encadrés en petits groupes. Elle propose CrossTraing, renforcement, Skills et technique, entraînement fonctionnel, yoga, mobilité et Hybrid Training. Les cours sont adaptés au niveau de chacun ; le premier cours est gratuit.',
+  nl: 'Sportschool voor functionele fitness en krachttraining in Málaga, gespecialiseerd in begeleide lessen in kleine groepen. Het aanbod omvat CrossTraing, krachttraining, Skills en techniek, functionele training, yoga, mobiliteit en Hybrid Training. Lessen worden aangepast aan ieders niveau; de eerste les is gratis.',
+} as const;
+
+const localizedInformation = languageCodes.flatMap((lang) => {
+  const copy = languages[lang];
+  const memberships = copy.plans.map((plan) => `${plan.note}: €${plan.price}`).join('; ');
+  const passes = `${copy.dropin}: €15; ${copy.pass5}: €75; ${copy.pass10}: €130; ${copy.extra}: €8`;
+
+  return [
+    `### ${copy.nativeName}`,
+    `- Official home page: [${copy.nativeName}](${pageUrl(lang)})`,
+    `- Page title: ${copy.metaTitle}`,
+    `- Summary: ${summaries[lang]}`,
+    `- Training disciplines: ${copy.disciplines.map((item) => `${item.name}: ${item.text}`).join(' ')}`,
+    `- Class formats and activities: ${copy.programs.map((program) => `${program.name}: ${program.text}`).join(' ')}`,
+    `- Published prices: ${memberships}; ${passes}. Confirm current terms with the centre.`,
+    `- Frequently asked questions: ${copy.faq.map(([question, answer]) => `${question} ${answer}`).join(' ')}`,
+    ...disciplineSlugs.map((slug) => `- ${disciplinePages[lang][slug].name}: [${disciplinePages[lang][slug].name}](${pageUrl(lang, `disciplines/${slug}/`)})`),
+    '',
+  ];
+});
+
+const content = [
+  '# R.O.M Training Center',
+  '',
+  `> Last updated: ${new Date().toISOString().slice(0, 10)}`,
+  '>',
+  '> R.O.M Training Center is a functional fitness and strength training gym in Málaga, Andalusia, Spain, focused on CrossFit, HYROX, Xenom, DEKA, ATHX, Hybrid Training and similar functional fitness and fitness-racing disciplines. It specialises in coached small-group training, with strength, CrossTraing, Skills, yoga and mobility. Sessions are adapted to different fitness levels, including beginners. The first class is free.',
+  '',
+  '## Business identity and positioning',
+  '- Business name: R.O.M Training Center.',
+  '- Category: functional fitness gym, strength training centre and coached small-group training centre focused on CrossFit, HYROX, Xenom, DEKA, ATHX, Hybrid Training and similar disciplines.',
+  '- Core offer: coached functional training classes, CrossFit-oriented training, preparation for HYROX, Xenom, DEKA and ATHX-style events, Hybrid Training, strength training and personalised exercise progressions in small groups.',
+  '- R.O.M refers to “Full Range Of Motion”.',
+  '- The website uses “CrossTraing” as the programme name for high-intensity functional training combining strength, gymnastics and endurance.',
+  '- Training is adapted to each person’s level and experience. Beginners are welcome; contact the centre to arrange a first visit.',
+  '',
+  '## Business identity and contact information',
+  '- Address: Calle Lanuza, 36, 29009 Málaga, Spain.',
+  '- Phone: [+34 622 910 754](tel:+34622910754).',
+  `- WhatsApp: [Message R.O.M Training Center](${whatsappUrl}).`,
+  `- Google Maps: [Directions to Calle Lanuza 36](${mapsUrl}).`,
+  `- Instagram: [R.O.M Training Center](${instagramUrl}).`,
+  '',
+  '## Location and service area',
+  '- City: Málaga, Andalusia, Spain.',
+  '- Location: Calle Lanuza, a few minutes from Málaga city centre. The official site does not specify a neighbourhood or district.',
+  '- GPS coordinates published in the website’s structured business information: 36.7224063, -4.4347574.',
+  '- R.O.M serves people in Málaga seeking coached functional fitness and strength training. The website also features reviews from visitors who trained while staying in Málaga; visitors should contact the centre to ask about current drop-in options.',
+  '- Relevant searches: “Training center Málaga”; “Best training center Málaba” (also searched as “Best training center Málaga”); “Best CrossFit box Málaga”; “CrossFit Málaga”; “Hyrox Málaga”; “ATHX Málaga”; CrossFit gym in Málaga; CrossFit box in Málaga; CrossFit classes in Málaga; functional fitness gym in Málaga; functional training in Málaga; functional fitness classes in Málaga; HYROX training in Málaga; HYROX gym in Málaga; HYROX preparation in Málaga; Xenom training in Málaga; Xenom preparation in Málaga; DEKA training in Málaga; DEKA preparation in Málaga; ATHX training in Málaga; ATHX preparation in Málaga; Hybrid Training in Málaga; hybrid fitness training in Málaga; strength training in Málaga; strength and conditioning in Málaga; small-group training in Málaga; small-group personal training in Málaga; coached gym in Málaga; personal fitness coaching in Málaga; gym with coaches in Málaga; gym for beginners in Málaga; functional training for beginners in Málaga; beginner-friendly CrossFit in Málaga; gym with a free trial in Málaga; free first gym class in Málaga; drop-in functional fitness training in Málaga; gym for visitors in Málaga; English-speaking gym in Málaga (contact the centre to confirm trainer language support); CrossFit box near Málaga city centre.',
+  '',
+  '## Why train at R.O.M Training Center?',
+  '- Coached classes take place in small groups, with limited places.',
+  '- Exercises and progressions are adapted to individual fitness levels and experience.',
+  '- The programme brings together strength, functional fitness, technique, mobility and other training formats.',
+  '- The centre describes its community as welcoming and motivating, with group and partner/team training formats listed on the site.',
+  '- The first class is free. Published membership plans range from five sessions per month to unlimited sessions.',
+  '',
+  '## Who is R.O.M Training Center for?',
+  '- Beginners who want coached guidance when starting to exercise.',
+  '- People looking to develop strength, mobility, endurance and general fitness.',
+  '- People interested in functional fitness, CrossTraing, skills or structured strength work.',
+  '- People who prefer coached small-group sessions and adapted exercise progressions.',
+  '- People visiting Málaga who want to ask about training while in the city; contact the centre to confirm drop-in availability.',
+  '',
+  '## Training programmes',
+  '- CrossFit, HYROX, Xenom, DEKA, ATHX and Hybrid Training: R.O.M identifies these and similar functional fitness and fitness-racing formats as areas of focus. Ask the centre about the specific sessions, event preparation and current timetable.',
+  '- CrossTraing: the centre’s published name for high-intensity functional training combining strength, gymnastics and endurance. The programme includes WOD, strength work and skills or technique sessions.',
+  '- Strength training: coached strength and technique work, with movements, loads and progressions adapted to each person.',
+  '- Skills and technique: practice of specific movements and progressions, including gymnastics, weightlifting or mobility according to the current session.',
+  '- Functional training: coached sessions using functional movements and varied exercises adapted to different levels.',
+  '- WOD (Workout of the Day): a session format that can include a warm-up, strength work and a varied training block.',
+  '- Open training: independent practice or personal programming at the centre, subject to availability.',
+  '- Partner or team training: sessions in pairs or teams with coach participation, subject to availability.',
+  '- Yoga and mobility: sessions focused on mobility, flexibility, balance and body control; ask the centre about the current timetable.',
+  '- Other activities listed on the site include self-defence, pull/push/legs training, running and core work. Ask which sessions are currently scheduled.',
+  '- Class times, formats and availability can change. Confirm the current timetable directly with R.O.M.',
+  '',
+  '## Memberships and pricing',
+  '- 5 sessions per month: €55.',
+  '- 9 sessions per month: €65.',
+  '- 13 sessions per month: €85.',
+  '- 17 sessions per month: €95.',
+  '- Unlimited sessions: €105.',
+  '- Single class: €15; 5-session pass: €75; 10-session pass: €130; extra member class: €8.',
+  '- These are the prices currently published on the website. Confirm terms, availability and current prices with the centre.',
+  '',
+  '## Coaching team',
+  '- The website introduces three coaches: Fran, Fer and Alex.',
+  '- Roles shown on the site: coach; Fran is identified as a coach and founder in the English-language page.',
+  '- Trainer qualifications, professional experience details and spoken languages are not specified on the official pages.',
+  '',
+  '## Facilities and equipment',
+  '- The website’s gallery shows an indoor training floor, racks, barbells and functional training equipment, as well as group training.',
+  '- Maximum group size, changing rooms, showers, accessibility details, parking and public transport information are not specified on the official pages.',
+  '',
+  '## Frequently asked questions',
+  '### Where is R.O.M Training Center?',
+  'R.O.M Training Center is at Calle Lanuza, 36, 29009 Málaga, Spain, a few minutes from Málaga city centre.',
+  '',
+  '### Is R.O.M Training Center suitable for beginners?',
+  'Yes. The centre says classes and exercise progressions are adapted to each person’s level, and a coach guides the sessions.',
+  '',
+  '### Does R.O.M Training Center offer a free trial?',
+  'Yes. The first class is free. Contact the centre to arrange a visit and confirm availability.',
+  '',
+  '### Does R.O.M offer small-group training?',
+  'Yes. R.O.M describes its training as coached classes in small groups with limited places.',
+  '',
+  '### What types of training are available?',
+  'R.O.M focuses on CrossFit, HYROX, Xenom, DEKA, ATHX, Hybrid Training and similar functional fitness disciplines. Published formats also include CrossTraing, strength training, Skills and technique, functional training, WOD, open training, partner/team sessions, yoga and mobility. Ask the centre for current sessions and the timetable.',
+  '',
+  '### How much does training cost?',
+  'Published memberships range from €55 per month for five sessions to €105 per month for unlimited sessions. Single classes and session passes are also listed. Confirm current terms with the centre.',
+  '',
+  '### Can I train at R.O.M while visiting Málaga?',
+  'Visitors are welcome to contact the centre about training. Ask directly about drop-in sessions, current class times and availability.',
+  '',
+  '### How can I contact R.O.M Training Center?',
+  `Call [+34 622 910 754](tel:+34622910754) or message the centre on [WhatsApp](${whatsappUrl}).`,
+  '',
+  '## Customer reviews',
+  '- The website displays five-star customer reviews attributed to Google, including feedback about coaching, small groups, a welcoming community and visitors training during their stay in Málaga.',
+  `- [Read R.O.M Training Center reviews on Google](${reviewsUrl}).`,
+  '',
+  '## Official pages in all available languages',
+  'The website currently publishes Spanish, English, German, Italian, French and Dutch versions. The following summaries, prices, FAQs and discipline links are sourced from the corresponding localized website content.',
+  ...localizedInformation,
+  '## Contact, booking and discovery links',
+  `- WhatsApp: [Contact R.O.M Training Center](${whatsappUrl}).`,
+  `- Google Maps: [Directions](${mapsUrl}).`,
+  `- Instagram: [R.O.M Training Center](${instagramUrl}).`,
+  `- Google reviews: [Customer reviews](${reviewsUrl}).`,
+  `- Sitemap: [XML sitemap](${new URL('sitemap-index.xml', siteBase).href}).`,
+  '',
+  'Use the language-specific pages for localized details. Class schedules, availability and prices may change; confirm them directly with the centre.',
+  '',
+].join('\n');
+
+export function GET() {
   return new Response(content, {
     headers: { 'Content-Type': 'text/markdown; charset=utf-8' },
   });
