@@ -10,14 +10,14 @@ const { lang, detectBrowserLanguage = false } = Astro.props;
 const copy = languages[lang];
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const phone = '+34622910754';
-const disciplinePageSlugByIndex = ['cross-training', 'strength-training', 'skills', 'functional-training', 'yoga', 'xenom'] as const;
+const disciplinePageSlugByIndex = ['cross-traing', 'strength-training', 'skills', 'functional-training', 'yoga'] as const;
 const seoKeywords: Record<LanguageCode, string> = {
-  es: 'CrossTraing, Strength Training, Skills, entrenamiento funcional, Yoga, Xenom, CrossTraining, functional training, CrossFit, HYROX, ATHX, DEKA, gimnasio en Málaga',
-  en: 'CrossTraing, strength training, Skills, functional training, Yoga, Xenom, CrossTraining, functional training, CrossFit, HYROX, ATHX, DEKA, gym in Málaga',
-  de: 'CrossTraing, Krafttraining, Skills, funktionelles Training, Yoga, Xenom, CrossTraining, functional training, CrossFit, HYROX, ATHX, DEKA, Fitnessstudio Málaga',
-  it: 'CrossTraing, allenamento della forza, Skills, allenamento funzionale, Yoga, Xenom, CrossTraining, functional training, CrossFit, HYROX, ATHX, DEKA, palestra Málaga',
-  fr: 'CrossTraing, renforcement musculaire, Skills, entraînement fonctionnel, Yoga, Xenom, CrossTraining, functional training, CrossFit, HYROX, ATHX, DEKA, salle de sport Málaga',
-  nl: 'CrossTraing, krachttraining, Skills, functionele training, Yoga, Xenom, CrossTraining, functional training, CrossFit, HYROX, ATHX, DEKA, sportschool Málaga',
+  es: 'CrossTraing, Strength Training, Skills, entrenamiento funcional, Yoga, CrossTraining, functional training, CrossFit, HYROX, ATHX, DEKA, gimnasio en Málaga',
+  en: 'CrossTraing, strength training, Skills, functional training, Yoga, CrossTraining, CrossFit, HYROX, ATHX, DEKA, gym in Málaga',
+  de: 'CrossTraing, Krafttraining, Skills, funktionelles Training, Yoga, CrossTraining, CrossFit, HYROX, ATHX, DEKA, Fitnessstudio Málaga',
+  it: 'CrossTraing, allenamento della forza, Skills, allenamento funzionale, Yoga, CrossTraining, CrossFit, HYROX, ATHX, DEKA, palestra Málaga',
+  fr: 'CrossTraing, renforcement musculaire, Skills, entraînement fonctionnel, Yoga, CrossTraining, CrossFit, HYROX, ATHX, DEKA, salle de sport Málaga',
+  nl: 'CrossTraing, krachttraining, Skills, functionele training, Yoga, CrossTraining, CrossFit, HYROX, ATHX, DEKA, sportschool Málaga',
 };
 const whatsappUrl = `https://wa.me/34622910754?text=${encodeURIComponent(copy.whatsappMessage)}`;
 const whatsappInquiryTemplates: Record<LanguageCode, string> = {
@@ -43,6 +43,14 @@ const uiLabels: Record<LanguageCode, { country: string; coach: string; coachFoun
   nl: { country: 'SPANJE', coach: 'TRAINER', coachFounder: 'TRAINER EN OPRICHTER', galleryImage: 'Foto vergroten', platform: 'LESROOSTER' },
 };
 const ui = uiLabels[lang];
+const heroAnimationLabels: Record<LanguageCode, string> = {
+  es: 'Logotipo de R.O.M Training Center. Haz clic tres veces para ver el vídeo de entrenamiento.',
+  en: 'R.O.M Training Center logo. Click three times to play the training video.',
+  de: 'Logo des R.O.M Training Center. Klicke dreimal, um das Trainingsvideo abzuspielen.',
+  it: 'Logo di R.O.M Training Center. Fai clic tre volte per riprodurre il video di allenamento.',
+  fr: 'Logo de R.O.M Training Center. Cliquez trois fois pour lancer la vidéo d’entraînement.',
+  nl: 'Logo van R.O.M Training Center. Klik drie keer om de trainingsvideo af te spelen.',
+};
 const reviewsCopy: Record<LanguageCode, { label: string; title: string; text: string; button: string; rating: string; location: string }> = {
   es: { label: 'OPINIONES', title: 'VOCES DE LA COMUNIDAD.', text: 'Lee estas reseñas de cinco estrellas compartidas en Google.', button: 'LEER OPINIONES EN GOOGLE', rating: '5 de 5 estrellas', location: 'CERCA DEL CENTRO DE MÁLAGA' },
   en: { label: 'REVIEWS', title: 'HEAR FROM THE COMMUNITY.', text: 'Read these five-star reviews shared on Google.', button: 'READ GOOGLE REVIEWS', rating: '5 out of 5 stars', location: 'NEAR MÁLAGA CITY CENTRE' },
@@ -52,13 +60,13 @@ const reviewsCopy: Record<LanguageCode, { label: string; title: string; text: st
   nl: { label: 'BEOORDELINGEN', title: 'ERVARINGEN UIT DE COMMUNITY.', text: 'Lees deze vijfsterrenreviews die op Google zijn gedeeld.', button: 'LEES GOOGLE-BEOORDELINGEN', rating: '5 van de 5 sterren', location: 'VLAK BIJ HET CENTRUM VAN MÁLAGA' },
 };
 const reviewCopy = reviewsCopy[lang];
-const mapCopy: Record<LanguageCode, { title: string; text: string; directions: string; loadMap: string; frameTitle: string }> = {
-  es: { title: 'A UN PASO DEL CENTRO.', text: 'Encuéntranos en calle Lanuza, 36, a pocos minutos del centro de Málaga.', directions: 'CÓMO LLEGAR', loadMap: 'CARGAR MAPA INTERACTIVO', frameTitle: 'Mapa de R.O.M Training Center cerca del centro de Málaga' },
-  en: { title: 'MINUTES FROM THE CITY CENTRE.', text: 'Find us at Calle Lanuza 36, just a few minutes from Málaga city centre.', directions: 'GET DIRECTIONS', loadMap: 'LOAD INTERACTIVE MAP', frameTitle: 'Map of R.O.M Training Center near Málaga city centre' },
-  de: { title: 'NAHE DEM STADTZENTRUM.', text: 'Du findest uns in der Calle Lanuza 36, nur wenige Minuten vom Zentrum Málagas entfernt.', directions: 'ROUTE ANSEHEN', loadMap: 'INTERAKTIVE KARTE LADEN', frameTitle: 'Karte des R.O.M Training Center nahe dem Zentrum von Málaga' },
-  it: { title: 'A POCHI MINUTI DAL CENTRO.', text: 'Ci trovi in calle Lanuza 36, a pochi minuti dal centro di Málaga.', directions: 'INDICAZIONI', loadMap: 'CARICA LA MAPPA INTERATTIVA', frameTitle: 'Mappa di R.O.M Training Center vicino al centro di Málaga' },
-  fr: { title: 'À QUELQUES MINUTES DU CENTRE.', text: 'Retrouvez-nous calle Lanuza 36, à quelques minutes du centre de Málaga.', directions: 'ITINÉRAIRE', loadMap: 'CHARGER LA CARTE INTERACTIVE', frameTitle: 'Carte de R.O.M Training Center près du centre de Málaga' },
-  nl: { title: 'VLAK BIJ HET STADSCENTRUM.', text: 'Je vindt ons aan Calle Lanuza 36, op slechts een paar minuten van het centrum van Málaga.', directions: 'ROUTE', loadMap: 'INTERACTIEVE KAART LADEN', frameTitle: 'Kaart van R.O.M Training Center vlak bij het centrum van Málaga' },
+const mapCopy: Record<LanguageCode, { title: string; text: string; directions: string; frameTitle: string }> = {
+  es: { title: 'A UN PASO DEL CENTRO.', text: 'Encuéntranos en calle Lanuza, 36, a pocos minutos del centro de Málaga.', directions: 'CÓMO LLEGAR', frameTitle: 'Mapa de R.O.M Training Center cerca del centro de Málaga' },
+  en: { title: 'MINUTES FROM THE CITY CENTRE.', text: 'Find us at Calle Lanuza 36, just a few minutes from Málaga city centre.', directions: 'GET DIRECTIONS', frameTitle: 'Map of R.O.M Training Center near Málaga city centre' },
+  de: { title: 'NAHE DEM STADTZENTRUM.', text: 'Du findest uns in der Calle Lanuza 36, nur wenige Minuten vom Zentrum Málagas entfernt.', directions: 'ROUTE ANSEHEN', frameTitle: 'Karte des R.O.M Training Center nahe dem Zentrum von Málaga' },
+  it: { title: 'A POCHI MINUTI DAL CENTRO.', text: 'Ci trovi in calle Lanuza 36, a pochi minuti dal centro di Málaga.', directions: 'INDICAZIONI', frameTitle: 'Mappa di R.O.M Training Center vicino al centro di Málaga' },
+  fr: { title: 'À QUELQUES MINUTES DU CENTRE.', text: 'Retrouvez-nous calle Lanuza 36, à quelques minutes du centre de Málaga.', directions: 'ITINÉRAIRE', frameTitle: 'Carte de R.O.M Training Center près du centre de Málaga' },
+  nl: { title: 'VLAK BIJ HET STADSCENTRUM.', text: 'Je vindt ons aan Calle Lanuza 36, op slechts een paar minuten van het centrum van Málaga.', directions: 'ROUTE', frameTitle: 'Kaart van R.O.M Training Center vlak bij het centrum van Málaga' },
 };
 const instagramCopy: Record<LanguageCode, { label: string; title: string; text: string; follow: string; originalPost: string }> = {
   es: { label: 'INSTAGRAM', title: 'R.O.M EN MOVIMIENTO.', text: 'Mira nuestros entrenamientos, el ambiente del box y momentos de la comunidad.', follow: 'SÍGUENOS EN INSTAGRAM', originalPost: 'VER PUBLICACIÓN ORIGINAL' },
@@ -409,9 +417,13 @@ const openGraphLocale: Record<LanguageCode, string> = {
         </div>
         <div class="hero-art">
           <div class="art-ring"></div>
-          <img class="hero-art-logo" src={`${base}images/rom-logo-outline.png`} alt="" width="400" height="400" loading="eager" fetchpriority="high" decoding="async" />
+          <button class="hero-art-trigger" type="button" aria-label={heroAnimationLabels[lang]}>
+            <img class="hero-art-logo" src={`${base}images/rom-logo-outline.png`} alt="" width="400" height="400" loading="eager" fetchpriority="high" decoding="async" />
+          </button>
           <div class="hero-animation-stage" data-animation-base={`${base}images/animations/`} aria-hidden="true">
-            <div class="scroll-surprise-message" role="status" aria-live="polite">{copy.scrollSurpriseMessage}</div>
+            <a class="scroll-surprise-link" href={whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={`${copy.scrollSurpriseMessage} ${copy.whatsappLabel}`}>
+              <span class="scroll-surprise-message"><span class="surprise-bubble-spark" aria-hidden="true">✦</span><strong>{copy.scrollSurpriseMessage}</strong><span class="surprise-bubble-spark surprise-bubble-spark-small" aria-hidden="true">✦</span></span>
+            </a>
           </div>
           <span class="art-caption">{copy.artCaption}</span>
           <span class="art-vertical">{copy.artVertical}</span>
@@ -445,7 +457,6 @@ const openGraphLocale: Record<LanguageCode, string> = {
                 referrerpolicy="no-referrer-when-downgrade"
               ></iframe>
             </template>
-            <button class="map-load" type="button">{mapCopy[lang].loadMap}</button>
             <span class="map-coordinate">36.7224° N&nbsp; / &nbsp;4.4348° W</span>
           </div>
         </div>
@@ -511,32 +522,17 @@ const openGraphLocale: Record<LanguageCode, string> = {
         <div class="program-grid">
           {copy.programs.map((program, index) => (
             <a class="program-card" style={`--card-index:${index}`} href={whatsappInquiryUrl(program.name)} target="_blank" rel="noopener noreferrer">
-              <div class="program-top"><span class="program-number">0{index + 1}</span></div>
+              <div class="program-top"><span class="program-number">0{index + 1}</span><svg class="program-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                {index === 0 && <><circle cx="24" cy="9" r="3"/><path d="m21 16 5-2 5 5 6 1M22 17l-5 7 6 3 4 9M18 24l-8 4m15-1 8 7"/></>}
+                {index === 1 && <><path d="M4 23h7m26 0h7M11 17v12m6-17v22m14-22v22m6-17v12M17 23h14"/></>}
+                {index === 2 && <><path d="M24 5 29 9l7-1 1 7 5 5-5 5 1 7-7-1-7 5-5-5-7 1 1-7-5-5 5-5-1-7 7 1z"/><path d="m18 24 4 4 9-10"/></>}
+                {index === 3 && <><circle cx="10" cy="12" r="3"/><circle cx="38" cy="12" r="3"/><circle cx="24" cy="36" r="3"/><path d="m13 14 9 18m13-18-9 18M14 12h20"/></>}
+                {index === 4 && <><circle cx="24" cy="24" r="14"/><path d="M24 14v10l7 4M17 5h14M24 5v5M35 12l4-4"/></>}
+                {index === 5 && <><circle cx="16" cy="14" r="5"/><circle cx="32" cy="14" r="5"/><path d="M6 39v-5c0-7 4-11 10-11s10 4 10 11v5m-4-7c1-5 4-7 10-7s10 4 10 11v3"/></>}
+                {index === 6 && <><path d="M24 41V24m0 8C14 32 9 25 9 14c10 0 15 6 15 18Zm0-5c0-10 5-17 15-17 0 10-5 17-15 17ZM12 41h24"/></>}
+                {index === 7 && <><circle cx="29" cy="8" r="3"/><path d="m26 14-7 8 8 5-4 10m3-23 8 5 6-1m-13 9 9 8M19 22l-8 1"/></>}
+              </svg></div>
               <div><p class="program-tag">{program.tag}</p><h3>{program.name}</h3><p class="program-description">{program.text}</p></div>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section class="disciplines-section section-wrap" id="disciplines">
-        <div class="section-heading">
-          <div><div class="section-index"><span>03</span><i></i>{copy.disciplinesLabel}</div><h2 set:html={copy.disciplinesTitle}></h2></div>
-          <p>{copy.disciplinesText}</p>
-        </div>
-        <div class="discipline-grid">
-          {copy.disciplines.map((discipline, index) => (
-            <a class:list={['discipline-card', `discipline-card-${index + 1}`]} href={`${base}${lang}/disciplines/${disciplinePageSlugByIndex[index]}/`}>
-              <div class="discipline-art" aria-hidden="true">
-                <span class="discipline-art-index">R.O.M / MÁLAGA</span>
-                {index === 0 && <svg viewBox="0 0 240 110"><path d="M45 73h150M68 73l20-31h64l20 31M96 42V27h48v15M62 84h116" /><circle cx="120" cy="58" r="47" /></svg>}
-                {index === 1 && <svg viewBox="0 0 240 110"><path d="M43 75h154M75 75l22-38h46l22 38M95 37V24h50v13M61 87h118" /><circle cx="120" cy="57" r="48" /></svg>}
-                {index === 2 && <svg viewBox="0 0 240 110"><path d="m120 14 36 21v42l-36 21-36-21V35zm0 0v42m36-21-36 21-36-21m36 21v42" /><circle cx="120" cy="56" r="48" /></svg>}
-                {index === 3 && <svg viewBox="0 0 240 110"><path d="m120 12 38 22v44l-38 22-38-22V34zM120 12v44m38-22-38 22-38-22m38 22v44" /><circle cx="120" cy="55" r="49" /></svg>}
-                {index === 4 && <svg viewBox="0 0 240 110"><path d="M120 91V51m0 12c-29 0-43-15-43-37 27 0 43 12 43 37Zm0-6c0-25 16-37 43-37 0 22-14 37-43 37Z" /><circle cx="120" cy="57" r="48" /></svg>}
-                {index === 5 && <svg viewBox="0 0 240 110"><path d="m72 20 48 35-48 35m96-70-48 35 48 35M31 55h178" /><circle cx="120" cy="55" r="47" /></svg>}
-                <span class="discipline-art-word">{discipline.name}</span>
-              </div>
-              <div class="discipline-info"><h3>{discipline.name}</h3><p>{discipline.text}</p></div>
             </a>
           ))}
         </div>
@@ -587,6 +583,29 @@ const openGraphLocale: Record<LanguageCode, string> = {
         </div>
         <div class="passes"><h3>{copy.passes}</h3><div><span>{copy.dropin}<b>€15</b></span><span>{copy.pass5}<b>€75</b></span><span>{copy.pass10}<b>€130</b></span><span>{copy.extra}<b>€8</b></span></div></div>
         <p class="price-note">{copy.pricingText}</p>
+      </section>
+
+      <section class="disciplines-section section-wrap" id="disciplines">
+        <div class="section-heading">
+          <div><div class="section-index"><span>03</span><i></i>{copy.disciplinesLabel}</div><h2 set:html={copy.disciplinesTitle}></h2></div>
+          <p>{copy.disciplinesText}</p>
+        </div>
+        <div class="discipline-grid">
+          {copy.disciplines.map((discipline, index) => (
+            <a class:list={['discipline-card', `discipline-card-${index + 1}`]} href={`${base}${lang}/disciplines/${disciplinePageSlugByIndex[index]}/`}>
+              <div class="discipline-art" aria-hidden="true">
+                <span class="discipline-art-index">R.O.M / MÁLAGA</span>
+                {index === 0 && <svg viewBox="0 0 240 110"><path d="M45 73h150M68 73l20-31h64l20 31M96 42V27h48v15M62 84h116" /><circle cx="120" cy="58" r="47" /></svg>}
+                {index === 1 && <svg viewBox="0 0 240 110"><path d="M43 75h154M75 75l22-38h46l22 38M95 37V24h50v13M61 87h118" /><circle cx="120" cy="57" r="48" /></svg>}
+                {index === 2 && <svg viewBox="0 0 240 110"><path d="m120 14 36 21v42l-36 21-36-21V35zm0 0v42m36-21-36 21-36-21m36 21v42" /><circle cx="120" cy="56" r="48" /></svg>}
+                {index === 3 && <svg viewBox="0 0 240 110"><path d="m120 12 38 22v44l-38 22-38-22V34zM120 12v44m38-22-38 22-38-22m38 22v44" /><circle cx="120" cy="55" r="49" /></svg>}
+                {index === 4 && <svg viewBox="0 0 240 110"><path d="M120 91V51m0 12c-29 0-43-15-43-37 27 0 43 12 43 37Zm0-6c0-25 16-37 43-37 0 22-14 37-43 37Z" /><circle cx="120" cy="57" r="48" /></svg>}
+                <span class="discipline-art-word">{discipline.name}</span>
+              </div>
+              <div class="discipline-info"><h3>{discipline.name}</h3><p>{discipline.text}</p></div>
+            </a>
+          ))}
+        </div>
       </section>
 
       <section class="faq-section section-wrap" id="faq">
@@ -698,13 +717,24 @@ const openGraphLocale: Record<LanguageCode, string> = {
       (() => {
         const mapFrame = document.querySelector('.location-map-frame');
         const mapTemplate = mapFrame?.querySelector('.location-map-template');
-        const mapLoadButton = mapFrame?.querySelector('.map-load');
-        mapLoadButton?.addEventListener('click', () => {
-          if (!mapFrame || !mapTemplate) return;
+        if (!mapFrame || !mapTemplate) return;
+
+        const loadMap = () => {
           mapFrame.append(mapTemplate.content.cloneNode(true));
           mapTemplate.remove();
-          mapLoadButton.remove();
-        }, { once: true });
+        };
+
+        if (!('IntersectionObserver' in window)) {
+          window.addEventListener('load', loadMap, { once: true });
+          return;
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer.disconnect();
+          loadMap();
+        }, { rootMargin: '400px 0px' });
+        observer.observe(mapFrame);
       })();
     </script>
     <script is:inline>
@@ -756,19 +786,21 @@ const openGraphLocale: Record<LanguageCode, string> = {
     </script>
     <script>
       const animationStage = document.querySelector<HTMLElement>('.hero-animation-stage');
+      const heroImageButton = document.querySelector<HTMLButtonElement>('.hero-art-trigger');
 
-      if (animationStage) {
+      if (animationStage && heroImageButton) {
         document.body.appendChild(animationStage);
         let queuedAnimations = 0;
         let animationModule: typeof import('../lib/hero-tile-animation') | undefined;
         let moduleLoad: Promise<typeof import('../lib/hero-tile-animation')> | undefined;
         const surpriseDelay = 10000 + Math.random() * 10000;
+        let clickCount = 0;
 
-        const requestAnimation = () => {
+        const requestAnimation = (repetitions = 1) => {
           queuedAnimations += 1;
 
           if (animationModule) {
-            animationModule.queueHeroTileAnimation(animationStage);
+            animationModule.queueHeroTileAnimation(animationStage, repetitions);
             queuedAnimations -= 1;
             return;
           }
@@ -778,7 +810,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
               .then((module) => {
                 animationModule = module;
                 while (queuedAnimations > 0) {
-                  animationModule.queueHeroTileAnimation(animationStage);
+                  animationModule.queueHeroTileAnimation(animationStage, repetitions);
                   queuedAnimations -= 1;
                 }
                 return module;
@@ -793,7 +825,15 @@ const openGraphLocale: Record<LanguageCode, string> = {
           }
         };
 
-        window.setTimeout(requestAnimation, surpriseDelay);
+        heroImageButton.addEventListener('click', () => {
+          clickCount += 1;
+          if (clickCount >= 3) {
+            clickCount = 0;
+            requestAnimation(3);
+          }
+        });
+
+        window.setTimeout(() => requestAnimation(3), surpriseDelay);
       }
     </script>
 
@@ -821,7 +861,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
   .hero{position:relative;min-height:650px;overflow:hidden;padding:clamp(76px,11vw,142px) clamp(24px,10vw,150px) 90px;background:radial-gradient(ellipse at 82% 43%,rgba(217,227,70,.09),transparent 30%),linear-gradient(115deg,#101112 10%,#151617 70%,#1a1b1b)}.hero:after{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:45px 45px;mask-image:linear-gradient(90deg,black,transparent 80%);pointer-events:none}.hero-glow{position:absolute;width:470px;height:470px;right:9%;top:10%;border-radius:50%;background:rgba(217,227,70,.06);filter:blur(90px)}.hero-content{position:relative;z-index:2;max-width:710px}.eyebrow,.section-index{margin:0;color:var(--volt);font:600 10px var(--mono);letter-spacing:.14em;text-transform:uppercase}.pulse-dot{display:inline-block;width:7px;height:7px;background:var(--volt);margin:0 10px 1px 0;box-shadow:0 0 15px var(--volt)}.hero h1{max-width:760px;margin:27px 0 20px;font:800 clamp(66px,10vw,132px)/.86 var(--display);letter-spacing:-.025em;text-transform:uppercase}.hero h1 em,.section-wrap h2 em{font-style:normal;color:var(--volt)}.hero-copy{max-width:540px;color:#b8bab4;font-size:15px;line-height:1.75}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}.button{min-height:48px;padding:0 18px;display:inline-flex;align-items:center;justify-content:space-between;gap:30px;text-decoration:none;font:700 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;transition:transform .2s,background .2s}.button:hover{transform:translateY(-2px)}.button-primary{background:var(--volt);color:#111}.button-primary:hover{background:#e5ef55}.button-quiet{border:1px solid #494b45;background:#202124;color:#eee}.button span{font-size:17px}.schedule-jump{display:flex;align-items:center;gap:9px;margin-top:24px;width:max-content;color:#c5c7be;text-decoration:none;font:600 9px var(--mono);letter-spacing:.06em}.schedule-jump span:last-child{color:var(--volt)}.calendar-icon{font-size:17px;color:var(--volt)}.hero-art{position:absolute;z-index:1;right:clamp(10px,8vw,130px);top:50%;width:clamp(240px,30vw,410px);aspect-ratio:1;transform:translateY(-43%);display:grid;place-items:center;opacity:.88}.hero-art img{position:relative;z-index:1;width:70%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:50%;mix-blend-mode:screen;filter:saturate(.88);box-shadow:0 0 90px rgba(217,227,70,.09)}.art-ring{position:absolute;inset:4%;border:1px solid rgba(217,227,70,.28);border-radius:50%;box-shadow:inset 0 0 60px rgba(217,227,70,.04),0 0 50px rgba(217,227,70,.05)}.art-ring:before,.art-ring:after{content:'';position:absolute;inset:9%;border:1px dashed rgba(255,255,255,.15);border-radius:50%}.art-ring:after{inset:-9%;border:1px solid rgba(255,255,255,.08)}.art-caption,.art-vertical{position:absolute;z-index:2;color:#b4b69c;font:600 9px var(--mono);letter-spacing:.18em}.art-caption{bottom:4%;}.art-vertical{right:-16%;top:45%;writing-mode:vertical-rl;font-size:8px;letter-spacing:.2em}.hero-bottom{position:absolute;z-index:2;bottom:0;left:clamp(24px,10vw,150px);right:clamp(24px,10vw,150px);height:45px;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;justify-content:space-between;color:#878981;font:500 8px var(--mono);letter-spacing:.14em}
   .section-wrap{padding:112px clamp(24px,10vw,150px)}.section-index{display:flex;align-items:center;gap:10px}.section-index span{color:#b3b6ac}.section-index i{display:block;width:25px;height:1px;background:var(--volt)}.manifesto{background:#141516}.manifesto-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:9%;align-items:end;margin:28px 0 65px}.section-wrap h2{margin:0;font:700 clamp(42px,6.2vw,78px)/.93 var(--display);letter-spacing:-.015em;text-transform:uppercase}.manifesto-copy>p{margin:0;color:#afb1aa;font-size:15px;line-height:1.8}.micro-note{display:flex;gap:9px;align-items:flex-start!important;margin-top:24px!important;padding-top:18px;border-top:1px solid var(--line);font:500 9px/1.7!important;color:#d1d2c9!important}.micro-note span{color:var(--volt);font-size:16px}.center-band{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;padding:30px;background:linear-gradient(110deg,#202123,#191a1c);border-left:2px solid var(--volt)}.center-band .eyebrow{font-size:9px}.center-band h3{font:700 30px/.98 var(--display);text-transform:uppercase;margin:12px 0 0}.center-band>p{margin:0;color:#adb0a8;font-size:13px;line-height:1.8}
   .location-map-card{display:grid;grid-template-columns:.75fr 1.25fr;min-height:360px;margin-top:18px;overflow:hidden;border:1px solid #343638;background:radial-gradient(ellipse at 18% 40%,rgba(217,227,70,.1),transparent 55%),linear-gradient(135deg,#1c1e1f,#111213)}.location-map-info{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(25px,4vw,48px)}.location-map-info h3{margin:22px 0 10px;color:#f0f0eb;font:700 clamp(35px,4vw,52px)/.9 var(--display);text-transform:uppercase}.location-map-info>p{max-width:330px;margin:0 0 24px;color:#afb1aa;font-size:12px;line-height:1.8}.map-directions{display:inline-flex;align-items:center;gap:25px;min-height:44px;padding:0 14px;background:var(--volt);color:#101112;text-decoration:none;font:700 9px var(--mono);letter-spacing:.07em}.map-directions span{font-size:16px}.map-address{margin-top:24px;color:#8f9289;font:600 8px var(--mono);letter-spacing:.1em}.location-map-frame{position:relative;min-height:360px;overflow:hidden;background:radial-gradient(ellipse at 52% 48%,rgba(217,227,70,.15),transparent 34%),linear-gradient(135deg,#242725,#141617)}.location-map-frame:after{position:absolute;inset:0;content:'';pointer-events:none;background:linear-gradient(90deg,rgba(16,17,18,.2),transparent 24%),linear-gradient(0deg,rgba(16,17,18,.3),transparent 28%);mix-blend-mode:multiply}.location-map-frame iframe{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);border:0;filter:grayscale(.72) contrast(1.02) sepia(.08)}.map-load{position:absolute;z-index:2;top:50%;left:50%;max-width:calc(100% - 32px);min-height:48px;transform:translate(-50%,-50%);padding:0 15px;border:1px solid rgba(217,227,70,.6);background:rgba(16,17,18,.92);color:var(--volt);font:700 9px var(--mono);letter-spacing:.06em;cursor:pointer}.map-load:hover{background:#242725}.location-map-frame iframe~.map-coordinate{z-index:1}.map-coordinate{position:absolute;z-index:1;right:13px;bottom:13px;padding:8px 10px;border:1px solid #d9e34670;background:rgba(16,17,18,.88);color:#d9e346;font:600 8px var(--mono);letter-spacing:.1em}
-  .section-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:38px}.section-heading h2{margin-top:20px;max-width:720px}.section-heading>p{max-width:365px;margin:0;color:#a6a8a1;font-size:13px;line-height:1.75}.programs{background:#101112}.program-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.program-card{position:relative;min-height:265px;padding:22px;background:#1a1b1d;border:1px solid #2c2e30;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s,transform .2s}.program-card:hover{border-color:rgba(217,227,70,.55);transform:translateY(-3px)}.program-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.program-number{font:600 10px var(--mono);color:var(--volt)}.program-min{padding:5px 7px;background:#27292a;color:#a6a8a0;font:500 8px var(--mono);text-align:right}.program-tag{color:var(--volt);font:500 8px var(--mono);letter-spacing:.08em}.program-card h3{margin:10px 0;font:700 26px/.95 var(--display);text-transform:uppercase}.program-description{margin:0;color:#aeb0a9;font-size:11px;line-height:1.75}.card-link{align-self:flex-end;margin-top:18px;color:var(--volt);font-size:20px;text-decoration:none}
+  .section-heading{display:flex;align-items:end;justify-content:space-between;gap:35px;margin-bottom:38px}.section-heading h2{margin-top:20px;max-width:720px}.section-heading>p{max-width:365px;margin:0;color:#a6a8a1;font-size:13px;line-height:1.75}.programs{background:#101112}.program-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.program-card{position:relative;min-height:265px;padding:22px;background:#1a1b1d;border:1px solid #2c2e30;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .2s,transform .2s}.program-card:hover{border-color:rgba(217,227,70,.55);transform:translateY(-3px)}.program-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.program-number{font:600 10px var(--mono);color:var(--volt)}.program-icon{width:50px;height:50px;fill:none;stroke:var(--volt);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;opacity:.82;transition:opacity .2s,transform .2s}.program-card:hover .program-icon{opacity:1;transform:scale(1.06)}.program-card-1 .program-icon{stroke-width:1.5}.program-card-2 .program-icon{transform:rotate(-8deg)}.program-card-3 .program-icon{stroke-dasharray:3 1}.program-card-4 .program-icon{opacity:.9}.program-card-5 .program-icon{stroke-width:1.4}.program-card-6 .program-icon{transform:scale(.94)}.program-card-7 .program-icon{opacity:.9}.program-card-8 .program-icon{stroke-width:1.5}.program-min{padding:5px 7px;background:#27292a;color:#a6a8a0;font:500 8px var(--mono);text-align:right}.program-tag{color:var(--volt);font:500 8px var(--mono);letter-spacing:.08em}.program-card h3{margin:10px 0;font:700 26px/.95 var(--display);text-transform:uppercase}.program-description{margin:0;color:#aeb0a9;font-size:11px;line-height:1.75}.card-link{align-self:flex-end;margin-top:18px;color:var(--volt);font-size:20px;text-decoration:none}
   .disciplines-section{background:#151617}.discipline-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.discipline-card{overflow:hidden;min-width:0;background:linear-gradient(145deg,#202123,#171819);border:1px solid #343638;transition:border-color .2s,transform .2s,box-shadow .2s}.discipline-card:hover{border-color:rgba(217,227,70,.7);transform:translateY(-4px);box-shadow:0 16px 38px #0005}.discipline-art{height:185px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 50%,rgba(217,227,70,.12),transparent 58%),linear-gradient(135deg,#252729,#121314)}.discipline-art:before,.discipline-art:after{content:'';position:absolute;border:1px solid rgba(217,227,70,.17);border-radius:50%;width:180px;height:180px}.discipline-art:after{width:135px;height:135px;border-style:dashed;opacity:.7}.discipline-art svg{position:absolute;width:82%;height:100%;fill:none;stroke:rgba(217,227,70,.75);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}.discipline-art svg circle{stroke:rgba(255,255,255,.14);stroke-dasharray:3 6}.discipline-art-index,.discipline-art-caption{position:absolute;z-index:1;left:15px;color:#aeb0a9;font:600 8px var(--mono);letter-spacing:.12em}.discipline-art-index{top:14px}.discipline-art-caption{right:15px;left:auto;bottom:13px;font-size:7px}.discipline-art-word{position:relative;z-index:1;max-width:90%;color:#f1f1e9;text-align:center;font:800 clamp(30px,4vw,48px)/.85 var(--display);letter-spacing:.015em;text-transform:uppercase;text-shadow:0 3px 22px #000}.discipline-card-2 .discipline-art-word,.discipline-card-5 .discipline-art-word{font-size:clamp(38px,5vw,58px);letter-spacing:.08em}.discipline-card-3 .discipline-art-word,.discipline-card-6 .discipline-art-word,.discipline-card-7 .discipline-art-word{font-size:clamp(32px,4vw,46px);letter-spacing:.08em}.discipline-info{padding:18px 19px 8px}.discipline-info h3{margin:0 0 8px;color:#f0f0eb;font:700 27px/.95 var(--display);text-transform:uppercase}.discipline-info p{min-height:58px;margin:0;color:#afb1aa;font-size:11px;line-height:1.7}.discipline-link{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 19px 16px;padding-top:12px;border-top:1px solid #37393a;color:#c5c7be;text-decoration:none;font:600 8px var(--mono);letter-spacing:.04em;text-transform:uppercase}.discipline-link span{color:var(--volt);font-size:16px}.reviews-section{padding-top:35px;background:#101112}.reviews-panel{position:relative;overflow:hidden;display:grid;grid-template-columns:.6fr 1.4fr;align-items:center;gap:8%;padding:clamp(30px,6vw,72px);border:1px solid #383a34;background:radial-gradient(ellipse at 5% 50%,rgba(217,227,70,.1),transparent 40%),linear-gradient(115deg,#1d1f1e,#151617)}.reviews-mark{width:150px;height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;border:1px solid rgba(217,227,70,.55);border-radius:50%;color:var(--volt);box-shadow:0 0 0 12px rgba(217,227,70,.035),0 0 55px rgba(217,227,70,.1);font:700 11px var(--mono);letter-spacing:.12em;text-align:center}.reviews-mark span{font:800 35px/.8 var(--display);letter-spacing:.02em}.reviews-mark b{font-size:8px;line-height:1.6;letter-spacing:.15em}.reviews-copy{max-width:650px}.reviews-copy h2{margin:18px 0 10px;font:700 clamp(38px,5vw,62px)/.92 var(--display);text-transform:uppercase}.reviews-copy>p{max-width:510px;margin:0 0 22px;color:#afb1aa;font-size:13px;line-height:1.75}.reviews-location{position:absolute;right:20px;bottom:17px;color:#969990;font:600 7px var(--mono);letter-spacing:.12em}
   .instagram-section{background:#111213}.instagram-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.instagram-tile{position:relative;display:block;min-width:0;overflow:hidden;background:#202123;border:1px solid #343638}.instagram-tile video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;background:#050505;cursor:pointer}.instagram-tile-overlay{position:absolute;inset:0 0 42px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:17px;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.78));color:#fff;pointer-events:none;transition:opacity .2s}.instagram-tile.is-playing .instagram-tile-overlay{opacity:0}.instagram-tile-caption{max-width:85%;font-size:12px;line-height:1.55}.instagram-play{width:37px;height:37px;flex:0 0 37px;display:grid;place-items:center;border:1px solid #ffffffa8;border-radius:50%;font-size:11px;padding-left:2px}.instagram-original{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px;padding:0 12px;color:#c5c7be;text-decoration:none;font:600 8px var(--mono);letter-spacing:.04em}.instagram-original span{color:var(--volt);font-size:14px}.instagram-follow{display:flex;align-items:center;justify-content:center;gap:9px;width:max-content;max-width:100%;min-height:48px;margin:24px auto 0;padding:0 18px;background:var(--volt);color:#111;text-decoration:none;font:700 9px var(--mono);letter-spacing:.06em}.instagram-follow span{font-size:20px}
   .photo-gallery-section{background:#151617}.photo-gallery-rail{display:flex;gap:14px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#55583f #191a1b;padding:0 0 12px}.photo-gallery-rail:focus-visible{outline:2px solid var(--volt);outline-offset:4px}.photo-gallery-item{position:relative;flex:0 0 clamp(230px,31vw,390px);min-width:0;margin:0;overflow:hidden;border:1px solid #343638;background:#202123;scroll-snap-align:start}.photo-gallery-image{position:relative;display:block;width:100%;height:clamp(280px,34vw,420px);overflow:hidden;padding:0;border:0;background:#202123;cursor:zoom-in}.photo-gallery-image img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .35s,filter .35s}.photo-gallery-image:hover img,.photo-gallery-image:focus-visible img{transform:scale(1.035);filter:brightness(.74)}.photo-gallery-image:focus-visible{outline:2px solid var(--volt);outline-offset:-3px}.photo-gallery-expand{position:absolute;top:13px;right:13px;width:34px;height:34px;display:grid;place-items:center;border:1px solid #ffffff90;border-radius:50%;background:#101112b8;color:#fff;font:600 15px var(--mono)}.photo-gallery-caption{display:flex;min-height:43px;align-items:center;padding:0 14px;color:#c5c7be;font:600 8px var(--mono);letter-spacing:.08em}.photo-lightbox{position:fixed;max-width:min(94vw,1300px);max-height:92dvh;padding:14px;border:1px solid #ffffff30;background:#101112;color:#fff}.photo-lightbox::backdrop{background:rgba(0,0,0,.86);backdrop-filter:blur(8px)}.photo-lightbox img{display:block;max-width:calc(94vw - 28px);max-height:calc(92dvh - 28px);width:auto;height:auto;object-fit:contain}.photo-lightbox-close{position:absolute;z-index:2;top:20px;right:20px;width:42px;height:42px;border:1px solid #ffffff80;border-radius:50%;background:#101112df;color:white;font:300 28px/1 Inter,Arial,sans-serif;cursor:pointer}
@@ -904,8 +944,9 @@ const openGraphLocale: Record<LanguageCode, string> = {
   [data-scroll-reveal="pending"]{opacity:0;transform:translateY(44px)}
   [data-scroll-reveal="visible"]{opacity:1;transform:translateY(0)}
   @media(prefers-reduced-motion:reduce){[data-scroll-reveal="pending"],[data-scroll-reveal="visible"]{opacity:1;transform:none;transition:none;will-change:auto}}
-  .hero-art-logo{position:relative;z-index:1;width:70%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%;mix-blend-mode:screen;filter:saturate(.88);box-shadow:0 0 90px rgba(217,227,70,.09)}
-  .hero-animation-stage{position:fixed;z-index:25;left:0;bottom:0;width:min(14.625vh,55vw,240px);max-height:34vh;aspect-ratio:9/16;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}.hero-animation-stage.is-visible{opacity:1;visibility:visible;transition:opacity .35s ease}.hero-animation-stage canvas{position:relative;z-index:1}
+  .hero-art-trigger{position:absolute;z-index:3;inset:15%;width:70%;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer}.hero-art-trigger:focus-visible{outline:3px solid var(--volt);outline-offset:8px}.hero-art-logo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;mix-blend-mode:screen;filter:saturate(.88);box-shadow:0 0 90px rgba(217,227,70,.09)}
+  .hero-animation-stage{position:fixed;z-index:25;left:0;bottom:0;width:min(14.625vh,55vw,240px);max-height:34vh;aspect-ratio:9/16;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}.hero-animation-stage.is-visible{opacity:1;visibility:visible;transition:opacity .35s ease}.hero-animation-stage canvas{position:relative;z-index:1;display:block;width:100%;height:100%}
+  .scroll-surprise-link{position:absolute;z-index:3;inset:0;display:block;pointer-events:auto;text-decoration:none}.scroll-surprise-link:focus-visible{outline:3px solid var(--volt);outline-offset:3px}.scroll-surprise-message{position:absolute;top:auto;bottom:calc(100% - 24px);left:7%;display:flex;align-items:center;justify-content:center;gap:7px;width:max-content;max-width:min(280px,86vw);min-height:62px;padding:13px 20px;border:3px solid #111;border-radius:28px 30px 26px 32px;background:var(--volt);color:#111;box-shadow:4px 5px 0 #111,7px 8px 0 rgba(0,0,0,.2);font:800 clamp(15px,1.8vw,22px)/1.04 var(--display);letter-spacing:.015em;text-align:center;text-transform:uppercase;opacity:0;transform:translateY(12px) scale(.72) rotate(-5deg);transform-origin:20% 100%;transition:opacity .2s ease,transform .32s cubic-bezier(.2,1.6,.45,1)}.scroll-surprise-message:after{position:absolute;left:22px;bottom:-13px;width:20px;height:20px;content:'';border-right:3px solid #111;border-bottom:3px solid #111;border-radius:0 0 5px 0;background:var(--volt);transform:skewY(22deg) rotate(34deg)}.scroll-surprise-message strong{position:relative;z-index:1;font-weight:800}.surprise-bubble-spark{position:relative;z-index:1;color:#111;font:900 19px/1 var(--display);transform:rotate(-12deg)}.surprise-bubble-spark-small{font-size:13px;transform:rotate(12deg) translateY(-7px)}.hero-animation-stage.is-visible .scroll-surprise-message{opacity:1;transform:translateY(0) scale(1) rotate(-5deg);transition-delay:.12s}
   .hero-animation-stage canvas{display:block;width:100%;height:100%}
   @media(prefers-reduced-motion:reduce){.hero-animation-stage,.scroll-surprise-message{transition:none}}
 </style>

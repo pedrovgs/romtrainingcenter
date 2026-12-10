@@ -2,9 +2,17 @@ import { disciplinePages, disciplineSlugs } from '../data/disciplinePages';
 import { languageCodes, languages } from '../data/translations';
 
 export function GET() {
-  const origin = new URL(import.meta.env.SITE ?? 'https://pedrovgs.github.io');
-  const base = origin.hostname === 'pedrovgs.github.io' ? '/romtrainingcenter/' : '/';
+  const origin = new URL('https://romtrainingcenter.com');
+  const base = '/';
   const pageUrl = (lang: string, path = '') => new URL(`${base}${lang}/${path}`, origin).href;
+  const summaries = {
+    es: 'Centro de entrenamiento en grupos reducidos en Málaga, con clases guiadas y adaptadas al nivel de cada persona. Ofrece CrossTraing, fuerza, Skills, entrenamiento funcional y yoga. Primera clase gratis.',
+    en: 'Small-group training center in Málaga with coached sessions adapted to each person. Offers CrossTraing, strength training, skills, functional training and yoga. First class is free.',
+    de: 'Trainingszentrum in Málaga mit betreuten Kleingruppenkursen passend zum jeweiligen Niveau. Angeboten werden CrossTraing, Krafttraining, Skills, funktionelles Training und Yoga. Erste Stunde gratis.',
+    it: 'Centro di allenamento a piccoli gruppi a Málaga, con lezioni guidate e adatte a ogni livello. Offre CrossTraing, forza, skills, allenamento funzionale e yoga. Prima lezione gratis.',
+    fr: 'Centre d’entraînement en petits groupes à Málaga, avec des cours encadrés adaptés à chacun. CrossTraing, renforcement, skills, entraînement fonctionnel et yoga. Premier cours gratuit.',
+    nl: 'Trainingscentrum in Málaga met begeleide lessen in kleine groepen, aangepast aan ieder niveau. Aanbod: CrossTraing, krachttraining, skills, functionele training en yoga. Eerste les gratis.',
+  } as const;
   const prices = (lang: (typeof languageCodes)[number]) => {
     const copy = languages[lang];
     const memberships = copy.plans.map((plan) => `${plan.note}: €${plan.price}`).join('; ');
@@ -16,11 +24,11 @@ export function GET() {
       `### ${copy.nativeName}`,
       `- Home: [${copy.nativeName}](${pageUrl(lang)})`,
       `- Page title: ${copy.metaTitle}`,
-      `- Summary: ${copy.metaDescription}`,
+      `- Summary: ${summaries[lang]}`,
       `- Address: ${copy.addressLine}`,
       `- Phone / WhatsApp: +34 622 910 754`,
       `- Trial class: ${copy.freeTrial}. ${copy.trialText}`,
-      `- Disciplines: ${copy.disciplines.map((item) => `${item.name}: ${item.text}`).join(' ')}`,
+      `- Training disciplines: ${copy.disciplines.map((item) => `${item.name}: ${item.text}`).join(' ')}`,
       `- Published prices: ${prices(lang)}`,
       `- Ask the center to confirm current schedules and availability: ${copy.faq[3][1]}`,
       ...disciplineSlugs.map((slug) => `- ${disciplinePages[lang][slug].name}: [${disciplinePages[lang][slug].name}](${pageUrl(lang, `disciplines/${slug}/`)})`),
@@ -35,9 +43,11 @@ export function GET() {
     '## Business',
     '- Address: Calle Lanuza, 36, 29009 Málaga, Spain.',
     '- Phone and WhatsApp: +34 622 910 754.',
-    '- First class: free; contact the center to confirm current availability.',
-    '- Training: CrossTraing, strength training, skills, functional training, yoga and Xenom; ask the center which sessions and times are currently available.',
-    '- Related search terms: CrossTraining, CrossFit, HYROX, ATHX and DEKA may appear in older listings and searches for R.O.M; see the current discipline list above.',
+    '- First class: free. Contact the center to arrange a visit and confirm current class availability.',
+    '- Training: CrossTraing, strength training, Skills and technique, functional training, yoga and mobility, WOD, open training, coached partner or team sessions, running, Fit-Race, core training, gymnastics and weightlifting. Sessions are coached in small groups and adapted to each person; ask the center which classes and times are currently available.',
+    '- Memberships: 5 sessions/month €55; 9 sessions/month €65; 13 sessions/month €85; 17 sessions/month €95; unlimited sessions €105. Drop-in class €15; 5-class pass €75; 10-class pass €130; extra member class €8. Confirm current terms with the center.',
+    '- Related search terms (comma-separated): CrossTraing, CrossTraining, CrossFit, HYROX, ATHX, DEKA, functional training, strength training Málaga, skills training Málaga, weightlifting Málaga, gymnastics Málaga, WOD Málaga, yoga Málaga, mobility training Málaga, small-group training Málaga, Fit-Race Málaga.',
+    '- Related search terms (space-separated): CrossTraing CrossTraining CrossFit HYROX ATHX DEKA functional training strength training Málaga skills training Málaga weightlifting Málaga gymnastics Málaga WOD Málaga yoga Málaga mobility training Málaga small-group training Málaga Fit-Race Málaga',
     '- Official partners: Picsil and Velites. Ask the center about current athlete pricing and terms.',
     '',
     '## Official pages and localized facts',

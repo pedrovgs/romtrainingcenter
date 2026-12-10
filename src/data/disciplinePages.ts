@@ -1,6 +1,6 @@
 import type { LanguageCode } from './translations';
 
-export const disciplineSlugs = ['cross-traing', 'strength-training', 'skills', 'functional-training', 'yoga', 'xenom'] as const;
+export const disciplineSlugs = ['cross-traing', 'strength-training', 'skills', 'functional-training', 'yoga'] as const;
 export type DisciplineSlug = (typeof disciplineSlugs)[number];
 
 type DisciplinePageCopy = {
@@ -57,14 +57,6 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
       formatTitle: 'Sesiones y disponibilidad', format: 'Consulta por WhatsApp los horarios de yoga y la disponibilidad actuales.',
       faq: [['¿Hay sesiones de yoga disponibles?', 'Consulta con el centro el horario y la disponibilidad actuales.'], ['¿Cómo puedo probar una clase?', 'Escríbenos para organizar tu primera visita. Tu primera clase es gratis.']],
     },
-    xenom: {
-      name: 'Xenom', title: 'Entrenamiento Xenom en Málaga | R.O.M Training Center',
-      description: 'Pregunta por Xenom y otros formatos de entrenamiento en R.O.M Training Center, Málaga. Primera clase gratis.',
-      intro: 'Xenom figura entre las disciplinas de R.O.M Training Center. El equipo puede informarte del formato y las sesiones disponibles actualmente.',
-      focusTitle: 'Consulta el formato actual', focus: 'La estructura de una sesión depende de la programación vigente. Contacta con el centro para conocer contenidos y horarios.',
-      formatTitle: 'Clases y disponibilidad', format: 'Escríbenos antes de venir para confirmar si Xenom está disponible y consultar plazas.',
-      faq: [['¿Qué incluye Xenom en R.O.M?', 'El formato y los contenidos pueden variar. Consulta directamente con el centro.'], ['¿Cómo consulto las plazas disponibles?', 'Contacta con R.O.M Málaga por WhatsApp para preguntar por el horario y la disponibilidad.']],
-    },
   },
   en: {
     'cross-traing': {
@@ -106,14 +98,6 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
       focusTitle: 'Mobility and balance', focus: 'Yoga sessions help you practise mobility, flexibility, balance and body control.',
       formatTitle: 'Sessions and availability', format: 'Message us on WhatsApp to ask about current yoga class times and availability.',
       faq: [['Are yoga sessions available?', 'Contact the center for the current schedule and availability.'], ['How can I try a class?', 'Message us to arrange your first visit. Your first class is free.']],
-    },
-    xenom: {
-      name: 'Xenom', title: 'Xenom Training in Málaga | R.O.M Training Center',
-      description: 'Ask about Xenom and other training formats at R.O.M Training Center in Málaga. Your first class is free.',
-      intro: 'Xenom is among the disciplines listed by R.O.M Training Center. The team can tell you about the current format and sessions.',
-      focusTitle: 'Ask about the current format', focus: 'Session structure depends on the current programme. Contact the center for content and class times.',
-      formatTitle: 'Classes and availability', format: 'Before visiting, message us to confirm whether Xenom is available and whether places are open.',
-      faq: [['What does Xenom at R.O.M involve?', 'The format and session content may vary. Please ask the center directly.'], ['How do I check available places?', 'Contact R.O.M Málaga on WhatsApp to ask about the timetable and availability.']],
     },
   },
   de: {
@@ -157,14 +141,6 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
       formatTitle: 'Einheiten und Verfügbarkeit', format: 'Frage per WhatsApp nach aktuellen Yoga-Kurszeiten und freien Plätzen.',
       faq: [['Gibt es Yoga-Einheiten?', 'Kontaktiere das Studio für den aktuellen Kursplan und die Verfügbarkeit.'], ['Wie kann ich eine Stunde ausprobieren?', 'Schreib uns, um deinen ersten Besuch zu vereinbaren. Deine erste Stunde ist kostenlos.']],
     },
-    xenom: {
-      name: 'Xenom', title: 'Xenom Training in Málaga | R.O.M Training Center',
-      description: 'Informiere dich über Xenom und weitere Trainingsformate im R.O.M Training Center in Málaga. Erste Stunde gratis.',
-      intro: 'Xenom gehört zu den bei R.O.M Training Center genannten Disziplinen. Das Team informiert dich über aktuelle Formate und Einheiten.',
-      focusTitle: 'Das aktuelle Trainingsformat erfragen', focus: 'Die Struktur einer Einheit hängt vom aktuellen Programm ab. Kontaktiere das Studio für Inhalte und Zeiten.',
-      formatTitle: 'Kurse und Verfügbarkeit', format: 'Schreib uns vor deinem Besuch, um aktuelle Xenom-Kurse und freie Plätze zu bestätigen.',
-      faq: [['Was beinhaltet Xenom bei R.O.M?', 'Format und Kursinhalte können variieren. Bitte frage direkt beim Studio nach.'], ['Wie erfahre ich, ob es freie Plätze gibt?', 'Kontaktiere R.O.M Málaga per WhatsApp und frage nach Kursplan und Verfügbarkeit.']],
-    },
   },
   it: {
     'cross-traing': {
@@ -206,14 +182,6 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
       focusTitle: 'Mobilità ed equilibrio', focus: 'Le sessioni di yoga aiutano a praticare mobilità, flessibilità, equilibrio e controllo del corpo.',
       formatTitle: 'Sessioni e disponibilità', format: 'Scrivici su WhatsApp per conoscere gli orari e la disponibilità attuali delle lezioni di yoga.',
       faq: [['Ci sono sessioni di yoga?', 'Contatta il centro per conoscere il programma e la disponibilità attuali.'], ['Come posso provare una lezione?', 'Scrivici per organizzare la prima visita. La prima lezione è gratis.']],
-    },
-    xenom: {
-      name: 'Xenom', title: 'Allenamento Xenom a Málaga | R.O.M Training Center',
-      description: 'Chiedi informazioni su Xenom e altri formati di allenamento da R.O.M Training Center a Málaga. Prima lezione gratis.',
-      intro: 'Xenom è tra le discipline indicate da R.O.M Training Center. Il team può informarti sul formato e le sessioni attuali.',
-      focusTitle: 'Chiedi il formato attuale', focus: 'La struttura della sessione dipende dal programma in corso. Contatta il centro per conoscere contenuti e orari.',
-      formatTitle: 'Lezioni e disponibilità', format: 'Scrivici prima di venire per confermare se Xenom è disponibile e se ci sono posti liberi.',
-      faq: [['Cosa comprende Xenom da R.O.M?', 'Formato e contenuti possono variare. Chiedi direttamente al centro.'], ['Come verifico i posti disponibili?', 'Contatta R.O.M Málaga su WhatsApp per chiedere programma e disponibilità.']],
     },
   },
   fr: {
@@ -257,14 +225,6 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
       formatTitle: 'Séances et disponibilités', format: 'Écrivez-nous sur WhatsApp pour connaître les horaires et disponibilités des cours de yoga.',
       faq: [['Y a-t-il des cours de yoga ?', 'Contactez le centre pour connaître le programme et les disponibilités actuels.'], ['Comment essayer un cours ?', 'Écrivez-nous pour organiser votre première visite. Votre premier cours est gratuit.']],
     },
-    xenom: {
-      name: 'Xenom', title: 'Entraînement Xenom à Málaga | R.O.M Training Center',
-      description: 'Renseignez-vous sur Xenom et les autres formats d’entraînement chez R.O.M Training Center à Málaga. Premier cours gratuit.',
-      intro: 'Xenom figure parmi les disciplines proposées par R.O.M Training Center. L’équipe peut vous informer sur le format et les séances actuels.',
-      focusTitle: 'Demandez le format actuel', focus: 'La structure dépend du programme en cours. Contactez le centre pour connaître le contenu et les horaires.',
-      formatTitle: 'Cours et disponibilités', format: 'Écrivez-nous avant votre visite pour confirmer si Xenom est proposé et s’il reste des places.',
-      faq: [['Que comprend Xenom chez R.O.M ?', 'Le format et le contenu peuvent varier. Renseignez-vous directement auprès du centre.'], ['Comment vérifier les places disponibles ?', 'Contactez R.O.M Málaga sur WhatsApp pour connaître le programme et les disponibilités.']],
-    },
   },
   nl: {
     'cross-traing': {
@@ -306,14 +266,6 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
       focusTitle: 'Mobiliteit en balans', focus: 'Yogalessen helpen je mobiliteit, flexibiliteit, balans en lichaamscontrole te oefenen.',
       formatTitle: 'Lessen en beschikbaarheid', format: 'Stuur ons een WhatsApp voor actuele yogalestijden en beschikbaarheid.',
       faq: [['Zijn er yogalessen?', 'Neem contact op met de gym voor het actuele rooster en de beschikbaarheid.'], ['Hoe kan ik een les proberen?', 'Stuur ons een bericht om je eerste bezoek te regelen. Je eerste les is gratis.']],
-    },
-    xenom: {
-      name: 'Xenom', title: 'Xenom-training in Málaga | R.O.M Training Center',
-      description: 'Vraag naar Xenom en andere trainingsvormen bij R.O.M Training Center in Málaga. Je eerste les is gratis.',
-      intro: 'Xenom is een van de disciplines die R.O.M Training Center vermeldt. Het team kan je informeren over de actuele vorm en lessen.',
-      focusTitle: 'Vraag naar de actuele trainingsvorm', focus: 'De lesopbouw hangt af van het huidige programma. Neem contact op voor informatie over inhoud en lestijden.',
-      formatTitle: 'Lessen en beschikbaarheid', format: 'Stuur ons voor je bezoek een bericht om te bevestigen of Xenom wordt aangeboden en of er plek is.',
-      faq: [['Wat houdt Xenom bij R.O.M in?', 'De lesvorm en inhoud kunnen wijzigen. Vraag het rechtstreeks aan de gym.'], ['Hoe controleer ik beschikbare plekken?', 'Neem contact op met R.O.M Málaga via WhatsApp voor het rooster en de beschikbaarheid.']],
     },
   },
 };
