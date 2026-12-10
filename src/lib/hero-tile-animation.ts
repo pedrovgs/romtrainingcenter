@@ -7,6 +7,7 @@ const animationBaseByFolder = new Map<string, string>();
 let application: Awaited<ReturnType<typeof createPixiApplication>> | undefined;
 let applicationContainer: HTMLElement | undefined;
 let animationQueue = Promise.resolve();
+let nextAnimationIndex: number | undefined;
 
 async function setAnimationVisible(container: HTMLElement, visible: boolean): Promise<void> {
   if (container.classList.contains('is-visible') === visible) return;
@@ -62,7 +63,9 @@ function loadAnimationFrames(folder: string): Promise<Texture[]> {
 }
 
 async function playRandomHeroAnimation(container: HTMLElement, repetitions: number): Promise<void> {
-  const folder = animationFolders[Math.floor(Math.random() * animationFolders.length)];
+  const animationIndex = nextAnimationIndex ?? Math.floor(Math.random() * animationFolders.length);
+  const folder = animationFolders[animationIndex];
+  nextAnimationIndex = (animationIndex + 1) % animationFolders.length;
   const assetBase = container.dataset.animationBase ?? '';
   animationBaseByFolder.set(folder, assetBase);
   let sprite: AnimatedSprite | undefined;
@@ -107,10 +110,11 @@ async function playRandomHeroAnimation(container: HTMLElement, repetitions: numb
 }
 
 /** Queue one-shot animations so new triggers never restart in-progress playback. */
-export function queueHeroTileAnimation(container: HTMLElement, repetitions = 1): void {
+export function queueHeroTileAnimation(container: HTMLElement, repetitions = 1): Promise<void> {
   animationQueue = animationQueue
     .then(() => playRandomHeroAnimation(container, Math.max(1, Math.floor(repetitions))))
     .catch((error: unknown) => {
       console.error('Could not play the hero animation.', error);
     });
+  return animationQueue;
 }

@@ -790,39 +790,38 @@ const openGraphLocale: Record<LanguageCode, string> = {
 
       if (animationStage && heroImageButton) {
         document.body.appendChild(animationStage);
-        let queuedAnimations = 0;
         let animationModule: typeof import('../lib/hero-tile-animation') | undefined;
         let moduleLoad: Promise<typeof import('../lib/hero-tile-animation')> | undefined;
-        const surpriseDelay = 10000 + Math.random() * 10000;
+        const maxTimedSurprises = 3;
+        let timedSurprisesShown = 0;
         let clickCount = 0;
 
-        const requestAnimation = (repetitions = 1) => {
-          queuedAnimations += 1;
-
-          if (animationModule) {
-            animationModule.queueHeroTileAnimation(animationStage, repetitions);
-            queuedAnimations -= 1;
-            return;
-          }
-
+        const requestAnimation = async (repetitions = 1): Promise<void> => {
+          if (animationModule) return animationModule.queueHeroTileAnimation(animationStage, repetitions);
           if (!moduleLoad) {
             moduleLoad = import('../lib/hero-tile-animation')
               .then((module) => {
                 animationModule = module;
-                while (queuedAnimations > 0) {
-                  animationModule.queueHeroTileAnimation(animationStage, repetitions);
-                  queuedAnimations -= 1;
-                }
                 return module;
               })
               .catch((error: unknown) => {
                 moduleLoad = undefined;
-                queuedAnimations = 0;
                 console.error('Could not load the hero animation.', error);
                 throw error;
               });
             void moduleLoad.catch(() => {});
           }
+          animationModule = await moduleLoad;
+          return animationModule.queueHeroTileAnimation(animationStage, repetitions);
+        };
+
+        const scheduleTimedSurprise = () => {
+          if (timedSurprisesShown >= maxTimedSurprises) return;
+          const delay = 10000 + Math.random() * 10000;
+          window.setTimeout(() => {
+            timedSurprisesShown += 1;
+            void requestAnimation(3).finally(scheduleTimedSurprise);
+          }, delay);
         };
 
         heroImageButton.addEventListener('click', () => {
@@ -833,7 +832,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
           }
         });
 
-        window.setTimeout(() => requestAnimation(3), surpriseDelay);
+        scheduleTimedSurprise();
       }
     </script>
 
@@ -875,7 +874,7 @@ const openGraphLocale: Record<LanguageCode, string> = {
   @media(max-width:1050px){.hero-art{right:1%;opacity:.55}.program-grid,.discipline-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coach-card:last-child:nth-child(odd){grid-column:1/-1;width:min(100%,380px);justify-self:center}.plans-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:16px}.schedule-inner{grid-template-columns:.45fr 1fr;gap:8%}.schedule-symbol{max-width:150px}.desktop-nav{gap:15px}.desktop-nav a{font-size:8px}}
   @media(max-width:760px){.site-header{height:64px;padding:0 18px}.brand img{width:38px;height:38px}.brand>span{font-size:17px}.desktop-nav,.header-cta{display:none}.header-actions{gap:12px}.language-picker summary{min-width:46px;padding:7px 6px;font-size:8px}.mobile-menu{display:block;position:relative}.mobile-menu summary{width:38px;height:38px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;list-style:none;cursor:pointer}.mobile-menu summary::-webkit-details-marker{display:none}.mobile-menu summary span{height:1px;width:19px;background:#eee}.mobile-menu[open] summary span:nth-child(2){opacity:.4}.mobile-menu nav{position:absolute;right:-6px;top:48px;width:min(280px,90vw);display:flex;flex-direction:column;padding:10px;background:#1b1c1e;border:1px solid #343638;box-shadow:0 16px 35px #0008}.mobile-menu nav a{padding:13px;color:#e9e9e5;text-decoration:none;font:600 10px var(--mono);text-transform:uppercase;border-bottom:1px solid #303234}.mobile-menu nav a:last-child{color:var(--volt);border:0}.hero{min-height:690px;padding:86px 24px 72px}.hero h1{font-size:clamp(64px,15vw,105px);max-width:560px}.hero-copy{max-width:500px;font-size:14px}.hero-art{width:280px;right:-35px;top:66%;opacity:.6}.hero-art img{width:88%;height:auto;border-radius:50%;mix-blend-mode:screen;filter:drop-shadow(0 0 24px rgba(217,227,70,.2))}.hero-bottom{left:24px;right:24px;font-size:7px}.section-wrap{padding:78px 24px}.manifesto-grid,.center-band{grid-template-columns:1fr;gap:24px}.manifesto-grid{margin:25px 0 40px}.section-heading{align-items:flex-start;flex-direction:column;gap:19px}.section-heading>p{max-width:560px}.section-wrap h2{font-size:clamp(45px,11vw,68px)}.center-band{padding:23px}.program-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coach-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coach-photo-wrap{height:280px}.program-card{min-height:270px;padding:17px}.schedule-section{padding:75px 24px}.schedule-inner{grid-template-columns:1fr;gap:28px}.schedule-symbol{display:none}.plans-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.plan-card{min-height:220px}.passes>div{grid-template-columns:repeat(2,1fr);row-gap:19px}.footer-main{grid-template-columns:1fr 1fr;gap:36px 22px}.footer-brand{grid-column:span 2}.footer-bottom{flex-wrap:wrap}.footer-bottom>a{display:none}}
   @media(max-width:430px){.language-picker a{padding:4px;font-size:7px}.brand>span{font-size:15px}.hero{min-height:720px}.hero h1{font-size:62px}.hero-actions{flex-direction:column;align-items:stretch}.hero-actions .button{width:100%}.schedule-jump{font-size:8px}.program-grid,.discipline-grid,.coach-grid{grid-template-columns:1fr}.program-card{min-height:220px}.discipline-card{min-height:185px}.coach-photo-wrap{height:320px}.plans-grid{grid-template-columns:1fr 1fr}.plan-card{padding:16px 13px}.plan-count{font-size:44px}.footer-main{grid-template-columns:1fr}.footer-brand{grid-column:auto}.footer-bottom{font-size:7px}.whatsapp-float{right:17px;bottom:17px;width:56px;height:56px}.whatsapp-float svg{width:29px;height:29px}}
-  .coach-photo-alex{filter:contrast(1.04)!important;opacity:1!important;object-position:center top}
+  .coach-photo-alex{object-position:center top}
   .coach-photo-wrap{height:clamp(360px,48vw,620px)}.coach-info h3{font-size:34px}.coach-bio{font-size:12px}
   @media(max-width:760px){.coach-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.coach-grid-single{grid-template-columns:minmax(0,380px);justify-content:center}.coach-card:last-child:nth-child(odd){grid-column:1/-1;width:min(100%,380px);justify-self:center}.coach-photo-wrap{height:clamp(300px,54vw,440px)}.coach-info{padding:19px}}
   @media(max-width:430px){.coach-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.coach-grid-single{grid-template-columns:minmax(0,320px);justify-content:center}.coach-card:last-child:nth-child(odd){grid-column:1/-1;width:min(100%,320px);justify-self:center}.coach-photo-wrap{height:clamp(210px,62vw,320px)}.coach-info{padding:13px}.coach-info h3{font-size:25px}.coach-bio{font-size:10px}}
