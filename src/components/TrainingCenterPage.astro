@@ -12,12 +12,12 @@ const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/`;
 const phone = '+34622910754';
 const disciplinePageSlugByIndex = ['cross-traing', 'strength-training', 'skills', 'functional-training', 'yoga', 'hybrid-training'] as const;
 const seoKeywords: Record<LanguageCode, string> = {
-  es: 'CrossTraing, Strength Training, Skills, entrenamiento funcional, Yoga, CrossTraining, functional training, CrossFit, HYROX, ATHX, DEKA, gimnasio en Málaga',
-  en: 'CrossTraing, strength training, Skills, functional training, Yoga, CrossTraining, CrossFit, HYROX, ATHX, DEKA, gym in Málaga',
-  de: 'CrossTraing, Krafttraining, Skills, funktionelles Training, Yoga, CrossTraining, CrossFit, HYROX, ATHX, DEKA, Fitnessstudio Málaga',
-  it: 'CrossTraing, allenamento della forza, Skills, allenamento funzionale, Yoga, CrossTraining, CrossFit, HYROX, ATHX, DEKA, palestra Málaga',
-  fr: 'CrossTraing, renforcement musculaire, Skills, entraînement fonctionnel, Yoga, CrossTraining, CrossFit, HYROX, ATHX, DEKA, salle de sport Málaga',
-  nl: 'CrossTraing, krachttraining, Skills, functionele training, Yoga, CrossTraining, CrossFit, HYROX, ATHX, DEKA, sportschool Málaga',
+  es: 'CrossTraining, Strength Training, Skills, entrenamiento funcional, Yoga, CrossTraining, functional training, CrossFit, HYROX, ATHX, DEKA, gimnasio en Málaga',
+  en: 'CrossTraining, strength training, Skills, functional training, Yoga, CrossTraining, CrossFit, HYROX, ATHX, DEKA, gym in Málaga',
+  de: 'CrossTraining, Krafttraining, Skills, funktionelles Training, Yoga, CrossTraining, CrossFit, HYROX, ATHX, DEKA, Fitnessstudio Málaga',
+  it: 'CrossTraining, allenamento della forza, Skills, allenamento funzionale, Yoga, CrossTraining, CrossFit, HYROX, ATHX, DEKA, palestra Málaga',
+  fr: 'CrossTraining, renforcement musculaire, Skills, entraînement fonctionnel, Yoga, CrossTraining, CrossFit, HYROX, ATHX, DEKA, salle de sport Málaga',
+  nl: 'CrossTraining, krachttraining, Skills, functionele training, Yoga, CrossTraining, CrossFit, HYROX, ATHX, DEKA, sportschool Málaga',
 };
 const whatsappUrl = `https://wa.me/34622910754?text=${encodeURIComponent(copy.whatsappMessage)}`;
 const whatsappInquiryTemplates: Record<LanguageCode, string> = {
@@ -117,7 +117,7 @@ const reviewers = [
 const reviewQuotes: Record<LanguageCode, string[]> = {
   es: [
     '¡El mejor centro de entrenamiento y los mejores entrenadores de Málaga!',
-    'Este box de CrossTraing es INCREÍBLE. Llevo 15 años o más practicando este deporte y, cuando viajo, intento entrenar en boxes locales. Acabo de pasar 6 semanas en Málaga y…',
+    'Este box de CrossTraining es INCREÍBLE. Llevo 15 años o más practicando este deporte y, cuando viajo, intento entrenar en boxes locales. Acabo de pasar 6 semanas en Málaga y…',
     'Llevo menos de un año entrenando aquí y desde el primer día te hacen sentir como en familia. Lo primero que preguntan siempre es por tu condición física y tus lesiones…',
     'Después de varios meses en ROM y en mi último día por motivos de desplazamiento, puedo decir que ha superado todas mis expectativas. Llegué sin experiencia…',
     'Una experiencia súper acogedora. Es como entrenar con amigos de toda la vida. Dan ganas de ir al gym todos los días y no fallar nunca. ¡Muy recomendable! 💪',
@@ -128,7 +128,7 @@ const reviewQuotes: Record<LanguageCode, string[]> = {
   ],
   en: [
     'The best training center and the best coaches in Málaga!',
-    'This CrossTraing gym is AMAZING. I’ve been doing this sport for 15 years or more and try to join local boxes when I travel. I’ve just spent 6 weeks in Málaga and…',
+    'This CrossTraining gym is AMAZING. I’ve been doing this sport for 15 years or more and try to join local boxes when I travel. I’ve just spent 6 weeks in Málaga and…',
     'I’ve been training here for less than a year, and from day one they make you feel like family. The first thing they always ask about is your fitness and any injuries…',
     'After several months at ROM, and on my last day here because I’m moving away, I can say it has exceeded all my expectations. I arrived with no experience…',
     'Such a welcoming experience. It feels like training with lifelong friends. It makes you want to go to the gym every day and never miss a session. Highly recommended! 💪',
@@ -139,7 +139,7 @@ const reviewQuotes: Record<LanguageCode, string[]> = {
   ],
   de: [
     'Das beste Trainingszentrum und die besten Trainer in Málaga!',
-    'Diese CrossTraing-Box ist UNGLAUBLICH. Ich trainiere seit 15 Jahren oder länger und suche auf Reisen gern lokale Boxen. Ich war gerade sechs Wochen in Málaga und…',
+    'Diese CrossTraining-Box ist UNGLAUBLICH. Ich trainiere seit 15 Jahren oder länger und suche auf Reisen gern lokale Boxen. Ich war gerade sechs Wochen in Málaga und…',
     'Ich trainiere hier seit weniger als einem Jahr und fühle mich seit dem ersten Tag wie in einer Familie. Als Erstes wird immer nach deiner Fitness und möglichen Verletzungen gefragt…',
     'Nach mehreren Monaten bei ROM und an meinem letzten Tag hier, weil ich wegziehe, kann ich sagen: Es hat alle meine Erwartungen übertroffen. Ich kam ohne Erfahrung…',
     'Eine unglaublich herzliche Erfahrung. Es fühlt sich an, als würde man mit langjährigen Freunden trainieren. Da möchte man jeden Tag ins Gym gehen und keine Einheit verpassen. Sehr empfehlenswert! 💪',
@@ -150,7 +150,7 @@ const reviewQuotes: Record<LanguageCode, string[]> = {
   ],
   it: [
     'Il miglior centro di allenamento e i migliori coach di Málaga!',
-    'Questa palestra di CrossTraing è INCREDIBILE. Pratico questo sport da 15 anni o più e, quando viaggio, cerco di allenarmi nei box locali. Ho appena trascorso 6 settimane a Málaga e…',
+    'Questa palestra di CrossTraining è INCREDIBILE. Pratico questo sport da 15 anni o più e, quando viaggio, cerco di allenarmi nei box locali. Ho appena trascorso 6 settimane a Málaga e…',
     'Mi alleno qui da meno di un anno e dal primo giorno ti fanno sentire parte di una famiglia. La prima cosa che chiedono sempre è il tuo livello di forma e se hai infortuni…',
     'Dopo diversi mesi da ROM e nel mio ultimo giorno qui, perché mi trasferisco, posso dire che ha superato ogni mia aspettativa. Sono arrivato senza esperienza…',
     'Un’esperienza davvero accogliente. È come allenarsi con amici di una vita. Ti viene voglia di andare in palestra ogni giorno senza saltare mai una sessione. Consigliatissimo! 💪',
@@ -161,7 +161,7 @@ const reviewQuotes: Record<LanguageCode, string[]> = {
   ],
   fr: [
     'Le meilleur centre d’entraînement et les meilleurs coachs de Málaga !',
-    'Cette salle de CrossTraing est INCROYABLE. Je pratique ce sport depuis 15 ans ou plus et j’essaie de rejoindre des box locales quand je voyage. Je viens de passer 6 semaines à Málaga et…',
+    'Cette salle de CrossTraining est INCROYABLE. Je pratique ce sport depuis 15 ans ou plus et j’essaie de rejoindre des box locales quand je voyage. Je viens de passer 6 semaines à Málaga et…',
     'Je m’entraîne ici depuis moins d’un an et, dès le premier jour, on se sent comme en famille. La première chose qu’ils demandent, c’est votre condition physique et vos blessures…',
     'Après plusieurs mois chez ROM et pour mon dernier jour ici, car je déménage, je peux dire que le centre a dépassé toutes mes attentes. Je suis arrivé sans expérience…',
     'Une expérience très accueillante. On a l’impression de s’entraîner avec des amis de toujours. Ça donne envie d’aller à la salle tous les jours sans manquer une séance. Je recommande vivement ! 💪',
@@ -172,7 +172,7 @@ const reviewQuotes: Record<LanguageCode, string[]> = {
   ],
   nl: [
     'Het beste trainingscentrum en de beste coaches in Málaga!',
-    'Deze CrossTraing-box is GEWELDIG. Ik doe deze sport al 15 jaar of langer en probeer tijdens het reizen lokale boxen te bezoeken. Ik was net 6 weken in Málaga en…',
+    'Deze CrossTraining-box is GEWELDIG. Ik doe deze sport al 15 jaar of langer en probeer tijdens het reizen lokale boxen te bezoeken. Ik was net 6 weken in Málaga en…',
     'Ik train hier nog geen jaar, maar vanaf dag één voel je je hier onderdeel van de familie. Ze vragen altijd eerst naar je conditie en eventuele blessures…',
     'Na een aantal maanden bij ROM en op mijn laatste dag hier, omdat ik verhuis, kan ik zeggen dat het al mijn verwachtingen heeft overtroffen. Ik begon zonder ervaring…',
     'Een ontzettend gastvrije ervaring. Het voelt alsof je met vrienden van vroeger traint. Je krijgt zin om elke dag naar de gym te gaan en geen training over te slaan. Echt een aanrader! 💪',

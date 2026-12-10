@@ -18,12 +18,12 @@ type DisciplinePageCopy = {
 export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, DisciplinePageCopy>> = {
   es: {
     'cross-traing': {
-      name: 'CrossTraing', title: 'CrossTraing en Málaga | R.O.M Training Center',
-      description: 'Entrena fuerza, gimnasia y resistencia con CrossTraing en R.O.M Training Center, Málaga. Clases en grupos reducidos y primera clase gratis.',
+      name: 'CrossTraining', title: 'CrossTraining en Málaga | R.O.M Training Center',
+      description: 'Entrena fuerza, gimnasia y resistencia con CrossTraining en R.O.M Training Center, Málaga. Clases en grupos reducidos y primera clase gratis.',
       intro: 'En R.O.M Training Center combinamos movimientos funcionales, fuerza, gimnasia y resistencia en sesiones guiadas y adaptadas a cada persona.',
       focusTitle: 'Fuerza, técnica y acondicionamiento', focus: 'La programación incluye WOD, sesiones de fuerza y clases de técnica o habilidades. El entrenador adapta ejercicios y progresiones a tu nivel.',
       formatTitle: 'Formato y disponibilidad en R.O.M', format: 'Las clases se realizan en grupos reducidos con supervisión del entrenador. Consulta por WhatsApp los horarios y sesiones disponibles.',
-      faq: [['¿Puedo empezar CrossTraing como principiante?', 'Sí. El entrenador adapta los ejercicios a tu nivel y te acompaña durante la clase. La primera clase es gratis.'], ['¿Cómo consulto los horarios?', 'Escríbenos por WhatsApp para confirmar horarios y disponibilidad actuales.']],
+      faq: [['¿Puedo empezar CrossTraining como principiante?', 'Sí. El entrenador adapta los ejercicios a tu nivel y te acompaña durante la clase. La primera clase es gratis.'], ['¿Cómo consulto los horarios?', 'Escríbenos por WhatsApp para confirmar horarios y disponibilidad actuales.']],
     },
     'strength-training': {
       name: 'Strength Training', title: 'Entrenamiento de fuerza en Málaga | R.O.M Training Center',
@@ -68,12 +68,12 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
   },
   en: {
     'cross-traing': {
-      name: 'CrossTraing', title: 'CrossTraing in Málaga | R.O.M Training Center',
-      description: 'Train strength, gymnastics and endurance with CrossTraing at R.O.M Training Center in Málaga. Small groups; your first class is free.',
+      name: 'CrossTraining', title: 'CrossTraining in Málaga | R.O.M Training Center',
+      description: 'Train strength, gymnastics and endurance with CrossTraining at R.O.M Training Center in Málaga. Small groups; your first class is free.',
       intro: 'At R.O.M Training Center, coached sessions combine functional movements, strength, gymnastics and endurance, adapted to each person.',
       focusTitle: 'Strength, skills and conditioning', focus: 'The programme includes WOD, strength sessions and skills or technique classes. A coach adapts exercises and progressions to your level.',
       formatTitle: 'R.O.M class format and availability', format: 'Classes run in small groups with coach supervision. Message us to confirm current times and availability.',
-      faq: [['Can beginners start CrossTraing?', 'Yes. The coach adapts exercises to your level and guides you during class. Your first class is free.'], ['How do I check class times?', 'Message us on WhatsApp to confirm current times and availability.']],
+      faq: [['Can beginners start CrossTraining?', 'Yes. The coach adapts exercises to your level and guides you during class. Your first class is free.'], ['How do I check class times?', 'Message us on WhatsApp to confirm current times and availability.']],
     },
     'strength-training': {
       name: 'Strength Training', title: 'Strength Training in Málaga | R.O.M Training Center',
@@ -118,12 +118,12 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
   },
   de: {
     'cross-traing': {
-      name: 'CrossTraing', title: 'CrossTraing in Málaga | R.O.M Training Center',
-      description: 'Trainiere Kraft, Gymnastik und Ausdauer mit CrossTraing im R.O.M Training Center in Málaga. Kleingruppen; erste Stunde gratis.',
+      name: 'CrossTraining', title: 'CrossTraining in Málaga | R.O.M Training Center',
+      description: 'Trainiere Kraft, Gymnastik und Ausdauer mit CrossTraining im R.O.M Training Center in Málaga. Kleingruppen; erste Stunde gratis.',
       intro: 'Bei R.O.M Training Center verbinden betreute Einheiten funktionelle Bewegungen, Kraft, Gymnastik und Ausdauer – angepasst an jede Person.',
       focusTitle: 'Kraft, Technik und Kondition', focus: 'Das Programm umfasst WOD, Krafteinheiten sowie Technik- und Skill-Kurse. Ein Coach passt Übungen und Progressionen an dein Niveau an.',
       formatTitle: 'Kursformat und Verfügbarkeit bei R.O.M', format: 'Die Kurse finden in kleinen Gruppen und mit Betreuung statt. Kontaktiere uns für aktuelle Zeiten und freie Plätze.',
-      faq: [['Können Anfänger mit CrossTraing anfangen?', 'Ja. Der Coach passt die Übungen an dein Niveau an und begleitet dich. Deine erste Stunde ist kostenlos.'], ['Wie erfahre ich die Kurszeiten?', 'Schreib uns per WhatsApp, um aktuelle Zeiten und Verfügbarkeit zu bestätigen.']],
+      faq: [['Können Anfänger mit CrossTraining anfangen?', 'Ja. Der Coach passt die Übungen an dein Niveau an und begleitet dich. Deine erste Stunde ist kostenlos.'], ['Wie erfahre ich die Kurszeiten?', 'Schreib uns per WhatsApp, um aktuelle Zeiten und Verfügbarkeit zu bestätigen.']],
     },
     'strength-training': {
       name: 'Krafttraining', title: 'Krafttraining in Málaga | R.O.M Training Center',
@@ -168,12 +168,12 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
   },
   it: {
     'cross-traing': {
-      name: 'CrossTraing', title: 'CrossTraing a Málaga | R.O.M Training Center',
-      description: 'Allenati su forza, ginnastica e resistenza con CrossTraing da R.O.M Training Center a Málaga. Piccoli gruppi; prima lezione gratis.',
+      name: 'CrossTraining', title: 'CrossTraining a Málaga | R.O.M Training Center',
+      description: 'Allenati su forza, ginnastica e resistenza con CrossTraining da R.O.M Training Center a Málaga. Piccoli gruppi; prima lezione gratis.',
       intro: 'Da R.O.M Training Center le lezioni guidate combinano movimenti funzionali, forza, ginnastica e resistenza, adattati a ogni persona.',
       focusTitle: 'Forza, tecnica e condizionamento', focus: 'Il programma comprende WOD, sessioni di forza e lezioni di tecnica o abilità. Il coach adatta esercizi e progressioni al tuo livello.',
       formatTitle: 'Formato e disponibilità da R.O.M', format: 'Le lezioni si svolgono in piccoli gruppi con la supervisione del coach. Scrivici per confermare orari e disponibilità.',
-      faq: [['Posso iniziare CrossTraing da principiante?', 'Sì. Il coach adatta gli esercizi al tuo livello e ti segue durante la lezione. La prima lezione è gratis.'], ['Come consulto gli orari?', 'Scrivici su WhatsApp per confermare gli orari e la disponibilità attuali.']],
+      faq: [['Posso iniziare CrossTraining da principiante?', 'Sì. Il coach adatta gli esercizi al tuo livello e ti segue durante la lezione. La prima lezione è gratis.'], ['Come consulto gli orari?', 'Scrivici su WhatsApp per confermare gli orari e la disponibilità attuali.']],
     },
     'strength-training': {
       name: 'Allenamento della forza', title: 'Allenamento della forza a Málaga | R.O.M Training Center',
@@ -218,12 +218,12 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
   },
   fr: {
     'cross-traing': {
-      name: 'CrossTraing', title: 'CrossTraing à Málaga | R.O.M Training Center',
-      description: 'Travaillez force, gymnastique et endurance avec le CrossTraing chez R.O.M Training Center à Málaga. Petits groupes ; premier cours gratuit.',
+      name: 'CrossTraining', title: 'CrossTraining à Málaga | R.O.M Training Center',
+      description: 'Travaillez force, gymnastique et endurance avec le CrossTraining chez R.O.M Training Center à Málaga. Petits groupes ; premier cours gratuit.',
       intro: 'Chez R.O.M Training Center, les cours encadrés associent mouvements fonctionnels, force, gymnastique et endurance, adaptés à chacun.',
       focusTitle: 'Force, technique et conditionnement', focus: 'Le programme comprend des WOD, des séances de force et des cours de technique ou de skills. Le coach adapte les exercices à votre niveau.',
       formatTitle: 'Format et disponibilités chez R.O.M', format: 'Les cours se déroulent en petits groupes sous la supervision d’un coach. Contactez-nous pour confirmer horaires et disponibilités.',
-      faq: [['Peut-on commencer le CrossTraing quand on débute ?', 'Oui. Le coach adapte les exercices à votre niveau et vous accompagne. Votre premier cours est gratuit.'], ['Comment consulter les horaires ?', 'Écrivez-nous sur WhatsApp pour confirmer les horaires et disponibilités actuels.']],
+      faq: [['Peut-on commencer le CrossTraining quand on débute ?', 'Oui. Le coach adapte les exercices à votre niveau et vous accompagne. Votre premier cours est gratuit.'], ['Comment consulter les horaires ?', 'Écrivez-nous sur WhatsApp pour confirmer les horaires et disponibilités actuels.']],
     },
     'strength-training': {
       name: 'Renforcement musculaire', title: 'Renforcement musculaire à Málaga | R.O.M Training Center',
@@ -268,12 +268,12 @@ export const disciplinePages: Record<LanguageCode, Record<DisciplineSlug, Discip
   },
   nl: {
     'cross-traing': {
-      name: 'CrossTraing', title: 'CrossTraing in Málaga | R.O.M Training Center',
-      description: 'Train kracht, gymnastiek en uithoudingsvermogen met CrossTraing bij R.O.M Training Center in Málaga. Kleine groepen; je eerste les is gratis.',
+      name: 'CrossTraining', title: 'CrossTraining in Málaga | R.O.M Training Center',
+      description: 'Train kracht, gymnastiek en uithoudingsvermogen met CrossTraining bij R.O.M Training Center in Málaga. Kleine groepen; je eerste les is gratis.',
       intro: 'Bij R.O.M Training Center combineren begeleide lessen functionele bewegingen, kracht, gymnastiek en conditie, aangepast aan iedereen.',
       focusTitle: 'Kracht, skills en conditie', focus: 'Het programma omvat WOD, krachttraining en lessen in skills of techniek. De coach past oefeningen en progressies aan jouw niveau aan.',
       formatTitle: 'Lessen en beschikbaarheid bij R.O.M', format: 'De lessen zijn in kleine groepen met begeleiding van een coach. Neem contact op voor actuele tijden en beschikbaarheid.',
-      faq: [['Kan ik als beginner met CrossTraing starten?', 'Ja. De coach past de oefeningen aan jouw niveau aan en begeleidt je tijdens de les. Je eerste les is gratis.'], ['Hoe vraag ik de lestijden op?', 'Stuur ons een WhatsApp om de actuele lestijden en beschikbaarheid te controleren.']],
+      faq: [['Kan ik als beginner met CrossTraining starten?', 'Ja. De coach past de oefeningen aan jouw niveau aan en begeleidt je tijdens de les. Je eerste les is gratis.'], ['Hoe vraag ik de lestijden op?', 'Stuur ons een WhatsApp om de actuele lestijden en beschikbaarheid te controleren.']],
     },
     'strength-training': {
       name: 'Krachttraining', title: 'Krachttraining in Málaga | R.O.M Training Center',
